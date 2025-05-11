@@ -9,14 +9,11 @@ import sys
 import os
 import time
 from threading import Thread, Lock
-
-# For keyboard input
-import tty
-import termios
 import sys
 
-from robot_control_cmd_lcmt import robot_control_cmd_lcmt
-from robot_control_response_lcmt import robot_control_response_lcmt
+from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
+from utils.robot_control_response_lcmt import robot_control_response_lcmt
+from utils.image_raw import ImageProcessor
 
 from task_1.task_1 import run_task_1
 
@@ -24,6 +21,8 @@ def main():
     Ctrl = Robot_Ctrl()
     Ctrl.run()
     msg = robot_control_cmd_lcmt()
+    image_processor = ImageProcessor()
+    image_processor.run()
 
     try:
         print("Recovery stand")
@@ -41,6 +40,7 @@ def main():
         pass
 
     Ctrl.quit()
+    image_processor.destroy()
     sys.exit()
 
 
@@ -106,7 +106,6 @@ class Robot_Ctrl(object):
         self.runing = 0
         self.rec_thread.join()
         self.send_thread.join()
-
 
 # Main function
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 import time
+import cv2
 
-
-def run_task_1(ctrl, msg):
+def run_task_1(ctrl, msg, image_processor):
     print('Running task 1...')
     
     # 右前方
@@ -23,8 +23,8 @@ def run_task_1(ctrl, msg):
     time.sleep(0.2)
 
     # TAG take photo
-    # while True:
-    #     pass
+    image = image_processor.get_current_image()
+    cv2.imwrite('photo.jpg', image)
 
     # msg.mode = 11
     # msg.gait_id = 26

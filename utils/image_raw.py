@@ -46,11 +46,12 @@ class ImageProcessor:
         except KeyboardInterrupt:
             pass
 
-        self.image_subscriber.destroy_node()
-        rclpy.shutdown()
-
     def get_current_image(self):
         return self.image_subscriber.cv_image
+    
+    def destroy(self):
+        self.image_subscriber.destroy_node()
+        rclpy.shutdown()
 
 """ DEBUG """
 
