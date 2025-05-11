@@ -37,11 +37,15 @@ def main():
         time.sleep(100)
 
     except KeyboardInterrupt:
-        pass
-
-    Ctrl.quit()
-    image_processor.destroy()
-    sys.exit()
+        print("\n程序被用户中断")
+    except Exception as e:
+        print(f"发生错误: {e}")
+    finally:
+        print("正在清理资源...")
+        Ctrl.quit()
+        image_processor.destroy()
+        print("程序已退出")
+        sys.exit()
 
 
 class Robot_Ctrl(object):
