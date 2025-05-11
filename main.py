@@ -32,7 +32,7 @@ def main():
         Ctrl.Send_cmd(msg)
         Ctrl.Wait_finish(12, 0)
 
-        # run_task_1(Ctrl, msg)
+        run_task_1(Ctrl, msg)
 
         time.sleep(100)
 

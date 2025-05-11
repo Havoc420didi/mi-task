@@ -6,6 +6,8 @@ from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy
+from qreader import QReader
+
 
 class ImageSubscriber(Node):
     def __init__(self):
@@ -35,23 +37,32 @@ class ImageSubscriber(Node):
         except Exception as e:
             self.get_logger().error('Failed to convert image: %s' % str(e))
 
+
 class ImageProcessor:
     def __init__(self):
         rclpy.init()
         self.image_subscriber = ImageSubscriber()
+        self.qreader = QReader()
     
     def run(self):
         try:
             rclpy.spin(self.image_subscriber)
         except KeyboardInterrupt:
             pass
-
-    def get_current_image(self):
-        return self.image_subscriber.cv_image
     
     def destroy(self):
         self.image_subscriber.destroy_node()
         rclpy.shutdown()
+
+    def get_current_image(self):
+        return self.image_subscriber.cv_image
+    
+    def decode_qrcode(self, img = None):
+        if img is None:
+            img = self.get_current_image()
+        decoded_info = self.qreader.detect_and_decode(image=img)
+        return decoded_info[0]
+
 
 """ DEBUG """
 
