@@ -26,17 +26,40 @@ def main():
         Ctrl.Send_cmd(msg)
         Ctrl.Wait_finish(12, 0)
 
+        # def circle_90(ctrl, msg, direction="right"):
+        #     msg.mode = 11
+        #     msg.gait_id = 26
+        #     msg.duration = 1000
+        #     msg.vel_des = [0.0, 0.0, -1.9 if direction == "right" else 1]
+        #     msg.life_count += 1
+        #     ctrl.Send_cmd(msg)
+        #     time.sleep(1)
+
+        # circle_90(Ctrl, msg)
+        # return True
+
+        # TAG 设置机器人头部朝下
+        # msg.mode = 21  # 位置插值控制
+        # msg.gait_id = 0
+        # # msg.rpy_des = [0, -0.3, 0]  # 头部朝下
+        # msg.rpy_des = [0, 0, 0]
+        # msg.pos_des = [0, 0, 0.2]
+        # msg.duration = 400  # 期望执行时间，0.3秒
+        # msg.life_count += 1
+        # Ctrl.Send_cmd(msg)
+        # time.sleep(1)
+
         print("Go forward")
 
         msg.mode = 11
-        msg.gait_id = 26  # 26 表示快速 trot 步态
-        msg.vel_des = [1.0, 1.0, -1.0]
-        msg.duration = 2000
-        msg.step_height = [0.06, 0.06]
+        msg.gait_id = 3
+        msg.vel_des = [1, 0, 0]
+        # msg.rpy_des = [0, -0.3, 0]
+        msg.duration = 20000
+        msg.step_height = [0.03, 0.03]
         msg.life_count += 1
         Ctrl.Send_cmd(msg)
-        Ctrl.Wait_finish(11, 26)
-
+        Ctrl.Wait_finish(11, msg.gait_id)
 
     except KeyboardInterrupt:
         pass

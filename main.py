@@ -16,6 +16,7 @@ from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.image_raw import ImageProcessor
 
 from task_1.task_1 import run_task_1
+from task_5.task_5 import run_task_5
 
 def main():
     Ctrl = Robot_Ctrl()
@@ -31,10 +32,13 @@ def main():
         msg.life_count += 1
         Ctrl.Send_cmd(msg)
         Ctrl.Wait_finish(12, 0)
+        # time.sleep(1)
 
-        run_task_1(Ctrl, msg)
+        # run_task_1(Ctrl, msg, image_processor)
 
-        time.sleep(100)
+        run_task_5(Ctrl, msg)
+
+        # time.sleep(100)
 
     except KeyboardInterrupt:
         print("\n程序被用户中断")
