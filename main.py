@@ -13,6 +13,7 @@ import sys
 
 from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
 from utils.robot_control_response_lcmt import robot_control_response_lcmt
+from utils.localization_lcmt import localization_lcmt
 from utils.image_raw import ImageProcessor
 
 from task_1.task_1 import run_task_1
@@ -36,7 +37,7 @@ def main():
 
         # run_task_1(Ctrl, msg, image_processor)
 
-        run_task_5(Ctrl, msg)
+        # run_task_5(Ctrl, msg)
 
         # time.sleep(100)
 
@@ -56,10 +57,13 @@ class Robot_Ctrl(object):
     def __init__(self):
         self.rec_thread = Thread(target=self.rec_responce)
         self.send_thread = Thread(target=self.send_publish)
+        self.odo_thread = Thread(target=self.rec_responce_o)
         self.lc_r = lcm.LCM("udpm://239.255.76.67:7670?ttl=255")
         self.lc_s = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
+        self.lc_o = lcm.LCM("udpm://239.255.76.67:7667?ttl=255")
         self.cmd_msg = robot_control_cmd_lcmt()
         self.rec_msg = robot_control_response_lcmt()
+        self.odo_msg = localization_lcmt()
         self.send_lock = Lock()
         self.delay_cnt = 0
         self.mode_ok = 0
@@ -68,8 +72,10 @@ class Robot_Ctrl(object):
 
     def run(self):
         self.lc_r.subscribe("robot_control_response", self.msg_handler)
+        self.lc_o.subscribe("global_to_robot", self.msg_handler_o)
         self.send_thread.start()
         self.rec_thread.start()
+        self.odo_thread.start()
 
     def msg_handler(self, channel, data):
         self.rec_msg = robot_control_response_lcmt().decode(data)
@@ -78,9 +84,19 @@ class Robot_Ctrl(object):
         else:
             self.mode_ok = 0
 
+    def msg_handler_o(self, channel, data):
+        self.odo_msg = localization_lcmt().decode(data)
+        if self.odo_msg.timestamp % 100 == 0:
+            print(self.odo_msg.rpy)
+
     def rec_responce(self):
         while self.runing:
             self.lc_r.handle()
+            time.sleep(0.002)
+
+    def rec_responce_o(self):
+        while self.runing:
+            self.lc_o.handle()
             time.sleep(0.002)
 
     def Wait_finish(self, mode, gait_id):

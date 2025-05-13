@@ -188,6 +188,7 @@ class Robot_Ctrl(object):
         self.send_thread.start()
         self.rec_thread.start()
         self.odo_thread.start()  ###启动里程计
+        print("odo 启动---")
         self.laser_thread.start()
 
     def msg_handler(self, channel, data):
@@ -199,6 +200,7 @@ class Robot_Ctrl(object):
 
     def msg_handler_o(self, channel, data):  ###里程计解码函数，被按照频率调用
         self.odo_msg = localization_lcmt().decode(data)
+        print(self.odo_msg.timestamp, self.odo_msg.xyz, self.odo_msg.vxyz, self.odo_msg.rpy, self.odo_msg.vBody)
 
     def rec_responce(self):
         while self.runing:
@@ -214,10 +216,10 @@ class Robot_Ctrl(object):
         try:
             self.send_lock.acquire()
             if mode == 0:  # 石子路+上下坡
-                steps = toml.load("/home/mi/Downloads/123/Gait_Params_walk.toml")
+                steps = toml.load("./Gait_Params_walk.toml")
             elif mode == 1:  # 待定
                 steps = toml.load(
-                    "/home/mi/Downloads/123/Gait_Params_scopewalk.toml")
+                    "./Gait_Params_scopewalk.toml")
             full_steps = {'step': [robot_cmd]}
             k = 0
             for i in steps['step']:
@@ -247,10 +249,10 @@ class Robot_Ctrl(object):
                     full_steps['step'].append(cmd)
                 k = k + 1
             if mode == 0:  # 石子路+上下坡
-                f = open("/home/mi/Downloads/123/Gait_Params_walk_full.toml",
+                f = open("./Gait_Params_walk_full.toml",
                          'w')
             elif mode == 1:  # 待定
-                f = open("/home/mi/Downloads/123/Gait_Params_scopewalk_full.toml",
+                f = open("./Gait_Params_scopewalk_full.toml",
                          'w')
             f.write("# Gait Params\n")
             f.writelines(toml.dumps(full_steps))
@@ -258,14 +260,14 @@ class Robot_Ctrl(object):
 
             if mode == 0:  # 石子路+上下坡
                 file_obj_gait_def = open(
-                    "/home/mi/Downloads/123/Gait_Def_walk.toml", 'r')
+                    "./Gait_Def_walk.toml", 'r')
                 file_obj_gait_params = open(
-                    "/home/mi/Downloads/123/Gait_Params_walk_full.toml", 'r')
+                    "./Gait_Params_walk_full.toml", 'r')
             elif mode == 1:  # 待定
                 file_obj_gait_def = open(
-                    "/home/mi/Downloads/123/Gait_Def_scopewalk.toml", 'r')
+                    "./Gait_Def_scopewalk.toml", 'r')
                 file_obj_gait_params = open(
-                    "/home/mi/Downloads/123/Gait_Params_scopewalk_full.toml", 'r')
+                    "./Gait_Params_scopewalk_full.toml", 'r')
             self.usergait_msg.data = file_obj_gait_def.read()
 
             self.lcm_usergait.publish("user_gait_file", self.usergait_msg.encode())
@@ -278,10 +280,10 @@ class Robot_Ctrl(object):
             file_obj_gait_params.close()
             if mode == 0:  # 石子路+上下坡
                 user_gait_list = open(
-                    "/home/mi/Downloads/123/Usergait_List.toml", 'r')
+                    "./Usergait_List.toml", 'r')
             if mode == 1:  # 石子路+上下坡
                 user_gait_list = open(
-                    "/home/mi/Downloads/123/Usergait_List.toml", 'r')
+                    "./Usergait_List.toml", 'r')
             steps = toml.load(user_gait_list)
             for step in steps['step']:
                 self.cmd_msg.mode = step['mode']
