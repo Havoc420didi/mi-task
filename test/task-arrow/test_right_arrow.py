@@ -5,18 +5,20 @@ import sys
 import cv2
 import argparse
 
-# 添加工作目录到路径
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# 添加项目根目录到路径
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(os.path.dirname(current_dir))
+sys.path.append(project_root)
 
 from utils.decode_arrow import detect_arrow_direction, visualize_arrow_detection
 
 def main():
     # 创建参数解析器
     parser = argparse.ArgumentParser(description='箭头方向检测测试')
-    parser.add_argument('--image', default="image_20250511_121219.png", 
+    parser.add_argument('--image', default="res/arrows/left/image-2.png", 
                         help='图像文件路径 (默认: image_20250511_121219.png)')
-    parser.add_argument('--save', default="arrow_detection_result.jpg",
-                        help='保存可视化结果的路径 (默认: arrow_detection_result.jpg)')
+    parser.add_argument('--save', default="res/arrows/test/arrow_detection_result.jpg",
+                        help='保存可视化结果的路径 (默认: res/arrows/test/arrow_detection_result.jpg)')
     parser.add_argument('--show', action='store_true',
                         help='显示可视化结果')
     

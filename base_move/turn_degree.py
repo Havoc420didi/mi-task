@@ -9,7 +9,7 @@ def turn_degree(ctrl, msg, degree=90, absolute=False):
     ctrl: Robot_Ctrl 对象，包含里程计信息
     msg: robot_control_cmd_lcmt 对象，用于发送命令
     degree: 要旋转的角度，正值表示逆时针，负值表示顺时针，默认为90度
-    absolute: 是否绝对角度，默认为True
+    absolute: 是否绝对角度，默认为 False
 
     返回:
     Bool: 是否成功旋转到指定角度

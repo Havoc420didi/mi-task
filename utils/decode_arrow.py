@@ -163,9 +163,9 @@ def visualize_arrow_detection(image, save_path=None):
     resized = cv2.resize(result, dim, interpolation=cv2.INTER_AREA)
     
     # 显示结果
-    cv2.imshow('Arrow Detection Process', resized)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    # cv2.imshow('Arrow Detection Process', resized)
+    # cv2.waitKey(0)
+    # cv2.destroyAllWindows()
 
 # 用法示例
 if __name__ == "__main__":
