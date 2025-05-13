@@ -1,0 +1,9 @@
+﻿图像文件,真实方向,检测方向,是否正确,处理时间(秒),结果文件
+image-1.png,left,left,True,0.00851130485534668,left_image-1_result.jpg
+image-3.png,left,left,True,0.007372140884399414,left_image-3_result.jpg
+image-2.png,left,left,True,0.006041288375854492,left_image-2_result.jpg
+image-5.png,left,left,True,0.002747058868408203,left_image-5_result.jpg
+image-4.png,left,left,True,0.006627082824707031,left_image-4_result.jpg
+image-1.png,right,right,True,0.003347158432006836,right_image-1_result.jpg
+image-3.png,right,right,True,0.004812955856323242,right_image-3_result.jpg
+image-2.png,right,right,True,0.002933979034423828,right_image-2_result.jpg
