@@ -1,0 +1,1 @@
+ros2 run camera_test stereo_camera

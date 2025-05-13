@@ -1,0 +1,4981 @@
+# Gait Params
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100000.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 100.0, 0.0,]
+value = 1
+duration = 300
+
+[[step]]
+mode = 11
+gait_id = 110
+contact = 17
+life_count = 0
+vel_des = [ 0.08, 0.0, 0.0,]
+rpy_des = [ 0.0, 0.0, 0.0,]
+pos_des = [ 0.0, 0.0, 0.005,]
+acc_des = [ 20.0, 25.0, 30.0, 10.0, 10.0, 50.0,]
+ctrl_point = [ 0.02, 0.0, 0.2,]
+foot_pose = [ 0.02, 0.0, 0.02, 0.0, 0.02, 0.0,]
+step_height = [ 0.0, 100000.0,]
+value = 1
+duration = 300
+
