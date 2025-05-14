@@ -33,11 +33,12 @@ def main():
         msg.life_count += 1
         Ctrl.Send_cmd(msg)
         Ctrl.Wait_finish(12, 0)
-        # time.sleep(1)
+        
+        # time.sleep(100) # TEST 
 
-        # run_task_1(Ctrl, msg, image_processor)
+        run_task_1(Ctrl, msg, image_processor)
 
-        run_task_5(Ctrl, msg)
+        # run_task_5(Ctrl, msg)
 
         # time.sleep(100)
 

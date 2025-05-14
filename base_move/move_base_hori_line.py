@@ -268,35 +268,6 @@ def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False, imag
     if observe:
         print(f"移动完成，通过里程计计算的移动距离: {distance_moved:.3f}米")
     
-    # 如果提供了图像处理器，则使用视觉进行最终验证
-    if image_processor is not None:
-        # 等待机器人完全停止
-        time.sleep(0.5)
-        
-        # 获取新图像并重新检测横向线
-        new_image = image_processor.get_image()
-        if new_image is not None:
-            edge_point, edge_info = detect_horizontal_track_edge(new_image, observe=observe)
-            
-            if edge_point is not None and edge_info is not None:
-                final_distance = calculate_distance_to_line(edge_info, camera_height)
-                
-                if final_distance is not None:
-                    if observe:
-                        print(f"最终到横向线的视觉距离: {final_distance:.3f}米, 目标距离: {target_distance:.3f}米")
-                    
-                    distance_error = abs(final_distance - target_distance)
-                    
-                    # 如果距离误差较大且需要精确定位，可以考虑进行小幅度的微调
-                    if distance_error > 0.05 and distance_error < 0.2:
-                        if observe:
-                            print(f"进行微调以达到精确距离")
-                        
-                        # 递归调用自身进行微调，但不再使用图像验证以避免无限循环
-                        return move_to_hori_line(ctrl, msg, new_image, target_distance, observe, None)
-                    
-                    return distance_error < 0.1  # 如果误差小于10厘米，则认为成功
-    
     # 如果没有提供图像处理器或图像验证失败，则使用里程计数据判断
     return abs(distance_moved - abs(distance_to_move)) < 0.1  # 如果误差小于10厘米，则认为成功
 
