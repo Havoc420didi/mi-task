@@ -160,7 +160,7 @@ def calculate_distance_to_line(edge_info, camera_height):
     
     return max(0.0, distance)  # 确保距离是正数
 
-def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False, image_processor=None):
+def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False):
     """
     控制机器人校准并移动到横向线前的指定距离
     
@@ -170,7 +170,6 @@ def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False, imag
     image: 输入图像，可以是文件路径或者已加载的图像数组
     target_distance: 目标与横向线的距离(米)，默认为0.1米
     observe: 是否输出中间状态信息和可视化结果，默认为False
-    image_processor: 图像处理器，用于获取实时图像，如果提供则在移动完成后进行验证
     
     返回:
     bool: 是否成功到达目标位置

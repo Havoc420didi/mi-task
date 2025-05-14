@@ -23,8 +23,6 @@ def main():
     Ctrl = Robot_Ctrl()
     Ctrl.run()
     msg = robot_control_cmd_lcmt()
-    image_processor = ImageProcessor()
-    image_processor.run()
 
     try:
         print("Recovery stand")
@@ -36,7 +34,7 @@ def main():
         
         # time.sleep(100) # TEST 
 
-        run_task_1(Ctrl, msg, image_processor)
+        run_task_1(Ctrl, msg)
 
         # run_task_5(Ctrl, msg)
 
@@ -49,7 +47,6 @@ def main():
     finally:
         print("正在清理资源...")
         Ctrl.quit()
-        image_processor.destroy()
         print("程序已退出")
         sys.exit()
 
@@ -65,6 +62,7 @@ class Robot_Ctrl(object):
         self.cmd_msg = robot_control_cmd_lcmt()
         self.rec_msg = robot_control_response_lcmt()
         self.odo_msg = localization_lcmt()
+        self.image_processor = ImageProcessor()
         self.send_lock = Lock()
         self.delay_cnt = 0
         self.mode_ok = 0
@@ -77,6 +75,7 @@ class Robot_Ctrl(object):
         self.send_thread.start()
         self.rec_thread.start()
         self.odo_thread.start()
+        self.image_processor.run()
 
     def msg_handler(self, channel, data):
         self.rec_msg = robot_control_response_lcmt().decode(data)
@@ -131,7 +130,8 @@ class Robot_Ctrl(object):
         self.runing = 0
         self.rec_thread.join()
         self.send_thread.join()
-
+        self.image_processor.destroy()
+        
 # Main function
 if __name__ == '__main__':
     main()

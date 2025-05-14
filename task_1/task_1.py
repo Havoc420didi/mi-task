@@ -8,13 +8,11 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from base_move.move_base_hori_line import align_to_horizontal_line, move_to_hori_line
 
-def run_task_1(ctrl, msg, image_processor):
+def run_task_1(ctrl, msg):
     print('Running task 1...')
 
     # v2
-    # align_to_horizontal_line(ctrl, msg, image_processor.get_current_image())
-    
-    move_to_hori_line(ctrl, msg, image_processor.get_current_image(), image_processor=image_processor)
+    move_to_hori_line(ctrl, msg)
 
 
 
