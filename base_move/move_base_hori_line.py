@@ -166,14 +166,15 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     bool: 是否成功到达目标位置
     """
     # 首先校准到水平
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    aligned = align_to_horizontal_line(ctrl, msg, observe=False)
     
     if not aligned:
         print("无法校准到横向线水平，停止移动")
         return False
     
     # 检测横向线
-    edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe)
+    cv2.imwrite("current_image.jpg", ctrl.image_processor.get_current_image())
+    edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=False)
     
     if edge_point is None or edge_info is None:
         print("无法检测到横向线，停止移动")
