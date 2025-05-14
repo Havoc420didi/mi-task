@@ -990,7 +990,7 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000):
         "y": bottom_edge_point[1],
         "distance_to_center": distance_to_center,
         "slope": slope,
-        "is_horizontal": abs(slope) < 0.1,  # 判断边缘是否接近水平
+        "is_horizontal": abs(slope) < 0.05,  # 判断边缘是否接近水平
         "points_count": len(selected_group),  # 该组中点的数量
         "intersection_point": intersection_point,  # 中线与横向线的交点
         "distance_to_bottom": distance_to_bottom,  # 交点到图像底部的距离
@@ -1023,8 +1023,4 @@ if __name__ == "__main__":
         print(f"到中线距离: {edge_info['distance_to_center']}像素")
         print(f"边缘斜率: {edge_info['slope']:.4f}")
         print(f"是否水平: {edge_info['is_horizontal']}")
-    
-    # 可视化横向赛道边缘检测
-    visualize_horizontal_track_edge(image_path, observe=True, delay=1500)
-    
-    # 其他检测和可视化... 
+        
