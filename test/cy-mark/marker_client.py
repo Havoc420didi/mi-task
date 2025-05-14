@@ -24,7 +24,7 @@ class MarkerClient(Node):
 def main(args=None):
     rclpy.init(args=args)
     client = MarkerClient()
-    response = client.send_request(1.0, 2.0, 0.5, 'red')
+    response = client.send_request(1.0, 1.0, 0.0, 'blue')
     client.get_logger().info(
         f'结果: {response.success}, 消息: {response.message}')
     client.destroy_node()
