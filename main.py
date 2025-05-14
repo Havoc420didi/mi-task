@@ -86,8 +86,8 @@ class Robot_Ctrl(object):
 
     def msg_handler_o(self, channel, data):
         self.odo_msg = localization_lcmt().decode(data)
-        if self.odo_msg.timestamp % 100 == 0:
-            print(self.odo_msg.rpy)
+        # if self.odo_msg.timestamp % 100 == 0:
+        #     print(self.odo_msg.rpy)
 
     def rec_responce(self):
         while self.runing:
