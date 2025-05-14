@@ -5,33 +5,26 @@ import numpy as np
 from utils.detect_track import detect_horizontal_track_edge
 from base_move.turn_degree import turn_degree
 
-def align_to_horizontal_line(ctrl, msg, image, observe=False, max_attempts=3):
+def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
     """
     控制机器人旋转到横向线水平的位置
     
     参数:
     ctrl: Robot_Ctrl 对象，包含里程计信息
     msg: robot_control_cmd_lcmt 对象，用于发送命令
-    image: 输入图像，可以是文件路径或者已加载的图像数组
     observe: 是否输出中间状态信息和可视化结果，默认为False
     max_attempts: 最大尝试次数，默认为3次
     
     返回:
     bool: 是否成功校准
     """
-    # 获取相机高度 (单位: 米)
-    # RGB_camera_joint的xyz属性中的z值给出了相机高度 (275.76e-3 0 125.794e-3)
-    camera_height = 0.125794  # 单位: 米
-    
-    if observe:
-        print(f"相机高度: {camera_height:.6f}米")
-    
     attempts = 0
     aligned = False
+    image = ctrl.image_processor.get_current_image()
     
     while attempts < max_attempts and not aligned:
         # 检测横向线边缘
-        edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, delay=1000 if observe else 0)
+        edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0)
         
         if edge_point is None or edge_info is None:
             print("未检测到横向线，无法进行校准")
@@ -141,8 +134,7 @@ def calculate_distance_to_line(edge_info, camera_height):
     distance_in_pixels = edge_info["distance_to_bottom"]
     
     # 计算比例系数 (需要根据实际场景标定)
-    # 这里使用一个简化的算法，假设像素距离与实际距离成反比
-    # 实际应用中应该进行相机标定和测试以获得更准确的参数
+    # 这里使用一个简化的算法，假设像素距离与实际距离成反比；实际应用中应该进行相机标定和测试以获得更准确的参数
     
     # 假设FOV (视场角)为84度 (1.46608弧度), 图像高度为1080像素
     fov_vertical = 1.46608 / 16 * 9  # 假设16:9的图像比例计算垂直FOV
@@ -160,14 +152,13 @@ def calculate_distance_to_line(edge_info, camera_height):
     
     return max(0.0, distance)  # 确保距离是正数
 
-def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False):
+def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     """
     控制机器人校准并移动到横向线前的指定距离
     
     参数:
     ctrl: Robot_Ctrl 对象，包含里程计信息
     msg: robot_control_cmd_lcmt 对象，用于发送命令
-    image: 输入图像，可以是文件路径或者已加载的图像数组
     target_distance: 目标与横向线的距离(米)，默认为0.1米
     observe: 是否输出中间状态信息和可视化结果，默认为False
     
@@ -175,21 +166,21 @@ def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False):
     bool: 是否成功到达目标位置
     """
     # 首先校准到水平
-    aligned = align_to_horizontal_line(ctrl, msg, image, observe=observe)
+    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
     
     if not aligned:
         print("无法校准到横向线水平，停止移动")
         return False
     
     # 检测横向线
-    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
+    edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe)
     
     if edge_point is None or edge_info is None:
         print("无法检测到横向线，停止移动")
         return False
     
     # 获取相机高度
-    camera_height = 0.125794  # 单位: 米
+    camera_height = 0.355  # 单位: 米 # INFO from TF-tree
     
     # 计算当前距离
     current_distance = calculate_distance_to_line(edge_info, camera_height)
@@ -216,7 +207,7 @@ def move_to_hori_line(ctrl, msg, image, target_distance=0.1, observe=False):
     forward = distance_to_move > 0  # 判断是前进还是后退
     
     # 设置移动速度
-    move_speed = 0.2  # 米/秒
+    move_speed = 1  # 米/秒
     if forward:
         msg.vel_des = [move_speed, 0, 0]  # 设置前进速度
     else:
