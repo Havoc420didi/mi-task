@@ -11,6 +11,8 @@ import time
 from threading import Thread, Lock
 import sys
 
+import rclpy
+
 from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
 from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.localization_lcmt import localization_lcmt
@@ -21,6 +23,7 @@ from task_1.task_1 import run_task_1
 from task_5.task_5 import run_task_5
 
 def main():
+    rclpy.init()  # 新增：在主程序中统一初始化 ROS 2 上下文
     Ctrl = Robot_Ctrl()
     Ctrl.run()
     msg = robot_control_cmd_lcmt()
@@ -48,6 +51,7 @@ def main():
     finally:
         print("正在清理资源...")
         Ctrl.quit()
+        rclpy.shutdown()  # 新增：在主程序中统一销毁 ROS 2 上下文
         print("程序已退出")
         sys.exit()
 
@@ -71,6 +75,9 @@ class Robot_Ctrl(object):
         self.mode_ok = 0
         self.gait_ok = 0
         self.runing = 1
+        # 新增: 校准相关变量
+        self.is_calibrated = False  # 是否已完成校准
+        self.calibration_offset = [0, 0, 0]  # 校准偏移量
         # 初始化 MarkerRunner
 
     def run(self):
@@ -91,8 +98,19 @@ class Robot_Ctrl(object):
 
     def msg_handler_o(self, channel, data):
         self.odo_msg = localization_lcmt().decode(data)
+        # 如果尚未校准，记录第一帧数据作为校准基准
+        if not self.is_calibrated:
+            self.calibration_offset = self.odo_msg.xyz
+            self.is_calibrated = True
+            print(f"校准完成，基准值: {self.calibration_offset}")
+        # 将接收到的 odo 数据减去校准基准值
+        self.odo_msg.xyz = [
+            self.odo_msg.xyz[0] - self.calibration_offset[0],
+            self.odo_msg.xyz[1] - self.calibration_offset[1],
+            self.odo_msg.xyz[2] - self.calibration_offset[2]
+        ]
         # if self.odo_msg.timestamp % 100 == 0:
-        #     print(self.odo_msg.rpy)
+        #     print(self.odo_msg.xyz)
 
     def rec_responce(self):
         while self.runing:

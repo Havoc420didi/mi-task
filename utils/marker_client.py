@@ -15,7 +15,7 @@ class MarkerClient(Node):
     def send_request(self, x, y, z, color):
         self.req.x = x
         self.req.y = y
-        self.req.z = z
+        self.req.z = 1.0  # INFO 作为标志，防止阻碍 Robot
         self.req.color = color
         self.future = self.client.call_async(self.req)
         rclpy.spin_until_future_complete(self, self.future)
@@ -27,12 +27,11 @@ class MarkerRunner:
         self.marker_client = None
 
     def run(self):
-        rclpy.init()
         self.marker_client = MarkerClient()
     
     def destroy(self):
-        self.marker_client.destroy_node()
-        rclpy.shutdown()
+        if self.marker_client:
+            self.marker_client.destroy_node()
     
     def send_request(self, x, y, z, color, observe=False):
         response = self.marker_client.send_request(x, y, z, color)
@@ -49,7 +48,6 @@ def main(args=None):
     client.get_logger().info(
         f'结果: {response.success}, 消息: {response.message}')
     client.destroy_node()
-    rclpy.shutdown()
 
 if __name__ == '__main__':
-    main() 
+    main()

@@ -247,7 +247,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     """
     # 首先校准到水平
     print("校准到横向线水平")
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    aligned = align_to_horizontal_line(ctrl, msg, observe=False)
     
     if not aligned:
         print("无法校准到横向线水平，停止移动")
@@ -318,7 +318,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     # 使用里程计进行实时监控移动距离
     distance_moved = 0
     start_time = time.time()
-    timeout = move_time + 5  # 超时时间设置为预计移动时间加5秒
+    timeout = move_time + 1  # 超时时间设置为预计移动时间加5秒
     
     while distance_moved < abs(distance_to_move) and time.time() - start_time < timeout:
         # 计算已移动距离
@@ -337,8 +337,9 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
         time.sleep(0.05)  # 小间隔检查位置
     
     # 发送停止命令
-    msg.vel_des = [0, 0, 0]
-    msg.life_count += 1
+    msg.mode = 0
+    msg.gait_id = 0
+    msg.duration = 0
     ctrl.Send_cmd(msg)
     
     if observe:

@@ -41,7 +41,6 @@ class ImageSubscriber(Node):
 
 class ImageProcessor:
     def __init__(self):
-        rclpy.init()
         self.image_subscriber = ImageSubscriber()
         self.qreader = QReader()
         self.spin_thread = None
@@ -63,7 +62,6 @@ class ImageProcessor:
         if self.spin_thread:
             self.spin_thread.join()
         self.image_subscriber.destroy_node()
-        rclpy.shutdown()
 
     def get_current_image(self):
         return self.image_subscriber.cv_image
@@ -88,7 +86,6 @@ def main(args=None):
     
     # 清理
     image_subscriber.destroy_node()
-    rclpy.shutdown()
 
 
 if __name__ == '__main__':
