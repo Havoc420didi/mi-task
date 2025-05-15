@@ -454,15 +454,9 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
         
         time.sleep(0.05)
 
-    # 直接发送停止命令，不使用平滑停止
-    msg.mode = 11
-    msg.gait_id = 26
-    msg.vel_des = [0, 0, 0]  # 零速度
-    msg.duration = 200
-    msg.step_height = [0.06, 0.06]
-    msg.life_count += 1
-    ctrl.Send_cmd(msg)
-    
+    # Stop
+    ctrl.base_msg.stop_force()
+
     # 停下来后的最终角度
     final_yaw = ctrl.odo_msg.rpy[2]
     final_angle_turned = final_yaw - start_yaw
