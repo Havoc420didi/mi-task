@@ -322,7 +322,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     # 如果没有提供图像处理器或图像验证失败，则使用里程计数据判断
     return abs(distance_moved - abs(distance_to_move)) < 0.1  # 如果误差小于10厘米，则认为成功
 
-def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left=True, observe=False):
+def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distance=0.2, observe=False):
     """
     对准前方横线，然后以计算出来的距离为半径，做一个向左或向右的圆弧旋转。
     参数:
@@ -363,9 +363,27 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
         print(f"当前距离: {r:.3f}米")
 
     # 3. 计算圆弧运动参数
-    angle_rad = math.radians(angle_deg)
+    # 根据角度大小调整时间补偿系数
+    if angle_deg <= 70:
+        time_compensation = 0.78  # 对70度及以下角度使用更小的补偿系数
+    elif angle_deg <= 90:
+        time_compensation = 0.85  # 90度左右使用稍大的系数
+    else:
+        time_compensation = 0.92  # 大角度保持原有补偿
+        
+    # 调整实际目标角度，针对不同角度应用不同的缩放比例
+    actual_angle_deg = angle_deg
+    if angle_deg <= 70:
+        actual_angle_deg = angle_deg * 0.85  # 70度及以下角度减少到85%
+    elif angle_deg <= 90:
+        actual_angle_deg = angle_deg * 0.9  # 90度减少到90%
+    
+    if observe and actual_angle_deg != angle_deg:
+        print(f"应用角度补偿: 目标{angle_deg}度 -> 实际指令{actual_angle_deg:.1f}度")
+        
+    angle_rad = math.radians(actual_angle_deg)
+    
     # 设定角速度（rad/s），可根据实际调整
-
     # 减小基础角速度，增加精度
     base_w = 0.8  # 原来是0.6
 
@@ -373,8 +391,7 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
     v = abs(w * r)  # 线速度，正负号与角速度方向一致
     t = abs(angle_rad / w)  # 运动时间，取绝对值保证为正
     
-    # 应用时间补偿系数，因为实际旋转常会比理论计算多
-    time_compensation = 0.92  # 时间减少到92%
+    # 应用时间补偿系数
     t *= time_compensation
     
     if observe:
@@ -385,7 +402,7 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
     msg.mode = 11
     msg.gait_id = 26
     msg.vel_des = [v, 0, w]  # [前进速度, 侧向速度, 角速度]
-    msg.duration = int((t + 2) * 1000)  # 加2秒余量
+    msg.duration = 0  # wait next
     msg.step_height = [0.06, 0.06]
     msg.life_count += 1
 
@@ -410,7 +427,11 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
     
     # 旋转精度监控
     target_angle = angle_rad if left else -angle_rad  # 目标角度（弧度）
-    slowdown_threshold = 0.8  # 当达到目标角度的80%时开始减速（原来是85%）
+    # 对小角度提前开始减速
+    if angle_deg <= 70:
+        slowdown_threshold = 0.65  # 当达到目标角度的65%时开始减速
+    else:
+        slowdown_threshold = 0.75  # 对于大角度，75%时开始减速（原来是80%）
     
     # 监控旋转进度并自行控制减速
     while abs(angle_turned) < abs(angle_rad) * 0.95 and time.time() - start_time < timeout:
@@ -437,7 +458,7 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
             # 剩余比例作为速度系数
             speed_factor = 1.0 - (completion_ratio - slowdown_threshold) / (1.0 - slowdown_threshold)
             # 确保速度系数不会太小，但可以更慢一些
-            speed_factor = max(0.2, speed_factor)  # 原来是0.3
+            speed_factor = max(0.15, speed_factor)  # 原来是0.2
             
             # 应用减速
             current_v = v * speed_factor
@@ -460,20 +481,15 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
         
         time.sleep(0.05)
 
-    # 使用改进的平滑停止方法替代强制停止
     if observe:
-        print(f"旋转过程结束，使用平滑停止方法，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]")
+        print(f"旋转过程结束，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]")
+    ctrl.base_msg.stop()
     
     # 记录停止前的角度
     pre_stop_yaw = ctrl.odo_msg.rpy[2]
     
-    # 使用专门的旋转停止函数替代原来的强制停止
-    if observe:
-        print(f"使用平滑停止方法，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]")
-        print(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}')
-    ctrl.base_msg.stop()
-    if observe:
-        print(f'{math.degrees(ctrl.odo_msg.rpy[2])}:.2f')
+    # 等待机器人完全停止
+    time.sleep(0.5)
     
     # 停下来后的最终角度
     final_yaw = ctrl.odo_msg.rpy[2]
@@ -486,6 +502,7 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
         final_angle_turned += 2 * math.pi
     
     final_angle_deg = math.degrees(final_angle_turned)
+    # 这里使用原始目标角度进行比较
     target_angle_deg = angle_deg if left else -angle_deg
     
     if observe:
@@ -508,7 +525,11 @@ def arc_turn_around_hori_line(ctrl, msg, target_distance=0.2, angle_deg=90, left
         adjust_angle = target_angle_deg - final_angle_deg
         
         # 增加补偿系数，因为实际旋转常会超出理论计算值
-        compensation_factor = 0.85  # 只旋转计算值的85%
+        if angle_deg <= 70:
+            compensation_factor = 0.7  # 小角度使用更小的补偿因子
+        else:
+            compensation_factor = 0.85  # 只旋转计算值的85%
+            
         adjust_angle *= compensation_factor
         
         if observe:
