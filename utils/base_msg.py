@@ -79,7 +79,6 @@ class BaseMsg:
         # 等待最后的命令完成
         time.sleep(delay)
         
-    def stop_turn_smooth(self, current_vel=None, steps=5, delay=0.1, final_steps=2):
         """
         专为旋转动作设计的平滑停止方法，通过更精细的步骤减小速度
         
