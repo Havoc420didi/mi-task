@@ -3,6 +3,7 @@ import numpy as np
 from sklearn import linear_model
 
 def detect_horizontal_track_edge(image, observe=False, delay=1000):
+    observe = False  # TSET
     """
     检测正前方横向黄色赛道的边缘，并返回y值最大的边缘点
     
