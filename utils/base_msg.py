@@ -23,3 +23,39 @@ class BaseMsg:
         if wait_time:
             time.sleep(wait_time / 1000)
     
+    def stop_smooth(self, wait_time=300):
+        """平滑停止，采用逐渐减速的方式实现更柔和的停止过程"""
+        # 获取当前速度
+        current_vel = self.msg.vel_des.copy() if hasattr(self.msg, 'vel_des') and self.msg.vel_des else [0, 0, 0]
+        
+        # 如果当前速度已经为零，直接调用普通停止
+        if all(abs(v) < 0.01 for v in current_vel):
+            self.stop(wait_time)
+            return
+            
+        # 计算减速步数和每步减速量
+        steps = 5  # 减速分5步完成
+        step_time = wait_time / steps
+        vel_step = [v / steps for v in current_vel]
+        
+        # 逐步减速
+        for i in range(steps):
+            # 计算当前步骤的目标速度
+            target_vel = [current_vel[j] - vel_step[j] * (i + 1) for j in range(len(current_vel))]
+            
+            # 发送减速命令
+            self.msg.mode = 11
+            self.msg.gait_id = 26
+            self.msg.vel_des = target_vel
+            self.msg.duration = step_time
+            self.msg.life_count += 1
+            self.ctrl.Send_cmd(self.msg)
+            time.sleep(step_time / 1000)
+        
+        # 最后确保完全停止
+        self.msg.vel_des = [0, 0, 0]
+        self.msg.duration = step_time
+        self.msg.life_count += 1
+        self.ctrl.Send_cmd(self.msg)
+        time.sleep(step_time / 1000)
+    

@@ -259,7 +259,15 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     forward = distance_to_move > 0  # 判断是前进还是后退
     
     # 设置移动速度
-    move_speed = 1  # 米/秒
+    # 根据需要移动的距离动态调整移动速度
+    if abs(distance_to_move) > 1.0:
+        move_speed = 1.0  # 距离较远时用最大速度
+    elif abs(distance_to_move) > 0.5:
+        move_speed = 0.6  # 中等距离用中等速度
+    elif abs(distance_to_move) > 0.2:
+        move_speed = 0.3  # 较近距离用较慢速度
+    else:
+        move_speed = 0.15  # 非常接近时用最慢速度
     if forward:
         msg.vel_des = [move_speed, 0, 0]  # 设置前进速度
     else:
@@ -303,7 +311,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
         time.sleep(0.05)  # 小间隔检查位置
     
     # 使用平滑停止
-    ctrl.base_msg.stop_force()
+    ctrl.base_msg.stop_smooth()
     
     if observe:
         print(f"移动完成，平稳停止，通过里程计计算的移动距离: {distance_moved:.3f}米")
