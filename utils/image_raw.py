@@ -81,8 +81,6 @@ class ImageProcessor:
     def decode_qrcode(self, img = None):
         if img is None:
             img = self.get_current_image()
-        if img is None:
-            return None
         decoded_info = self.qreader.detect_and_decode(image=img)
         if decoded_info and len(decoded_info) > 0:
             return decoded_info[0]
