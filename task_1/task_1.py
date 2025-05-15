@@ -37,23 +37,16 @@ def run_task_1(ctrl, msg):
     move_to_hori_line(ctrl, msg, target_distance=1, observe=observe)
 
     print('😺 task 1 - 3')
-    # 在第二次旋转操作中也启用 QR 码扫描
-    turn_success, qr_result = arc_turn_around_hori_line(
+    direction = True if qr_result == 'A-2' else False
+    turn_success = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
         angle_deg=180,
-        target_distance=0.4,
-        left=True,
+        target_distance=0.5,
+        left=direction,
         observe=observe,
-        scan_qrcode=True,
-        qr_check_interval=0.3
     )
     
-    if qr_result:
-        print(f"🎯 在任务 1-3 中成功扫描到 QR 码: {qr_result}")
-    else:
-        print("⚠️ 任务 1-3 中未能扫描到任何 QR 码")
-
     return
 
     print('😺 task 1 - 4')

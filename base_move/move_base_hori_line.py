@@ -285,7 +285,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     
     # 估算移动时间，但实际上会通过里程计控制
     move_time = abs(distance_to_move) / move_speed
-    msg.duration = int((move_time + 2) * 1000)  # 加一点余量，确保有足够时间移动
+    msg.duration = 0  # wait next cmd
     msg.step_height = [0.06, 0.06]  # 抬腿高度
     msg.life_count += 1
     
@@ -311,7 +311,8 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
         time.sleep(0.05)  # 小间隔检查位置
     
     # 使用平滑停止
-    ctrl.base_msg.stop_smooth()
+    # ctrl.base_msg.stop_smooth()
+    ctrl.base_msg.stop()
     
     if observe:
         print(f"移动完成，平稳停止，通过里程计计算的移动距离: {distance_moved:.3f}米")

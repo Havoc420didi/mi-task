@@ -6,6 +6,9 @@ class BaseMsg:
         self.msg = msg
 
     def stop_force(self):
+        """
+        强制停止，但是大部分场景不好用，容易导致 robot 崩坏。
+        """
         self.msg.mode = 0
         self.msg.gait_id = 0
         self.msg.duration = 0
@@ -15,7 +18,7 @@ class BaseMsg:
 
     def stop(self, wait_time=200):
         self.msg.mode = 11
-        self.msg.gait_id = 26
+        self.msg.gait_id = 27
         self.msg.vel_des = [0, 0, 0]
         self.msg.duration = wait_time
         self.msg.life_count += 1
