@@ -324,7 +324,10 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     # 如果没有提供图像处理器或图像验证失败，则使用里程计数据判断
     return abs(distance_moved - abs(distance_to_move)) < 0.1  # 如果误差小于10厘米，则认为成功
 
-def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distance=0.2, observe=False, scan_qrcode=False, qr_check_interval=0.3):
+def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distance=0.2, 
+                              pass_align=False,
+                              scan_qrcode=False, qr_check_interval=0.3, 
+                              observe=False,):
     """
     对准前方横线，然后以计算出来的距离为半径，做一个向左或向右的圆弧旋转。
     参数:
@@ -333,6 +336,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         target_distance: 横线前目标保持距离，默认0.5米
         angle_deg: 旋转角度，支持90或180度
         left: True为左转，False为右转
+        pass_align: 是否跳过对准步骤，默认为False
         observe: 是否打印调试信息
         scan_qrcode: 是否在旋转过程中扫描QR码，默认为False
         qr_check_interval: QR码检查间隔时间(秒)，默认为0.3秒
@@ -357,14 +361,17 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                 scan_qrcode = False
     
     # 1. 对准横线
-    print("校准到横向线水平")
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
-    if not aligned:
-        print("无法校准到横向线水平，停止动作")
-        if scan_qrcode:
-            ctrl.image_processor.stop_async_scan()
-            return False, None
-        return False
+    if not pass_align:
+        print("校准到横向线水平")
+        aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+        if not aligned:
+            print("无法校准到横向线水平，停止动作")
+            if scan_qrcode:
+                ctrl.image_processor.stop_async_scan()
+                return False, None
+            return False
+    else:
+        print("跳过对准步骤")
 
     # 校准后检查是否已经扫描到QR码
     if scan_qrcode:
