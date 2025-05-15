@@ -302,6 +302,9 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     if observe:
         print(f"起始位置: {start_position}")
         print(f"开始移动: {'前进' if forward else '后退'} {abs(distance_to_move):.3f}米")
+        # 在起点放置绿色标记
+        if hasattr(ctrl, 'place_marker'):
+            ctrl.place_marker(start_position[0], start_position[1], start_position[2] if len(start_position) > 2 else 0.0, 'green', observe=True)
     
     # 估算移动时间，但实际上会通过里程计控制
     move_time = abs(distance_to_move) / move_speed
@@ -340,6 +343,10 @@ def move_to_hori_line(ctrl, msg, target_distance=0.1, observe=False):
     
     if observe:
         print(f"移动完成，通过里程计计算的移动距离: {distance_moved:.3f}米")
+        # 在终点放置红色标记
+        end_position = list(ctrl.odo_msg.xyz)
+        if hasattr(ctrl, 'place_marker'):
+            ctrl.place_marker(end_position[0], end_position[1], end_position[2] if len(end_position) > 2 else 0.0, 'red', observe=True)
     
     # 如果没有提供图像处理器或图像验证失败，则使用里程计数据判断
     return abs(distance_moved - abs(distance_to_move)) < 0.1  # 如果误差小于10厘米，则认为成功

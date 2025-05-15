@@ -15,6 +15,7 @@ from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
 from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.localization_lcmt import localization_lcmt
 from utils.image_raw import ImageProcessor
+from utils.marker_client import MarkerRunner
 
 from task_1.task_1 import run_task_1
 from task_5.task_5 import run_task_5
@@ -63,11 +64,14 @@ class Robot_Ctrl(object):
         self.rec_msg = robot_control_response_lcmt()
         self.odo_msg = localization_lcmt()
         self.image_processor = ImageProcessor()
+        # DEBUG
+        self.marker_runner = MarkerRunner()
         self.send_lock = Lock()
         self.delay_cnt = 0
         self.mode_ok = 0
         self.gait_ok = 0
         self.runing = 1
+        # 初始化 MarkerRunner
 
     def run(self):
         self.lc_r.subscribe("robot_control_response", self.msg_handler)
@@ -76,6 +80,7 @@ class Robot_Ctrl(object):
         self.rec_thread.start()
         self.odo_thread.start()
         self.image_processor.run()
+        self.marker_runner.run()
 
     def msg_handler(self, channel, data):
         self.rec_msg = robot_control_response_lcmt().decode(data)
@@ -126,12 +131,31 @@ class Robot_Ctrl(object):
         self.cmd_msg = msg
         self.send_lock.release()
 
+    def place_marker(self, x, y, z, color, observe=False):
+        """调用 MarkerRunner 放置标志物"""
+        if self.marker_runner is None or self.marker_runner.marker_client is None:
+            print("MarkerRunner 未初始化，无法放置标志物")
+            return None
+        try:
+            response = self.marker_runner.send_request(x, y, z, color, observe=observe)
+            print(f"放置标志物结果: {response.success}, 消息: {response.message}")
+            return response
+        except Exception as e:
+            print(f"放置标志物时发生异常: {e}")
+            return None
+
     def quit(self):
         self.runing = 0
         self.rec_thread.join()
         self.send_thread.join()
         self.image_processor.destroy()
-        
+        # 销毁 MarkerRunner
+        if hasattr(self, 'marker_runner') and self.marker_runner is not None:
+            try:
+                self.marker_runner.destroy()
+            except Exception as e:
+                print(f"MarkerRunner 销毁失败: {e}")
+
 # Main function
 if __name__ == '__main__':
     main()
