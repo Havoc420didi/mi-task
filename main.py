@@ -18,6 +18,7 @@ from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.localization_lcmt import localization_lcmt
 from utils.image_raw import ImageProcessor
 from utils.marker_client import MarkerRunner
+from utils.base_msg import BaseMsg
 
 from task_1.task_1 import run_task_1
 from task_5.task_5 import run_task_5
@@ -78,7 +79,9 @@ class Robot_Ctrl(object):
         # 新增: 校准相关变量
         self.is_calibrated = False  # 是否已完成校准
         self.calibration_offset = [0, 0, 0]  # 校准偏移量
-        # 初始化 MarkerRunner
+
+        # 新增: 基础消息
+        self.base_msg = BaseMsg(self, self.cmd_msg)
 
     def run(self):
         self.lc_r.subscribe("robot_control_response", self.msg_handler)
