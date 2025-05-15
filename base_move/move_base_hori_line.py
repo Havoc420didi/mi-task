@@ -483,7 +483,10 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
 
     if observe:
         print(f"旋转过程结束，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]")
+        print(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}')
     ctrl.base_msg.stop()
+    if observe:
+        print(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}')
     
     # 记录停止前的角度
     pre_stop_yaw = ctrl.odo_msg.rpy[2]

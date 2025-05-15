@@ -13,15 +13,15 @@ def run_task_1(ctrl, msg):
 
     # v2
     print('😺 task 1 - 1')
-    arc_turn_around_hori_line(ctrl, msg, angle_deg=70, left=False, observe=observe)
-
+    arc_turn_around_hori_line(ctrl, msg, angle_deg=85, left=False, observe=observe)
+    
     print('😺 task 1 - 2')
     move_to_hori_line(ctrl, msg, target_distance=1, observe=observe)
 
-    return 
-
     print('😺 task 1 - 3')
-    arc_turn_around_hori_line(ctrl, msg, angle_deg=160, left=True, observe=observe)
+    arc_turn_around_hori_line(ctrl, msg, angle_deg=180, target_distance=0.4, left=True, observe=observe)
+
+    return
 
     print('😺 task 1 - 4')
     move_to_hori_line(ctrl, msg, observe=observe)
