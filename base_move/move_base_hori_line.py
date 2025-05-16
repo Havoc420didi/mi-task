@@ -327,7 +327,8 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
 def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distance=0.2, 
                               pass_align=False,
                               scan_qrcode=False, qr_check_interval=0.3, 
-                              observe=False,):
+                              observe=False,
+                              bad_big_angle_corret=False):
     """
     对准前方横线，然后以计算出来的距离为半径，做一个向左或向右的圆弧旋转。
     参数:
@@ -340,6 +341,8 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         observe: 是否打印调试信息
         scan_qrcode: 是否在旋转过程中扫描QR码，默认为False
         qr_check_interval: QR码检查间隔时间(秒)，默认为0.3秒
+
+        bad_big_angle_corret: 是否对大角度错误进行修正，默认为False # TODO clear
     返回:
         bool或元组: 如果scan_qrcode为False，返回bool表示是否成功完成操作；
                   如果scan_qrcode为True，返回(bool, str)元组，表示(是否成功完成操作, QR码扫描结果)
@@ -468,13 +471,12 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     start_position = list(ctrl.odo_msg.xyz)
     
     # 在起点放置蓝色标记
-    if observe and hasattr(ctrl, 'place_marker'):
-        # 获取当前姿态
-        yaw = ctrl.odo_msg.rpy[2]
-        ctrl.place_marker(start_position[0], start_position[1], 
-                        start_position[2] if len(start_position) > 2 else 0.0, 
-                        'blue', observe=True)
-        print(f"在起点位置放置蓝色标记: {start_position}")
+    # TEST 获取当前姿态
+    yaw = ctrl.odo_msg.rpy[2]
+    ctrl.place_marker(start_position[0], start_position[1], 
+                    start_position[2] if len(start_position) > 2 else 0.0, 
+                    'blue', observe=True)
+    print(f"在起点位置放置蓝色标记: {start_position}")
     
     # 计算圆心位置 - 相对于机器人前进方向的左侧或右侧
     # 圆心与机器人当前位置的距离就是圆弧半径
@@ -729,7 +731,10 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     
     final_angle_deg = math.degrees(final_angle_turned)
     # 这里使用原始目标角度进行比较
-    target_angle_deg = angle_deg if left else -angle_deg
+    if not bad_big_angle_corret:
+        target_angle_deg = angle_deg if left else -angle_deg
+    else:
+        target_angle_deg = -angle_deg if left else angle_deg
     
     if observe:
         # 输出停止过程中角度变化
