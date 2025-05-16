@@ -373,13 +373,6 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     else:
         print("跳过对准步骤")
 
-    # 校准后检查是否已经扫描到QR码
-    if scan_qrcode:
-        qr_data, scan_time = ctrl.image_processor.get_last_qr_result()
-        if qr_data:
-            qr_result = qr_data
-            print(f"🔍 校准过程中已扫描到QR码: {qr_data}")
-
     # 2. 检测横线并计算距离
     image = ctrl.image_processor.get_current_image()
     edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
@@ -432,10 +425,10 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     
     # 设定角速度（rad/s），可根据实际调整
     # 减小基础角速度，增加精度
-    if angle_deg >= 170:
-        base_w = 0.5  # 大角度旋转时使用更小的基础角速度，提高精度
-    else:
-        base_w = 0.8  # 原来是0.6
+    # if angle_deg >= 170:
+    #     base_w = 0.5  # 大角度旋转时使用更小的基础角速度，提高精度
+    # else:
+    base_w = 0.8  # 原来是0.6
 
     w = base_w if left else -base_w  # 左转为正，右转为负
     

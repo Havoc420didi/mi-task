@@ -14,9 +14,9 @@ observe = True
 def run_task_1(ctrl, msg):
     print('🐶 Running task 1...')
 
-    # # v2
-    # print('😺 task 1 - 1')
-    # # 在 arc_turn_around_hori_line 中启用 QR 码扫描
+    # v2
+    print('😺 task 1 - 1')
+    # 在 arc_turn_around_hori_line 中启用 QR 码扫描
     # turn_success, qr_result = arc_turn_around_hori_line(
     #     ctrl=ctrl,
     #     msg=msg,
@@ -26,6 +26,7 @@ def run_task_1(ctrl, msg):
     #     scan_qrcode=True,  # 启用 QR 码扫描
     #     qr_check_interval=0.3  # 每 0.3 秒检查一次扫描结果
     # )
+    # return
     
     # if qr_result:
     #     print(f"🎯 在任务 1-1 中成功扫描到 QR 码: {qr_result}")
@@ -45,7 +46,7 @@ def run_task_1(ctrl, msg):
         angle_deg=180,
         target_distance=0.5,
         left=direction,
-        pass_align=True,
+        # pass_align=True,
         observe=observe,
     )
     
