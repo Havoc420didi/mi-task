@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base_move.move_base_hori_line import move_to_hori_line, arc_turn_around_hori_line, align_to_horizontal_line
 from utils.detect_track import detect_horizontal_track_edge
 from base_move.move_base_hori_line import calculate_distance_to_line
+from base_move.go_straight import go_straight
 
 observe = False
 
@@ -38,7 +39,7 @@ def run_task_1(ctrl, msg):
 
     print('😺 task 1 - 3')
     # direction = True if qr_result == 'A-1' else False
-    # TODO 
+    # TODO
     turn_success = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
@@ -47,13 +48,21 @@ def run_task_1(ctrl, msg):
         left=False, # direction,
         pass_align=True,
         observe=observe,
-
         # TODO clear
         bad_big_angle_corret=True
     )
 
     print('😺 task 1 - 4')
+    move_distance = 0.4
+    go_straight(ctrl, msg, distance=move_distance, speed=0.5, observe=observe)
     # move_to_hori_line(ctrl, msg, target_distance=0.6, observe=observe)
 
     print('😺 task 1 - 5 休眠，模拟装货')
+    ctrl.base_msg.lie_down(wait_time=5000)
+
+    # 站起来
+    ctrl.base_msg.stand_up()
+
+    print('😺 task 1 - 6 back')
+    go_straight(ctrl, msg, distance=-move_distance + 0.1, speed=0.5, observe=observe)
 

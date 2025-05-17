@@ -61,4 +61,26 @@ class BaseMsg:
         self.msg.life_count += 1
         self.ctrl.Send_cmd(self.msg)
         time.sleep(step_time / 1000)
+
+    def lie_down(self, wait_time=500):
+        """发送趴下指令
+        
+        参数:
+            wait_time: 等待时间(毫秒)，默认为500ms
+        """
+        assert wait_time != 0 or wait_time > 3000, "wait_time 必须在 0 or > 3000"
+        self.msg.mode = 7
+        self.msg.gait_id = 1
+        self.msg.duration = wait_time
+        self.msg.life_count += 1
+        self.ctrl.Send_cmd(self.msg)
+        if wait_time:
+            time.sleep(wait_time / 1000)
+
+    def stand_up(self):
+        self.msg.mode = 12
+        self.msg.gait_id = 0
+        self.msg.life_count += 1
+        self.ctrl.Send_cmd(self.msg)
+        self.ctrl.Wait_finish(12, 0)
     

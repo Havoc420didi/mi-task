@@ -31,11 +31,7 @@ def main():
 
     try:
         print("Recovery stand")
-        msg.mode = 12  # Recovery stand
-        msg.gait_id = 0
-        msg.life_count += 1
-        Ctrl.Send_cmd(msg)
-        Ctrl.Wait_finish(12, 0)
+        Ctrl.base_msg.stand_up()
         
         # time.sleep(100) # TEST 
 
