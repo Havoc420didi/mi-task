@@ -1,12 +1,13 @@
 import math
 import time
 import cv2
+import numpy as np
 
 import sys
 import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from utils.detect_track import detect_horizontal_track_edge
+from utils.detect_track import detect_horizontal_track_edge, detect_dual_track_lines
 from base_move.turn_degree import turn_degree
 from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
@@ -860,6 +861,250 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     # 统一返回结果格式
     return True, res
 
+def follow_dual_tracks(ctrl, msg, speed=0.5, max_time=30, target_distance=None, observe=False):
+    """
+    控制机器狗在双轨道线中间行走
+    
+    参数:
+    ctrl: Robot_Ctrl 对象，包含里程计信息
+    msg: robot_control_cmd_lcmt 对象，用于发送命令
+    speed: 前进速度(米/秒)，默认为0.5米/秒
+    max_time: 最大行走时间(秒)，默认为30秒
+    target_distance: 目标移动距离(米)，如果设置，则达到此距离后停止
+    observe: 是否输出中间状态信息和可视化结果，默认为False
+    
+    返回:
+    bool: 是否成功完成双轨道跟随
+    """
+    section("开始双轨道跟随", "轨道跟随")
+    
+    # 设置移动命令基本参数
+    msg.mode = 11  # Locomotion模式
+    msg.gait_id = 26  # 自变频步态
+    msg.duration = 0  # wait next cmd
+    msg.step_height = [0.06, 0.06]  # 抬腿高度
+    
+    # 记录起始时间
+    start_time = time.time()
+    
+    # 记录起始位置
+    start_position = list(ctrl.odo_msg.xyz)
+    if observe:
+        debug(f"起始位置: {start_position}", "位置")
+        if target_distance:
+            info(f"目标距离: {target_distance}米", "目标")
+        # 在起点放置绿色标记
+        if hasattr(ctrl, 'place_marker'):
+            ctrl.place_marker(start_position[0], start_position[1], start_position[2] if len(start_position) > 2 else 0.0, 'green', observe=True)
+    
+    # PID控制参数
+    kp = 0.005  # 比例系数
+    ki = 0.0002  # 积分系数
+    kd = 0.001  # 微分系数
+    
+    # PID控制变量
+    previous_error = 0
+    integral = 0
+    
+    # 最大角速度限制
+    max_angular_velocity = 0.5  # rad/s
+    
+    # 记录成功检测到双轨道的次数和总次数，用于计算检测成功率
+    detection_success_count = 0
+    detection_total_count = 0
+    
+    # 帧间滤波参数
+    filter_size = 5  # 滤波队列大小
+    deviation_queue = []  # 偏差值队列
+    last_valid_deviation = 0  # 上一次有效的偏差值
+    last_valid_center_info = None  # 上一次有效的中心信息
+    
+    # 开始跟随循环
+    distance_moved = 0
+    while time.time() - start_time < max_time:
+        # 检查距离条件
+        if target_distance and distance_moved >= target_distance:
+            if observe:
+                success(f"已达到目标距离 {target_distance}米，停止移动", "完成")
+            break
+        
+        # 获取当前图像
+        image = ctrl.image_processor.get_current_image()
+        
+        # 检测双轨道线
+        detection_total_count += 1
+        center_info, left_info, right_info = detect_dual_track_lines(image, observe=observe)
+        
+        # 使用帧间滤波增强稳定性
+        if center_info is not None:
+            detection_success_count += 1
+            
+            # 保存有效的中心信息
+            last_valid_center_info = center_info
+            
+            # 获取当前偏差
+            current_deviation = center_info["deviation"]
+            last_valid_deviation = current_deviation
+            
+            # 添加到队列
+            deviation_queue.append(current_deviation)
+            if len(deviation_queue) > filter_size:
+                deviation_queue.pop(0)
+            
+            # 计算滤波后的偏差值 (去除最大和最小值后的平均)
+            if len(deviation_queue) >= 3:
+                filtered_deviations = sorted(deviation_queue)[1:-1] if len(deviation_queue) > 2 else deviation_queue
+                filtered_deviation = sum(filtered_deviations) / len(filtered_deviations)
+            else:
+                filtered_deviation = current_deviation
+            
+            if observe and time.time() % 0.5 < 0.02:
+                debug(f"原始偏差: {current_deviation}px, 滤波后: {filtered_deviation}px", "滤波")
+            
+            # 计算PID控制
+            error = -filtered_deviation  # 负值表示需要向右转，正值表示需要向左转
+            
+            # 比例项
+            p_control = kp * error
+            
+            # 积分项 (添加积分限制以防止积分饱和)
+            integral += error
+            integral = max(-1000, min(1000, integral))  # 限制积分范围
+            i_control = ki * integral
+            
+            # 微分项
+            derivative = error - previous_error
+            d_control = kd * derivative
+            previous_error = error
+            
+            # 计算总的角速度控制量
+            angular_velocity = p_control + i_control + d_control
+            
+            # 限制角速度范围
+            angular_velocity = max(-max_angular_velocity, min(max_angular_velocity, angular_velocity))
+            
+            # 动态调整前进速度 - 偏差越大，速度越慢
+            adaptive_speed = speed
+            if abs(filtered_deviation) > 100:  # 如果偏差较大
+                # 根据偏差大小动态调整速度，最低降至60%
+                deviation_factor = max(0.6, 1.0 - abs(filtered_deviation) / 1000.0)
+                adaptive_speed = speed * deviation_factor
+                if observe and time.time() % 0.5 < 0.02:
+                    debug(f"偏差较大({filtered_deviation:.1f}px)，调整速度至 {adaptive_speed:.2f}m/s", "速度")
+            
+            if observe and time.time() % 0.5 < 0.02:
+                debug(f"偏差: {filtered_deviation:.1f}px, P: {p_control:.4f}, I: {i_control:.4f}, D: {d_control:.4f}, 角速度: {angular_velocity:.4f}", "控制")
+            
+            # 设置速度命令
+            msg.vel_des = [adaptive_speed, 0, angular_velocity]
+        else:
+            warning("未检测到双轨道线", "警告")
+            
+            # 如果有之前的有效检测结果，使用上一次的控制值来平滑过渡
+            if last_valid_center_info is not None and len(deviation_queue) > 0:
+                # 使用上一次的有效偏差，但降低其影响（乘以衰减因子）
+                decay_factor = 0.8
+                decayed_deviation = last_valid_deviation * decay_factor
+                
+                # 计算PID控制
+                error = -decayed_deviation
+                
+                # 更新PID控制值但不更新积分项
+                p_control = kp * error
+                i_control = ki * integral
+                d_control = 0  # 不使用微分项以避免抖动
+                
+                # 计算总的角速度控制量，但降低其幅度
+                angular_velocity = (p_control + i_control) * 0.7
+                
+                # 限制角速度范围
+                angular_velocity = max(-max_angular_velocity/2, min(max_angular_velocity/2, angular_velocity))
+                
+                # 降低速度以增加安全性
+                reduced_speed = speed * 0.8
+                
+                if observe:
+                    warning(f"使用上一帧数据，偏差: {decayed_deviation:.1f}px, 角速度: {angular_velocity:.4f}, 速度: {reduced_speed:.2f}m/s", "恢复")
+                
+                # 设置速度命令
+                msg.vel_des = [reduced_speed, 0, angular_velocity]
+            else:
+                # 如果连续多次无法检测到轨道，降低速度直线行走
+                if detection_total_count > 5 and detection_success_count / detection_total_count < 0.3:
+                    reduced_speed = speed * 0.6  # 降低至60%的速度
+                    msg.vel_des = [reduced_speed, 0, 0]
+                    if observe:
+                        warning(f"检测成功率低，降低速度至 {reduced_speed:.2f}m/s", "警告")
+                else:
+                    # 如果刚开始无法检测，使用原速度直线行走
+                    msg.vel_des = [speed, 0, 0]
+        
+        # 发送命令
+        msg.life_count += 1
+        ctrl.Send_cmd(msg)
+        
+        # 短暂延时
+        time.sleep(0.05)
+        
+        # 计算已移动距离
+        current_position = ctrl.odo_msg.xyz
+        dx = current_position[0] - start_position[0]
+        dy = current_position[1] - start_position[1]
+        distance_moved = math.sqrt(dx*dx + dy*dy)
+        
+        if observe and time.time() % 0.5 < 0.02:  # 每0.5秒左右打印一次
+            info(f"已移动: {distance_moved:.3f}米", "移动")
+            if target_distance:
+                progress = (distance_moved / target_distance) * 100
+                info(f"进度: {progress:.1f}%", "进度")
+    
+    # 平滑停止
+    if observe:
+        info("开始平滑停止", "停止")
+    
+    # 先降低速度再停止，实现平滑停止
+    slowdown_steps = 5
+    for i in range(slowdown_steps, 0, -1):
+        slowdown_factor = i / slowdown_steps
+        msg.vel_des = [speed * slowdown_factor, 0, 0]
+        msg.life_count += 1
+        ctrl.Send_cmd(msg)
+        time.sleep(0.1)
+    
+    # 最后完全停止
+    ctrl.base_msg.stop()
+    
+    # 计算最终移动距离
+    final_position = ctrl.odo_msg.xyz
+    dx = final_position[0] - start_position[0]
+    dy = final_position[1] - start_position[1]
+    final_distance = math.sqrt(dx*dx + dy*dy)
+    
+    if observe:
+        # 在终点放置红色标记
+        end_position = list(final_position)
+        if hasattr(ctrl, 'place_marker'):
+            ctrl.place_marker(end_position[0], end_position[1], end_position[2] if len(end_position) > 2 else 0.0, 'red', observe=True)
+        
+        success(f"双轨道跟随完成，总移动距离: {final_distance:.3f}米", "完成")
+        
+        # 显示检测成功率
+        if detection_total_count > 0:
+            detection_rate = (detection_success_count / detection_total_count) * 100
+            info(f"轨迹检测成功率: {detection_rate:.1f}% ({detection_success_count}/{detection_total_count})", "统计")
+    
+    # 如果有目标距离，判断是否达到目标
+    if target_distance:
+        is_success = abs(final_distance - target_distance) < 0.2  # 误差在20cm内算成功
+        if observe:
+            if is_success:
+                success(f"成功到达目标距离，误差: {abs(final_distance - target_distance):.2f}米", "成功")
+            else:
+                warning(f"未能精确到达目标距离，误差: {abs(final_distance - target_distance):.2f}米", "警告")
+        return is_success
+    
+    return True
+
 # 用法示例
 if __name__ == "__main__":
     move_to_hori_line(None, None, observe=True)
@@ -867,3 +1112,6 @@ if __name__ == "__main__":
     arc_turn_around_hori_line(None, None, angle_deg=90, left=True, observe=True)
     # 180度右转
     arc_turn_around_hori_line(None, None, angle_deg=180, left=False, observe=True)
+    # 双轨道跟随
+    follow_dual_tracks(None, None, observe=True)
+    
