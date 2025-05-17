@@ -1,5 +1,13 @@
 import math
 import time
+import sys
+import os
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+
+# 创建本模块特定的日志记录器
+logger = get_logger("旋转控制")
 
 def turn_degree(ctrl, msg, degree=90, absolute=False):
     """
@@ -49,7 +57,7 @@ def turn_degree(ctrl, msg, degree=90, absolute=False):
     
     # 获取旋转方向和距离
     direction, dist = circle_dist(target_yaw, current_yaw)
-    print(f'开始旋转: 当前角度={math.degrees(current_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°')
+    info(f"开始旋转: 当前角度={math.degrees(current_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°", "旋转")
     
     if abs(dist) > limit:
         # 主要转向
@@ -65,13 +73,16 @@ def turn_degree(ctrl, msg, degree=90, absolute=False):
         
         # 发送命令
         ctrl.Send_cmd(msg)
+        debug(f"发送旋转命令：方向={'逆时针' if direction > 0 else '顺时针'}, 持续时间={msg.duration}", "旋转")
         
         # 等待转向完成
-        time.sleep(7 * abs(dist) / 1.57)
+        wait_time = 7 * abs(dist) / 1.57
+        debug(f"等待旋转完成: {wait_time:.2f}秒", "时间")
+        time.sleep(wait_time)
         
         # 获取当前角度
         current_yaw = ctrl.odo_msg.rpy[2]
-        print(f'主要转向完成: 当前角度={math.degrees(current_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°')
+        info(f"主要转向完成: 当前角度={math.degrees(current_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°", "角度")
         
         # 计算剩余误差
         remaining_dist = target_yaw - current_yaw
@@ -82,6 +93,7 @@ def turn_degree(ctrl, msg, degree=90, absolute=False):
         
         # 精细调整（如果误差大于限制）
         if abs(remaining_dist) > limit:
+            warning(f"剩余误差: {math.degrees(remaining_dist):.2f}°, 需要进行微调", "角度")
             # 进行微调
             const_int_tiny = 1200  # 微调使用较小的系数
             
@@ -95,19 +107,26 @@ def turn_degree(ctrl, msg, degree=90, absolute=False):
             
             # 发送命令
             ctrl.Send_cmd(msg)
+            debug(f"发送微调命令：方向={'逆时针' if remaining_dist > 0 else '顺时针'}, 持续时间={msg.duration}", "旋转")
             
             # 等待微调完成
             time.sleep(5)
             
             # 获取最终角度
             final_yaw = ctrl.odo_msg.rpy[2]
-            print(f'微调完成: 最终角度={math.degrees(final_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°')
+            info(f"微调完成: 最终角度={math.degrees(final_yaw):.2f}°, 目标角度={math.degrees(target_yaw):.2f}°", "角度")
             
             final_error = abs(target_yaw - final_yaw)
             if final_error > math.pi:
                 final_error = 2 * math.pi - final_error
             
             # 判断是否成功达到目标
-            return final_error <= limit
+            if final_error <= limit:
+                success(f"旋转成功，误差在允许范围内: {math.degrees(final_error):.2f}°", "成功")
+                return True
+            else:
+                warning(f"旋转完成，但误差超出允许范围: {math.degrees(final_error):.2f}° > {math.degrees(limit):.2f}°", "警告")
+                return False
     
+    success("旋转成功完成", "完成")
     return True

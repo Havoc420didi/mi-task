@@ -8,6 +8,10 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.detect_track import detect_horizontal_track_edge
 from base_move.turn_degree import turn_degree
+from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+
+# 创建此模块特定的日志记录器
+logger = get_logger("横线移动")
 
 def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
     """
@@ -27,12 +31,12 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
     image = ctrl.image_processor.get_current_image()
     
     while attempts < max_attempts and not aligned:
-        print(f"尝试次数: {attempts+1}/{max_attempts}")
+        section(f"尝试校准横线 {attempts+1}/{max_attempts}", "校准")
         # 检测横向线边缘
         edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0)
         
         if edge_point is None or edge_info is None:
-            print("未检测到横向线，无法进行校准")
+            error("未检测到横向线，无法进行校准", "失败")
             return False
         
         # 获取检测到的斜率和其他信息
@@ -40,12 +44,12 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
         is_horizontal = edge_info["is_horizontal"]
         
         if observe:
-            print(f"检测到横向线，斜率: {slope:.6f}")
-            print(f"是否足够水平: {is_horizontal}")
+            debug(f"检测到横向线，斜率: {slope:.6f}", "检测")
+            info(f"是否足够水平: {is_horizontal}", "检测")
         
         # 如果已经水平，则无需旋转
         if is_horizontal:
-            print("横向线已经水平，无需校准")
+            success("横向线已经水平，无需校准", "完成")
             return True
         
         # 计算需要旋转的角度
@@ -60,7 +64,7 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
         angle_to_rotate = -angle_deg  # 取负值使旋转方向正确
         
         if observe:
-            print(f"需要旋转的角度: {angle_to_rotate:.2f}度")
+            info(f"需要旋转的角度: {angle_to_rotate:.2f}度", "角度")
         
         # 执行旋转
         # 如果角度很小，增加一个小的偏移以确保旋转足够
@@ -74,7 +78,7 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
         turn_success = turn_degree(ctrl, msg, angle_to_rotate, absolute=False)
         
         if observe:
-            print(f"旋转结果: {'成功' if turn_success else '失败'}")
+            info(f"旋转结果: {'成功' if turn_success else '失败'}", "成功" if turn_success else "失败")
         
         # 增加尝试次数
         attempts += 1
@@ -114,7 +118,7 @@ def calculate_distance_to_line(edge_info, camera_height, camera_tilt_angle_deg=0
     # 1. 获取图像中交点到底部的距离(像素)
     distance_in_pixels = edge_info["distance_to_bottom"]
     if observe:
-        print(f"图像中交点到底部的像素距离: {distance_in_pixels}")
+        debug(f"图像中交点到底部的像素距离: {distance_in_pixels}", "距离")
     
     # 2. 获取相机参数
     horizontal_fov_rad = 1.46608  # 水平视场角（弧度）约84度
@@ -127,8 +131,8 @@ def calculate_distance_to_line(edge_info, camera_height, camera_tilt_angle_deg=0
     vertical_fov_deg = math.degrees(vertical_fov_rad)  # 垂直视场角(度)
     
     if observe:
-        print(f"相机参数: 水平FOV={math.degrees(horizontal_fov_rad):.1f}°, 垂直FOV={vertical_fov_deg:.1f}°")
-        print(f"图像尺寸: {image_width_px}x{image_height_px}, 宽高比: {aspect_ratio:.2f}")
+        debug(f"相机参数: 水平FOV={math.degrees(horizontal_fov_rad):.1f}°, 垂直FOV={vertical_fov_deg:.1f}°", "计算")
+        debug(f"图像尺寸: {image_width_px}x{image_height_px}, 宽高比: {aspect_ratio:.2f}", "计算")
     
     # 4. 直接计算视线角度
     
@@ -155,18 +159,18 @@ def calculate_distance_to_line(edge_info, camera_height, camera_tilt_angle_deg=0
     view_angle_rad = center_to_line_angle_rad - camera_tilt_rad
     
     if observe:
-        print(f"视场角度关系:")
-        print(f"  - 图像底部到横线角度: {math.degrees(bottom_to_line_angle_rad):.2f}°")
-        print(f"  - 视场中心到横线角度: {math.degrees(center_to_line_angle_rad):.2f}°")
-        print(f"  - 相机倾斜角度: {camera_tilt_angle_deg}°")
-        print(f"  - 最终视线角度: {math.degrees(view_angle_rad):.2f}° ({'向下' if view_angle_rad < 0 else '向上'})")
+        debug("视场角度关系:", "计算")
+        debug(f"  - 图像底部到横线角度: {math.degrees(bottom_to_line_angle_rad):.2f}°", "角度")
+        debug(f"  - 视场中心到横线角度: {math.degrees(center_to_line_angle_rad):.2f}°", "角度")
+        debug(f"  - 相机倾斜角度: {camera_tilt_angle_deg}°", "角度")
+        debug(f"  - 最终视线角度: {math.degrees(view_angle_rad):.2f}° ({'向下' if view_angle_rad < 0 else '向上'})", "角度")
     
     # 5. 防止除零错误或异常值
     # 确保视线角度不接近于0(水平视线无法确定地面交点)
     min_angle_rad = 0.01  # 约0.57度
     if abs(view_angle_rad) < min_angle_rad:
         if observe:
-            print(f"视线角度过小({math.degrees(view_angle_rad):.2f}°)，使用最小角度: {math.degrees(min_angle_rad):.2f}°")
+            warning(f"视线角度过小({math.degrees(view_angle_rad):.2f}°)，使用最小角度: {math.degrees(min_angle_rad):.2f}°", "警告")
         view_angle_rad = -min_angle_rad  # 设为向下的最小角度
     
     # 6. 计算水平距离
@@ -177,11 +181,11 @@ def calculate_distance_to_line(edge_info, camera_height, camera_tilt_angle_deg=0
         ground_distance = camera_height / math.tan(-view_angle_rad)
         
         if observe:
-            print(f"计算公式: 距离 = 相机高度({camera_height}米) / tan(|视线角度|({abs(math.degrees(view_angle_rad)):.2f}°))")
-            print(f"计算结果: 距离 = {ground_distance:.3f}米")
+            info(f"计算公式: 距离 = 相机高度({camera_height}米) / tan(|视线角度|({abs(math.degrees(view_angle_rad)):.2f}°))", "计算")
+            info(f"计算结果: 距离 = {ground_distance:.3f}米", "距离")
     else:  # 视线平行或向上，无法确定地面交点
         if observe:
-            print(f"视线向上或水平，无法计算地面距离")
+            warning(f"视线向上或水平，无法计算地面距离", "警告")
         return 0.5  # 返回一个默认值
     
     # 7. 应用校正和限制
@@ -196,9 +200,9 @@ def calculate_distance_to_line(edge_info, camera_height, camera_tilt_angle_deg=0
     final_distance = max(min_distance, distance)
     
     if observe and final_distance != distance:
-        print(f"应用范围限制: 原始距离 {distance:.3f}米 -> 最终距离 {final_distance:.3f}米")
+        warning(f"应用范围限制: 原始距离 {distance:.3f}米 -> 最终距离 {final_distance:.3f}米", "警告")
     elif observe:
-        print(f"最终距离: {final_distance:.3f}米")
+        info(f"最终距离: {final_distance:.3f}米", "距离")
     
     return final_distance
 
@@ -216,11 +220,11 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     bool: 是否成功到达目标位置
     """
     # 首先校准到水平
-    print("校准到横向线水平")
+    section("校准到横向线水平", "校准")
     aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
     
     if not aligned:
-        print("无法校准到横向线水平，停止移动")
+        error("无法校准到横向线水平，停止移动", "停止")
         return False
     
     # 检测横向线
@@ -228,7 +232,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
     
     if edge_point is None or edge_info is None:
-        print("无法检测到横向线，停止移动")
+        error("无法检测到横向线，停止移动", "停止")
         return False
     
     # 获取相机高度
@@ -238,17 +242,17 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     current_distance = calculate_distance_to_line(edge_info, camera_height, observe=observe)
     
     if current_distance is None:
-        print("无法计算到横向线的距离，停止移动")
+        error("无法计算到横向线的距离，停止移动", "停止")
         return False
     
     if observe:
-        print(f"当前距离: {current_distance:.3f}米, 目标距离: {target_distance:.3f}米")
+        info(f"当前距离: {current_distance:.3f}米, 目标距离: {target_distance:.3f}米", "距离")
     
     # 计算需要移动的距离
     distance_to_move = current_distance - target_distance
     
     if abs(distance_to_move) < 0.05:  # 如果已经很接近目标距离
-        print("已经达到目标距离，无需移动")
+        success("已经达到目标距离，无需移动", "完成")
         return True
     
     # 设置移动命令
@@ -277,8 +281,8 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     start_position = list(ctrl.odo_msg.xyz)  # 转换为列表，因为xyz是元组
     
     if observe:
-        print(f"起始位置: {start_position}")
-        print(f"开始移动: {'前进' if forward else '后退'} {abs(distance_to_move):.3f}米")
+        debug(f"起始位置: {start_position}", "位置")
+        info(f"开始移动: {'前进' if forward else '后退'} {abs(distance_to_move):.3f}米", "移动")
         # 在起点放置绿色标记
         if hasattr(ctrl, 'place_marker'):
             ctrl.place_marker(start_position[0], start_position[1], start_position[2] if len(start_position) > 2 else 0.0, 'green', observe=True)
@@ -306,7 +310,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
         distance_moved = math.sqrt(dx*dx + dy*dy)
         
         if observe and time.time() % 0.5 < 0.02:  # 每0.5秒左右打印一次
-            print(f"已移动: {distance_moved:.3f}米, 目标: {abs(distance_to_move):.3f}米")
+            debug(f"已移动: {distance_moved:.3f}米, 目标: {abs(distance_to_move):.3f}米", "移动")
             
         time.sleep(0.05)  # 小间隔检查位置
     
@@ -315,7 +319,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     ctrl.base_msg.stop()
     
     if observe:
-        print(f"移动完成，平稳停止，通过里程计计算的移动距离: {distance_moved:.3f}米")
+        success(f"移动完成，平稳停止，通过里程计计算的移动距离: {distance_moved:.3f}米", "完成")
         # 在终点放置红色标记
         end_position = list(ctrl.odo_msg.xyz)
         if hasattr(ctrl, 'place_marker'):
@@ -356,35 +360,35 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     if scan_qrcode:
         # 确保image_processor存在
         if not hasattr(ctrl, 'image_processor') or ctrl.image_processor is None:
-            print("警告: 无法启用QR码扫描，image_processor不存在")
+            warning("无法启用QR码扫描，image_processor不存在", "警告")
             scan_qrcode = False
         else:
             # 启动异步扫描
             try:
                 ctrl.image_processor.start_async_scan(interval=0.2)
-                print("已启动异步QR码扫描")
+                info("已启动异步QR码扫描", "扫描")
             except Exception as e:
-                print(f"启动QR码扫描失败: {e}")
+                error(f"启动QR码扫描失败: {e}", "失败")
                 scan_qrcode = False
     
     # 1. 对准横线
     if not pass_align:
-        print("校准到横向线水平")
+        section("校准到横向线水平", "校准")
         aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
         if not aligned:
-            print("无法校准到横向线水平，停止动作")
+            error("无法校准到横向线水平，停止动作", "停止")
             if scan_qrcode:
                 ctrl.image_processor.stop_async_scan()
                 return False, None
             return False
     else:
-        print("跳过对准步骤")
+        info("跳过对准步骤", "信息")
 
     # 2. 检测横线并计算距离
     image = ctrl.image_processor.get_current_image()
     edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
     if edge_point is None or edge_info is None:
-        print("无法检测到横向线，停止动作")
+        error("无法检测到横向线，停止动作", "停止")
         if scan_qrcode:
             ctrl.image_processor.stop_async_scan()
             return False, qr_result
@@ -393,7 +397,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     camera_height = 0.355  # 单位: 米
     r = calculate_distance_to_line(edge_info, camera_height, observe=observe)
     if r is None:
-        print("无法计算到横向线的距离，停止动作")
+        error("无法计算到横向线的距离，停止动作", "停止")
         if scan_qrcode:
             ctrl.image_processor.stop_async_scan()
             return False, qr_result
@@ -403,7 +407,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     r -= target_distance
 
     if observe:
-        print(f"当前距离: {r:.3f}米")
+        info(f"当前距离: {r:.3f}米", "距离")
 
     # 3. 计算圆弧运动参数
     # 根据角度大小调整时间补偿系数
@@ -425,7 +429,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         actual_angle_deg = angle_deg  # 对于180度旋转，使用完整角度，不进行缩放
     
     if observe and actual_angle_deg != angle_deg:
-        print(f"应用角度补偿: 目标{angle_deg}度 -> 实际指令{actual_angle_deg:.1f}度")
+        info(f"应用角度补偿: 目标{angle_deg}度 -> 实际指令{actual_angle_deg:.1f}度", "角度")
         
     angle_rad = math.radians(actual_angle_deg)
     
@@ -448,7 +452,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     
     if observe:
         if effective_r != r:
-            print(f"注意: 实际半径 {r:.3f}米 太小，使用最小半径 {effective_r:.3f}米 计算速度")
+            warning(f"注意: 实际半径 {r:.3f}米 太小，使用最小半径 {effective_r:.3f}米 计算速度", "警告")
     
     t = abs(angle_rad / w)  # 运动时间，取绝对值保证为正
     
@@ -456,8 +460,8 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     t *= time_compensation
     
     if observe:
-        print(f"圆弧半径: {effective_r:.3f}米, 角速度: {w:.3f}rad/s, 线速度: {v:.3f}m/s")
-        print(f"理论运动时间: {abs(angle_rad / w):.2f}s, 应用补偿系数{time_compensation}后: {t:.2f}s")
+        debug(f"圆弧半径: {effective_r:.3f}米, 角速度: {w:.3f}rad/s, 线速度: {v:.3f}m/s", "计算")
+        debug(f"理论运动时间: {abs(angle_rad / w):.2f}s, 应用补偿系数{time_compensation}后: {t:.2f}s", "时间")
 
     # 4. 发送圆弧运动指令
     msg.mode = 11
@@ -479,7 +483,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     ctrl.place_marker(start_position[0], start_position[1], 
                     start_position[2] if len(start_position) > 2 else 0.0, 
                     'blue', observe=True)
-    print(f"在起点位置放置蓝色标记: {start_position}")
+    info(f"在起点位置放置蓝色标记: {start_position}", "位置")
     
     # 计算圆心位置 - 相对于机器人前进方向的左侧或右侧
     # 圆心与机器人当前位置的距离就是圆弧半径
@@ -490,7 +494,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     # 在圆心放置绿色标记
     if observe and hasattr(ctrl, 'place_marker'):
         ctrl.place_marker(center_x, center_y, center_z, 'green', observe=True)
-        print(f"在旋转圆心放置绿色标记: [{center_x:.3f}, {center_y:.3f}, {center_z:.3f}]")
+        info(f"在旋转圆心放置绿色标记: [{center_x:.3f}, {center_y:.3f}, {center_z:.3f}]", "位置")
     
     # 计算目标点的位置 - 旋转后的位置
     # 使用几何关系：目标点是从起点绕圆心旋转angle_rad弧度后的位置
@@ -503,7 +507,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
     # 在目标点放置红色标记
     if observe and hasattr(ctrl, 'place_marker'):
         ctrl.place_marker(target_x, target_y, target_z, 'red', observe=True)
-        print(f"在目标位置放置红色标记: [{target_x:.3f}, {target_y:.3f}, {target_z:.3f}]")
+        info(f"在目标位置放置红色标记: [{target_x:.3f}, {target_y:.3f}, {target_z:.3f}]", "位置")
 
     # 计算圆弧长度
     arc_length = abs(angle_rad * effective_r)
@@ -539,7 +543,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         # 简化旋转逻辑，直接持续旋转一段时间
         rotation_time = t  # 使用计算的理论时间
         if observe:
-            print(f"大角度旋转({angle_deg}度)，将持续旋转 {rotation_time:.2f} 秒")
+            info(f"大角度旋转({angle_deg}度)，将持续旋转 {rotation_time:.2f} 秒", "旋转")
             
         # 发送固定时间的旋转命令
         start_time = time.time()
@@ -560,7 +564,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                     angle_turned -= 2 * math.pi
                 while angle_turned < -math.pi:
                     angle_turned += 2 * math.pi
-                print(f"全速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 已用时间: {elapsed_time:.2f}s/{rotation_time:.2f}s")
+                debug(f"全速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 已用时间: {elapsed_time:.2f}s/{rotation_time:.2f}s", "旋转")
             
             # 检查QR码扫描结果（如果启用）
             if scan_qrcode:
@@ -569,14 +573,14 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                     qr_data, scan_time = ctrl.image_processor.get_last_qr_result()
                     if qr_data and scan_time > start_time:
                         qr_result = qr_data
-                        print(f"🔍 在旋转过程中扫描到QR码: {qr_data}")
+                        success(f"在旋转过程中扫描到QR码: {qr_data}", "扫描")
                     last_qr_check_time = current_time
             
             time.sleep(0.05)
         
         # 后段减速，减少减速幅度，保持更高速度
         if observe:
-            print(f"进入减速阶段")
+            info(f"进入减速阶段", "旋转")
         
         # 减速到70%，保持前进速度和角速度的比例关系
         reduced_w = w * 0.7  # 原来是0.5
@@ -602,7 +606,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                     angle_turned -= 2 * math.pi
                 while angle_turned < -math.pi:
                     angle_turned += 2 * math.pi
-                print(f"减速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 已用时间: {time.time() - start_time:.2f}s/{total_rotation_time:.2f}s")
+                debug(f"减速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 已用时间: {time.time() - start_time:.2f}s/{total_rotation_time:.2f}s", "旋转")
             
             # 检查QR码扫描结果（如果启用）
             if scan_qrcode:
@@ -611,7 +615,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                     qr_data, scan_time = ctrl.image_processor.get_last_qr_result()
                     if qr_data and scan_time > start_time:
                         qr_result = qr_data
-                        print(f"🔍 在旋转过程中扫描到QR码: {qr_data}")
+                        success(f"在旋转过程中扫描到QR码: {qr_data}", "扫描")
                     last_qr_check_time = current_time
             
             time.sleep(0.05)
@@ -687,19 +691,19 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                     time.sleep(0.03)  # 短暂延迟，让减速命令更有效
                 
                 if observe and time.time() % 0.5 < 0.02:  # 每0.5秒左右打印一次
-                    print(f"减速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 速度因子: {speed_factor:.2f}, 当前角速度: {current_w:.3f}rad/s")
+                    debug(f"减速阶段 - 已旋转: {math.degrees(angle_turned):.2f}度, 速度因子: {speed_factor:.2f}, 当前角速度: {current_w:.3f}rad/s", "旋转")
             else:
                 if observe and time.time() % 0.5 < 0.02:  # 每0.5秒左右打印一次
-                    print(f"已移动: {distance_moved:.3f}米, 已旋转: {math.degrees(angle_turned):.2f}度")
+                    debug(f"已移动: {distance_moved:.3f}米, 已旋转: {math.degrees(angle_turned):.2f}度", "旋转")
             
             time.sleep(0.05)
 
     if observe:
-        print(f"旋转过程结束，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]")
-        print(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}')
+        info(f"旋转过程结束，当前速度: [{current_v:.3f}, 0, {current_w:.3f}]", "停止")
+        debug(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}°', "角度")
     ctrl.base_msg.stop()
     if observe:
-        print(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}')
+        debug(f'{math.degrees(ctrl.odo_msg.rpy[2]):.2f}°', "角度")
     
     # 记录停止前的角度
     pre_stop_yaw = ctrl.odo_msg.rpy[2]
@@ -719,12 +723,12 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         ctrl.place_marker(end_position[0], end_position[1], 
                         end_position[2] if len(end_position) > 2 else 0.0, 
                         'yellow', observe=True)
-        print(f"在实际结束位置放置黄色标记: {end_position}")
+        info(f"在实际结束位置放置黄色标记: {end_position}", "位置")
         
         # 计算实际位置与预期位置的偏差
         position_error = math.sqrt((end_position[0] - target_x)**2 + 
                                    (end_position[1] - target_y)**2)
-        print(f"位置误差: {position_error:.3f}米")
+        info(f"位置误差: {position_error:.3f}米", "距离")
     
     # 角度归一化处理
     while final_angle_turned > math.pi:
@@ -746,8 +750,8 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
             stop_angle_diff -= 360
         while stop_angle_diff < -180:
             stop_angle_diff += 360
-        print(f"停止过程中旋转了: {stop_angle_diff:.2f}度")
-        print(f"旋转完成，目标角度: {target_angle_deg:.2f}度, 实际角度: {final_angle_deg:.2f}度")
+        debug(f"停止过程中旋转了: {stop_angle_diff:.2f}度", "角度")
+        info(f"旋转完成，目标角度: {target_angle_deg:.2f}度, 实际角度: {final_angle_deg:.2f}度", "角度")
     
     # 检查是否需要微调
     angle_error = abs(final_angle_deg - target_angle_deg)
@@ -759,7 +763,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         
     if angle_error > adjustment_threshold:  # 如果误差超过阈值
         if observe:
-            print(f"角度误差: {angle_error:.2f}度，进行微调")
+            warning(f"角度误差: {angle_error:.2f}度，进行微调", "角度")
         
         # 计算需要微调的角度
         adjust_angle = target_angle_deg - final_angle_deg
@@ -785,7 +789,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
             adjust_angle = adjust_angle * adjusted_compensation
             
             if observe:
-                print(f"误差较大({angle_error:.2f}度)，使用更保守的补偿系数{adjusted_compensation:.2f}进行一次性校准: {adjust_angle:.2f}度")
+                info(f"误差较大({angle_error:.2f}度)，使用更保守的补偿系数{adjusted_compensation:.2f}进行一次性校准: {adjust_angle:.2f}度", "角度")
             
             # 使用turn_degree函数进行微调
             turn_success = turn_degree(ctrl, msg, adjust_angle, absolute=False)
@@ -805,12 +809,12 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                 
                 current_angle_deg = math.degrees(current_angle_turned)
                 remaining_error = target_angle_deg - current_angle_deg
-                print(f"校准后的角度: {current_angle_deg:.2f}度, 剩余误差: {remaining_error:.2f}度")
+                info(f"校准后的角度: {current_angle_deg:.2f}度, 剩余误差: {remaining_error:.2f}度", "角度")
         else:
             adjust_angle *= compensation_factor
             
             if observe:
-                print(f"应用补偿系数{compensation_factor}后的微调角度: {adjust_angle:.2f}度")
+                info(f"应用补偿系数{compensation_factor}后的微调角度: {adjust_angle:.2f}度", "角度")
             
             # 使用turn_degree函数进行微调
             turn_success = turn_degree(ctrl, msg, adjust_angle, absolute=False)
@@ -828,23 +832,23 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
                 
                 current_angle_deg = math.degrees(current_angle_turned)
                 remaining_error = target_angle_deg - current_angle_deg
-                print(f"校准后的角度: {current_angle_deg:.2f}度, 剩余误差: {remaining_error:.2f}度")
+                info(f"校准后的角度: {current_angle_deg:.2f}度, 剩余误差: {remaining_error:.2f}度", "角度")
         
         if observe:
-            print(f"微调结果: {'成功' if turn_success else '失败'}")
+            info(f"微调结果: {'成功' if turn_success else '失败'}", "成功" if turn_success else "失败")
     
     # 移动完成后再检查一次QR码扫描结果
     if scan_qrcode:
         qr_data, scan_time = ctrl.image_processor.get_last_qr_result()
         if qr_data and (qr_result is None or scan_time > last_qr_check_time):
             qr_result = qr_data
-            print(f"🔍 旋转完成后最终扫描到QR码: {qr_data}")
+            success(f"旋转完成后最终扫描到QR码: {qr_data}", "扫描")
         
         # 停止异步扫描
         ctrl.image_processor.stop_async_scan()
     
     if observe:
-        print("圆弧转弯完成")
+        success("圆弧转弯完成", "完成")
 
     # 根据scan_qrcode参数返回不同格式的结果
     if scan_qrcode:

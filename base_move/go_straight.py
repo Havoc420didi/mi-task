@@ -5,6 +5,10 @@ import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.localization_lcmt import localization_lcmt
+from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+
+# 创建本模块特定的日志记录器
+logger = get_logger("直线移动")
 
 def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     """
@@ -22,7 +26,7 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     """
     # 参数验证
     if abs(distance) < 0.01:
-        print("距离太短，无需移动")
+        info("距离太短，无需移动", "信息")
         return True
         
     # 限制速度范围
@@ -38,8 +42,8 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     start_yaw = ctrl.odo_msg.rpy[2]  # 记录起始朝向，用于保持直线
     
     if observe:
-        print(f"起始位置: {start_position}")
-        print(f"开始{'前进' if forward else '后退'} {abs_distance:.3f}米，速度: {abs(move_speed):.2f}米/秒")
+        debug(f"起始位置: {start_position}", "位置")
+        info(f"开始{'前进' if forward else '后退'} {abs_distance:.3f}米，速度: {abs(move_speed):.2f}米/秒", "移动")
         # 在起点放置标记
         if hasattr(ctrl, 'place_marker'):
             ctrl.place_marker(start_position[0], start_position[1], 
@@ -122,7 +126,7 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
                 new_speed = actual_speed * slow_factor
                 
                 if observe and abs(new_speed - msg.vel_des[0]) > 0.05:
-                    print(f"减速: {msg.vel_des[0]:.2f} -> {new_speed:.2f} 米/秒 (完成: {completion_ratio*100:.1f}%)")
+                    info(f"减速: {msg.vel_des[0]:.2f} -> {new_speed:.2f} 米/秒 (完成: {completion_ratio*100:.1f}%)", "移动")
                 
                 msg.vel_des[0] = new_speed
                 msg.life_count += 1
@@ -136,7 +140,7 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
                 angular_correction = max(min(angular_correction, 0.2), -0.2)
                 
                 if observe and abs(angular_correction) > 0.05:
-                    print(f"方向修正: 偏差 {math.degrees(yaw_error):.1f}度，应用角速度 {angular_correction:.3f}rad/s")
+                    warning(f"方向修正: 偏差 {math.degrees(yaw_error):.1f}度，应用角速度 {angular_correction:.3f}rad/s", "角度")
                 
                 # 应用角速度修正
                 msg.vel_des[2] = angular_correction
@@ -149,8 +153,8 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
                 ctrl.Send_cmd(msg)
             
             if observe and current_time - start_time > 1 and (current_time % 0.5 < position_check_interval):
-                print(f"已移动: {distance_moved:.3f}米, 目标: {abs_distance:.3f}米 (完成: {completion_ratio*100:.1f}%)")
-                print(f"当前速度: [{msg.vel_des[0]:.2f}, {msg.vel_des[1]:.2f}, {msg.vel_des[2]:.2f}]")
+                debug(f"已移动: {distance_moved:.3f}米, 目标: {abs_distance:.3f}米 (完成: {completion_ratio*100:.1f}%)", "距离")
+                debug(f"当前速度: [{msg.vel_des[0]:.2f}, {msg.vel_des[1]:.2f}, {msg.vel_des[2]:.2f}]", "移动")
             
             # 更新最后检查时间和位置
             last_check_time = current_time
@@ -171,7 +175,7 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     actual_distance = math.sqrt(dx*dx + dy*dy)
     
     if observe:
-        print(f"移动完成，从里程计计算的移动距离: {actual_distance:.3f}米")
+        success(f"移动完成，从里程计计算的移动距离: {actual_distance:.3f}米", "完成")
         # 在终点放置标记
         if hasattr(ctrl, 'place_marker'):
             ctrl.place_marker(final_position[0], final_position[1], 
@@ -183,8 +187,11 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     success = distance_error < 0.1  # 如果误差小于10厘米，则认为成功
     
     if observe:
-        print(f"目标距离: {abs_distance:.3f}米, 实际距离: {actual_distance:.3f}米, 误差: {distance_error:.3f}米")
-        print(f"移动{'成功' if success else '失败'}")
+        info(f"目标距离: {abs_distance:.3f}米, 实际距离: {actual_distance:.3f}米, 误差: {distance_error:.3f}米", "距离")
+        if success:
+            success(f"移动成功", "成功")
+        else:
+            warning(f"移动失败，误差过大: {distance_error:.3f}米", "失败")
     
     return success
 

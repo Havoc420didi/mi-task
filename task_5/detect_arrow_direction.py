@@ -10,6 +10,10 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from utils.image_raw import ImageProcessor
 from utils.decode_arrow import detect_arrow_direction, visualize_arrow_detection
+from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+
+# 创建本模块特定的日志记录器
+logger = get_logger("箭头检测")
 
 class ArrowDetector:
     def __init__(self, image_processor=None):
@@ -28,7 +32,7 @@ class ArrowDetector:
             self.image_processor.run()
             self.should_destroy = True  # 应该在destroy方法中销毁自己创建的实例
             
-        print("箭头检测器已初始化")
+        info("箭头检测器已初始化", "启动")
     
     def get_arrow_direction(self):
         """
@@ -41,11 +45,23 @@ class ArrowDetector:
         image = self.image_processor.get_current_image()
         
         if image is None:
-            print("警告: 无法获取图像")
+            warning("无法获取图像", "警告")
             return "unknown"
+        
+        debug("正在检测箭头方向...", "检测")
+        start_time = time.time()
         
         # 检测箭头方向
         direction = detect_arrow_direction(image)
+        
+        elapsed = time.time() - start_time
+        timing("箭头检测", elapsed)
+        
+        if direction == "unknown":
+            warning("未能识别箭头方向", "检测")
+        else:
+            success(f"检测到{direction}箭头", "检测")
+            
         return direction
     
     def visualize_current_detection(self, save_path=None):
@@ -59,36 +75,45 @@ class ArrowDetector:
         image = self.image_processor.get_current_image()
         
         if image is None:
-            print("警告: 无法获取图像")
+            warning("无法获取图像", "警告")
             return
+        
+        info(f"可视化箭头检测{' 并保存到 ' + save_path if save_path else ''}", "信息")
         
         # 可视化箭头检测
         visualize_arrow_detection(image, save_path)
+        
+        if save_path:
+            success(f"检测结果已保存到 {save_path}", "完成")
     
     def destroy(self):
         """
         清理资源
         """
         if self.should_destroy:
+            info("正在销毁图像处理器...", "信息")
             self.image_processor.destroy()
-        print("箭头检测器已销毁")
+        success("箭头检测器已销毁", "完成")
 
 def main():
     """
     演示箭头检测器的用法
     """
     try:
+        section("箭头检测演示", "启动")
+        
         # 初始化箭头检测器
         detector = ArrowDetector()
         
         # 等待一段时间，确保图像已经接收
-        print("等待接收图像...")
+        info("等待接收图像...", "信息")
         time.sleep(3)
         
         # 持续检测箭头方向
+        section("开始箭头检测", "检测")
         for i in range(10):  # 检测10次
             direction = detector.get_arrow_direction()
-            print(f"检测到的箭头方向 ({i+1}/10): {direction}")
+            info(f"检测到的箭头方向 ({i+1}/10): {direction}", "检测")
             
             # 可选: 保存第一次检测的可视化结果
             if i == 0:
@@ -97,15 +122,15 @@ def main():
             time.sleep(1)  # 每秒检测一次
     
     except KeyboardInterrupt:
-        print("\n程序被用户中断")
+        warning("\n程序被用户中断", "停止")
     except Exception as e:
-        print(f"发生错误: {e}")
+        error(f"发生错误: {e}", "错误")
     finally:
         # 清理资源
-        print("正在清理资源...")
+        section("清理资源", "停止")
         if 'detector' in locals():
             detector.destroy()
-        print("程序已退出")
+        success("程序已退出", "完成")
 
 if __name__ == "__main__":
     main() 
