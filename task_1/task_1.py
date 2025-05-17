@@ -58,7 +58,7 @@ def run_task_1(ctrl, msg):
     # move_to_hori_line(ctrl, msg, target_distance=0.6, observe=observe)
 
     print('😺 task 1 - 5 休眠，模拟装货')
-    ctrl.base_msg.lie_down(wait_time=5000)
+    ctrl.base_msg.lie_down(wait_time=3000)  # TODO 比赛时改成 5s
 
     # 站起来
     ctrl.base_msg.stand_up()

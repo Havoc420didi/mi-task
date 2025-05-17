@@ -347,6 +347,10 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
         bool或元组: 如果scan_qrcode为False，返回bool表示是否成功完成操作；
                   如果scan_qrcode为True，返回(bool, str)元组，表示(是否成功完成操作, QR码扫描结果)
     """
+
+    # 返回此任务的中间状态
+    res = {}
+
     # 启动异步QR码扫描（如果需要）
     qr_result = None
     if scan_qrcode:
@@ -388,16 +392,15 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
 
     camera_height = 0.355  # 单位: 米
     r = calculate_distance_to_line(edge_info, camera_height, observe=observe)
-
-    # 减去目标距离
-    r -= target_distance
-
     if r is None:
         print("无法计算到横向线的距离，停止动作")
         if scan_qrcode:
             ctrl.image_processor.stop_async_scan()
             return False, qr_result
         return False
+    
+        # 减去目标距离
+    r -= target_distance
 
     if observe:
         print(f"当前距离: {r:.3f}米")
