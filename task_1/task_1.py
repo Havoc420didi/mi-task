@@ -5,10 +5,13 @@ import math
 
 # 添加父目录到路径，以便能够导入utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from base_move.move_base_hori_line import move_to_hori_line, arc_turn_around_hori_line, align_to_horizontal_line
-from utils.detect_track import detect_horizontal_track_edge
-from base_move.move_base_hori_line import calculate_distance_to_line
+from base_move.move_base_hori_line import (
+    arc_turn_around_hori_line,
+    go_straight_by_hori_line,
+    move_to_hori_line
+)
 from base_move.go_straight import go_straight
+from base_move.turn_degree import turn_degree
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 
 # 创建本模块特定的日志记录器
@@ -23,7 +26,7 @@ def run_task_1(ctrl, msg):
     # v2
     section('任务1-1：转弯并扫描QR码', "移动")
     # 在 arc_turn_around_hori_line 中启用 QR 码扫描
-    turn_success, qr_result = arc_turn_around_hori_line(
+    success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
         angle_deg=85,
@@ -33,8 +36,8 @@ def run_task_1(ctrl, msg):
         qr_check_interval=0.3  # 每 0.3 秒检查一次扫描结果
     )
     
-    if qr_result:
-        success(f"在任务1-1中成功扫描到QR码: {qr_result}", "扫描")
+    if res and res['qr_result']:
+        success(f"在任务1-1中成功扫描到QR码: {res['qr_result']}", "扫描")
     else:
         warning("任务1-1中未能扫描到任何QR码", "警告")
 
@@ -43,14 +46,13 @@ def run_task_1(ctrl, msg):
     move_to_hori_line(ctrl, msg, target_distance=1, observe=observe)
 
     section('任务1-3：转弯', "旋转")
-    # direction = True if qr_result == 'A-1' else False
-    # TODO
-    turn_success = arc_turn_around_hori_line(
+    direction = True if res['qr_result'] == 'A-1' else False
+    success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
         angle_deg=170,
         target_distance=0.4,  # TODO 优化这里的参数
-        left=False, # direction,
+        left=direction,
         pass_align=True,
         observe=observe,
         # TODO clear
@@ -59,8 +61,11 @@ def run_task_1(ctrl, msg):
 
     section('任务1-4：直线移动', "移动")
     move_distance = 0.4
-    go_straight(ctrl, msg, distance=move_distance, speed=0.5, observe=observe)
-    # move_to_hori_line(ctrl, msg, target_distance=0.6, observe=observe)
+    if direction:
+        # TODO 这里的校准不一定好用，需要优化
+        go_straight_by_hori_line(ctrl, msg, distance=move_distance, speed=0.5, observe=observe)
+    else:
+        go_straight(ctrl, msg, distance=move_distance, speed=0.5, observe=observe)
 
     section('任务1-5：模拟装货', "停止")
     info('机器人躺下，模拟装货过程', "信息")
@@ -74,7 +79,29 @@ def run_task_1(ctrl, msg):
     ctrl.base_msg.stand_up()
 
     section('任务1-6：返回', "移动")
-    go_straight(ctrl, msg, distance=-move_distance + 0.1, speed=0.5, observe=observe)
+    go_straight(ctrl, msg, distance=-move_distance + res['radius'], speed=0.5, observe=observe)
+    go_straight(ctrl, msg, distance=-move_distance - res['radius'], speed=0.5, observe=observe)
+
+    # turn and back
+    turn_degree(ctrl, msg, degree=-90, absolute=True)
+
+    section('任务1-7：90度转弯', "旋转")
+    success, res = arc_turn_around_hori_line(
+        ctrl=ctrl,
+        msg=msg,
+        angle_deg=-85,
+        left=True,
+        observe=observe
+    )
+
+    section('任务1-8：直线移动', "移动")
+    move_to_hori_line(ctrl, msg, target_distance=0.4, observe=observe)
+
+    section('任务1-9：90度旋转', "旋转")
+    turn_degree(ctrl, msg, degree=90, absolute=True)
+
+    section('任务1-10: y校准，准备 task-2', "移动")
+    # TODO
     
     success("任务1完成", "完成")
 
