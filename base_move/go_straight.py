@@ -184,16 +184,16 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     
     # 判断是否成功完成
     distance_error = abs(actual_distance - abs_distance)
-    success = distance_error < 0.1  # 如果误差小于10厘米，则认为成功
+    go_success = distance_error < 0.1  # 如果误差小于10厘米，则认为成功
     
     if observe:
         info(f"目标距离: {abs_distance:.3f}米, 实际距离: {actual_distance:.3f}米, 误差: {distance_error:.3f}米", "距离")
-        if success:
+        if go_success:
             success(f"移动成功", "成功")
         else:
             warning(f"移动失败，误差过大: {distance_error:.3f}米", "失败")
     
-    return success
+    return go_success
 
 # 用法示例
 if __name__ == "__main__":
