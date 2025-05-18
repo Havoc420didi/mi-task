@@ -43,15 +43,15 @@ def run_task_1(ctrl, msg):
 
     section('任务1-2：移动到横线', "移动")
     # 执行常规的移动操作，不需要 QR 码扫描
-    move_to_hori_line(ctrl, msg, target_distance=1, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=0.8, observe=observe)
 
     section('任务1-3：转弯', "旋转")
-    direction = True if res['qr_result'] == 'A-1' else False
+    direction = False # if res['qr_result'] == 'A-2' else True
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
         angle_deg=170,
-        target_distance=0.4,  # TODO 优化这里的参数
+        target_distance=0.5,  # TODO 优化这里的参数
         left=direction,
         # 
         pass_align=True,
@@ -59,11 +59,15 @@ def run_task_1(ctrl, msg):
         # TODO clear
         bad_big_angle_corret=True
     )
-    
-    return
 
+    if turn_success:
+        success("任务1-3完成", "完成")
+    else:
+        warning("任务1-3失败", "警告")
+        return
+    
     section('任务1-4：直线移动', "移动")
-    move_distance = 0.4
+    move_distance = 0.3
     if direction:
         # TODO 这里的校准不一定好用，需要优化
         go_straight_by_hori_line(ctrl, msg, distance=move_distance, speed=0.5, observe=observe)
@@ -82,8 +86,7 @@ def run_task_1(ctrl, msg):
     ctrl.base_msg.stand_up()
 
     section('任务1-6：返回', "移动")
-    go_straight(ctrl, msg, distance=-move_distance + res['radius'], speed=0.5, observe=observe)
-    go_straight(ctrl, msg, distance=-move_distance - res['radius'], speed=0.5, observe=observe)
+    go_straight(ctrl, msg, distance=-(move_distance + res['radius']), speed=0.5, observe=observe)
 
     # turn and back
     turn_degree(ctrl, msg, degree=-90, absolute=True)

@@ -111,6 +111,9 @@ class Robot_Ctrl(object):
         # if self.odo_msg.timestamp % 100 == 0:
         #     print(self.odo_msg.xyz)
 
+    def odo_reset(self):
+        self.calibration_offset = self.odo_msg.xyz
+
     def rec_responce(self):
         while self.runing:
             self.lc_r.handle()
