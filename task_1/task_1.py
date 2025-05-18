@@ -29,8 +29,7 @@ def run_task_1(ctrl, msg):
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
-        angle_deg=85,
-        left=False,
+        angle_deg=-85,  # 负值表示右转
         observe=observe,
         scan_qrcode=True,  # 启用 QR 码扫描
         qr_check_interval=0.3  # 每 0.3 秒检查一次扫描结果
@@ -50,10 +49,8 @@ def run_task_1(ctrl, msg):
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
-        angle_deg=170,
+        angle_deg=-170,  # 负值表示右转
         target_distance=0.5,  # TODO 优化这里的参数
-        left=direction,
-        # 
         pass_align=True,
         observe=observe,
         # TODO clear
@@ -95,8 +92,7 @@ def run_task_1(ctrl, msg):
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
-        angle_deg=-85,
-        left=True,
+        angle_deg=85,  # 正值表示左转
         observe=observe
     )
 
