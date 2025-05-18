@@ -610,3 +610,240 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True):
     }
     
     return center_info, left_track_info, right_track_info
+
+def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
+    """
+    检测视野左侧黄色轨道线，用于机器狗左侧靠线移动
+    
+    参数:
+    image: 输入图像，可以是文件路径或者已加载的图像数组
+    observe: 是否输出中间状态信息和可视化结果，默认为False
+    delay: 展示每个步骤的等待时间(毫秒)
+    save_log: 是否保存日志和图像
+    
+    返回:
+    tuple: (线信息字典, 最佳跟踪点)
+    """
+    # 如果输入是字符串（文件路径），则加载图像
+    if isinstance(image, str):
+        img = cv2.imread(image)
+    else:
+        img = image.copy()
+    
+    if img is None:
+        error("无法加载图像", "失败")
+        return None, None
+    
+    # 获取图像尺寸
+    height, width = img.shape[:2]
+    
+    # 计算图像中间和左侧区域的范围
+    center_x = width // 2
+    # 主要关注视野的左半部分
+    left_region_width = center_x
+    left_region_height = height
+    left_bound = 0
+    right_bound = center_x
+    bottom_bound = height
+    top_bound = 0
+    
+    if observe:
+        debug("步骤1: 原始图像已加载", "加载")
+        region_img = img.copy()
+        # 绘制左侧搜索区域
+        cv2.rectangle(region_img, (left_bound, top_bound), (right_bound, bottom_bound), (255, 0, 0), 2)
+        cv2.line(region_img, (center_x, 0), (center_x, height), (0, 0, 255), 2)  # 中线
+        cv2.imshow("左侧搜索区域", region_img)
+        cv2.waitKey(delay)
+    
+    # 转换到HSV颜色空间以便更容易提取黄色
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    
+    # 黄色的HSV范围 - 扩大范围以更好地捕捉不同光照条件下的黄色
+    lower_yellow = np.array([15, 80, 80])  # 更宽松的黄色下限
+    upper_yellow = np.array([35, 255, 255])  # 更宽松的黄色上限
+    
+    # 创建黄色的掩码
+    mask = cv2.inRange(hsv, lower_yellow, upper_yellow)
+    
+    # 形态学操作以改善掩码
+    kernel = np.ones((5, 5), np.uint8)  # 增大kernel尺寸
+    mask = cv2.dilate(mask, kernel, iterations=1)
+    mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)  # 添加腐蚀操作去除噪点
+    
+    if observe:
+        debug("步骤2: 创建黄色掩码", "处理")
+        cv2.imshow("黄色掩码", mask)
+        cv2.waitKey(delay)
+    
+    # 裁剪左侧区域
+    left_region_mask = mask[:, left_bound:right_bound]
+    
+    if observe:
+        debug("步骤3: 左侧区域掩码", "处理")
+        cv2.imshow("左侧区域掩码", left_region_mask)
+        cv2.waitKey(delay)
+    
+    # 边缘检测
+    edges = cv2.Canny(mask, 50, 150, apertureSize=3)
+    
+    if observe:
+        debug("步骤4: 边缘检测", "处理")
+        cv2.imshow("边缘检测", edges)
+        cv2.waitKey(delay)
+    
+    # 霍夫变换检测直线
+    lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=25, 
+                           minLineLength=height*0.15, maxLineGap=50)  # 调整参数以检测更长的线段
+    
+    if lines is None or len(lines) == 0:
+        error("未检测到直线", "失败")
+        return None, None
+    
+    if observe:
+        debug(f"步骤5: 检测到 {len(lines)} 条直线", "处理")
+        lines_img = img.copy()
+        for line in lines:
+            x1, y1, x2, y2 = line[0]
+            cv2.line(lines_img, (x1, y1), (x2, y2), (0, 255, 0), 2)
+        cv2.imshow("检测到的直线", lines_img)
+        cv2.waitKey(delay)
+    
+    # 筛选左侧区域内的近似垂直线
+    left_vertical_lines = []
+    for line in lines:
+        x1, y1, x2, y2 = line[0]
+        
+        # 确保线在左侧区域内
+        if not (max(x1, x2) <= right_bound):
+            continue
+        
+        # 计算斜率 (避免除零错误)
+        if abs(x2 - x1) < 5:  # 几乎垂直的线
+            slope = 100  # 设置一个较大的值表示接近垂直
+        else:
+            slope = (y2 - y1) / (x2 - x1)
+        
+        # 筛选接近垂直的线 (斜率较大)
+        if abs(slope) > 0.7:  # 设置较宽松的垂直线斜率阈值
+            line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
+            # 计算线的中点坐标
+            mid_x = (x1 + x2) / 2
+            mid_y = (y1 + y2) / 2
+            
+            # 保存线段、其坐标、斜率和长度
+            left_vertical_lines.append((line[0], mid_x, mid_y, slope, line_length))
+    
+    if len(left_vertical_lines) == 0:
+        error("左侧区域未检测到垂直线", "失败")
+        return None, None
+    
+    if observe:
+        debug(f"步骤6: 左侧区域找到 {len(left_vertical_lines)} 条垂直线", "处理")
+        left_lines_img = img.copy()
+        for line_info in left_vertical_lines:
+            line, _, _, slope, _ = line_info
+            x1, y1, x2, y2 = line
+            cv2.line(left_lines_img, (x1, y1), (x2, y2), (0, 255, 255), 2)
+            # 显示斜率
+            cv2.putText(left_lines_img, f"{slope:.2f}", ((x1+x2)//2, (y1+y2)//2), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
+        cv2.imshow("左侧垂直线", left_lines_img)
+        cv2.waitKey(delay)
+    
+    # 按线段长度和位置进行评分，优先选择更长且更靠近图像左边的线
+    def score_left_line(line_info):
+        _, mid_x, _, _, length = line_info
+        # 线段越长分数越高
+        length_score = min(1.0, length / (height * 0.3))
+        # 越靠近左边分数越高
+        position_score = 1.0 - (mid_x / center_x)
+        # 综合评分
+        return length_score * 0.7 + position_score * 0.3
+    
+    # 对线段进行评分并排序
+    left_vertical_lines = sorted(left_vertical_lines, key=score_left_line, reverse=True)
+    
+    # 选择最佳的左侧线段
+    best_left_line = left_vertical_lines[0]
+    line, mid_x, mid_y, slope, length = best_left_line
+    x1, y1, x2, y2 = line
+    
+    # 确保线段的顺序是从上到下
+    if y1 > y2:
+        x1, x2 = x2, x1
+        y1, y2 = y2, y1
+    
+    # 计算最佳跟踪点 - 选择线段底部较靠近机器人的点
+    tracking_point = (x2, y2) if y2 > y1 else (x1, y1)
+    
+    # 计算线与地面的交点
+    # 使用线段的方程: (y - y1) = slope * (x - x1)
+    # 地面对应图像底部: y = height
+    # 解这个方程得到交点的x坐标
+    if abs(slope) < 0.01:  # 几乎垂直
+        ground_intersection_x = x1
+    else:
+        ground_intersection_x = x1 + (height - y1) / slope
+    ground_intersection = (int(ground_intersection_x), height)
+    
+    # 计算线与图像左边界的距离（以像素为单位）
+    distance_to_left = mid_x
+    
+    result_img = None
+    if observe or save_log:
+        result_img = img.copy()
+        # 绘制检测到的最佳左侧线
+        cv2.line(result_img, (x1, y1), (x2, y2), (255, 0, 0), 2)
+        # 绘制图像中线
+        cv2.line(result_img, (center_x, 0), (center_x, height), (0, 0, 255), 1)
+        # 标记最佳跟踪点和地面交点
+        cv2.circle(result_img, tracking_point, 10, (0, 255, 0), -1)
+        cv2.circle(result_img, ground_intersection, 10, (0, 0, 255), -1)
+        
+        # 显示信息
+        cv2.putText(result_img, f"斜率: {slope:.2f}", (10, 30), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.putText(result_img, f"距左边界: {distance_to_left:.1f}px", (10, 70), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.putText(result_img, f"地面交点: ({ground_intersection[0]}, {ground_intersection[1]})", (10, 110), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        
+        if observe:
+            debug("步骤7: 左侧最佳跟踪线和点", "显示")
+            cv2.imshow("左侧最佳跟踪线和点", result_img)
+            cv2.waitKey(delay)
+        
+    # 保存日志图像
+    if save_log and result_img is not None:
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        log_dir = "logs/image"
+        os.makedirs(log_dir, exist_ok=True)
+        img_path = os.path.join(log_dir, f"left_track_{timestamp}.jpg")
+        cv2.imwrite(img_path, result_img)
+        info(f"保存左侧轨迹线检测结果图像到: {img_path}", "日志")
+        
+        # 保存文本日志信息
+        log_info = {
+            "timestamp": timestamp,
+            "tracking_point": tracking_point,
+            "ground_intersection": ground_intersection,
+            "distance_to_left": distance_to_left,
+            "slope": slope,
+            "line_mid_x": mid_x
+        }
+        info(f"左侧轨迹线检测结果: {log_info}", "日志")
+    
+    # 创建线段信息字典
+    track_info = {
+        "line": line,
+        "slope": slope,
+        "tracking_point": tracking_point,
+        "ground_intersection": ground_intersection,
+        "distance_to_left": distance_to_left,
+        "mid_x": mid_x,
+        "mid_y": mid_y,
+        "is_vertical": abs(slope) > 5.0  # 判断是否接近垂直
+    }
+    
+    return track_info, tracking_point
