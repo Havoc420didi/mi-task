@@ -107,7 +107,7 @@ def process_image(image_path, save_dir=None, show_steps=False):
     # 测试双轨道线检测
     print("\n执行双轨道线检测...")
     start_time = time.time()
-    center_info, left_info, right_info = detect_dual_track_lines(image, observe=show_steps)
+    center_info, left_info, right_info = detect_dual_track_lines(image, observe=show_steps, save_log=True)
     processing_time = time.time() - start_time
     
     print(f"处理时间: {processing_time:.4f} 秒")

@@ -88,7 +88,8 @@ def align_to_horizontal_line(ctrl, msg, observe=False):
     # 检测横向线边缘
     edge_point, edge_info = detect_horizontal_track_edge(
         ctrl.image_processor.get_current_image(), 
-        observe=observe
+        observe=observe,
+        save_log=True
     )
     
     if edge_point is None:

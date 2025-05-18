@@ -35,7 +35,7 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
     while attempts < max_attempts and not aligned:
         section(f"尝试校准横线 {attempts+1}/{max_attempts}", "校准")
         # 检测横向线边缘
-        edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0)
+        edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
         
         if edge_point is None or edge_info is None:
             error("未检测到横向线，无法进行校准", "失败")
@@ -254,7 +254,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     
     # 检测横向线
     image = ctrl.image_processor.get_current_image()
-    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
+    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, save_log=True)
     
     if edge_point is None or edge_info is None:
         error("无法检测到横向线，停止移动", "停止")
@@ -411,7 +411,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, left=True, target_distanc
 
     # 2. 检测横线并计算距离
     image = ctrl.image_processor.get_current_image()
-    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe)
+    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, save_log=True)
     if edge_point is None or edge_info is None:
         error("无法检测到横向线，停止动作", "停止")
         if scan_qrcode:
@@ -933,7 +933,7 @@ def follow_dual_tracks(ctrl, msg, speed=0.5, max_time=30, target_distance=None, 
         
         # 检测双轨道线
         detection_total_count += 1
-        center_info, left_info, right_info = detect_dual_track_lines(image, observe=observe)
+        center_info, left_info, right_info = detect_dual_track_lines(image, observe=observe, save_log=True)
         
         # 使用帧间滤波增强稳定性
         if center_info is not None:

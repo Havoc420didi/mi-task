@@ -1,22 +1,24 @@
 import cv2
 import numpy as np
+import os
+import datetime
 from sklearn import linear_model
 from utils.log_helper import get_logger, debug, info, warning, error, success
 
-def detect_horizontal_track_edge(image, observe=False, delay=1000):
-    observe = False  # TSET
+def detect_horizontal_track_edge(image, observe=False, delay=1000, save_log=True):
     """
     检测正前方横向黄色赛道的边缘，并返回y值最大的边缘点
     
     参数:
         image: 输入图像，可以是文件路径或者已加载的图像数组
         observe: 是否输出中间状态信息和可视化结果，默认为False
-            delay: 展示每个步骤的等待时间(毫秒)
-        
+        delay: 展示每个步骤的等待时间(毫秒)
+        save_log: 是否保存日志和图像
     返回:
         edge_point: 赛道前方边缘点的坐标 (x, y)
         edge_info: 边缘信息字典
     """
+    observe = False  # TSET
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)
@@ -272,8 +274,8 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000):
     # 计算交点到图像底部的距离（以像素为单位）
     distance_to_bottom = height - intersection_y
     
-    if observe:
-        debug("显示边缘斜率和中线交点", "显示")
+    result_img = None
+    if observe or save_log:
         slope_img = img.copy()
         # 画出检测到的线
         cv2.line(slope_img, (x1, y1), (x2, y2), (0, 255, 0), 2)
@@ -295,9 +297,33 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000):
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         cv2.putText(slope_img, f"中线交点: ({intersection_point[0]}, {intersection_point[1]})", (10, 150), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-        cv2.imshow("边缘斜率和中线交点", slope_img)
-        cv2.imwrite("res/path/test/edge_img.png", slope_img)
-        cv2.waitKey(delay)
+        
+        if observe:
+            debug("显示边缘斜率和中线交点", "显示")
+            cv2.imshow("边缘斜率和中线交点", slope_img)
+            cv2.waitKey(delay)
+        
+        result_img = slope_img
+    
+    # 保存日志图像
+    if save_log and result_img is not None:
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        log_dir = "logs/image"
+        os.makedirs(log_dir, exist_ok=True)
+        img_path = os.path.join(log_dir, f"horizontal_edge_{timestamp}.jpg")
+        cv2.imwrite(img_path, result_img)
+        info(f"保存横向边缘检测结果图像到: {img_path}", "日志")
+        
+        # 保存文本日志信息
+        log_info = {
+            "timestamp": timestamp,
+            "edge_point": bottom_edge_point,
+            "distance_to_center": distance_to_center,
+            "slope": selected_slope,
+            "distance_to_bottom": distance_to_bottom,
+            "intersection_point": intersection_point
+        }
+        info(f"横向边缘检测结果: {log_info}", "日志")
     
     # 创建边缘信息字典
     edge_info = {
@@ -318,7 +344,7 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000):
 if __name__ == "__main__":
     pass
 
-def detect_dual_track_lines(image, observe=False, delay=1000):
+def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True):
     """
     检测左右两条平行的黄色轨道线
     
@@ -326,6 +352,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000):
     image: 输入图像，可以是文件路径或者已加载的图像数组
     observe: 是否输出中间状态信息和可视化结果，默认为False
     delay: 展示每个步骤的等待时间(毫秒)
+    save_log: 是否保存日志和图像
     
     返回:
     tuple: (中心线信息, 左轨迹线信息, 右轨迹线信息)
@@ -518,7 +545,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000):
     # 计算中心线与图像中心线的偏差
     deviation = bottom_x - center_x
     
-    if observe:
+    result_img = None
+    if observe or save_log:
         result_img = img.copy()
         # 绘制左右轨迹线
         cv2.line(result_img, (left_x1, left_y1), (left_x2, left_y2), (255, 0, 0), 2)
@@ -535,8 +563,30 @@ def detect_dual_track_lines(image, observe=False, delay=1000):
         cv2.putText(result_img, f"Deviation: {deviation}px", (10, 30), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
         
-        cv2.imshow("轨迹线检测结果", result_img)
-        cv2.waitKey(delay)
+        if observe:
+            cv2.imshow("轨迹线检测结果", result_img)
+            cv2.waitKey(delay)
+    
+    # 保存日志图像
+    if save_log and result_img is not None:
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        log_dir = "logs/image"
+        os.makedirs(log_dir, exist_ok=True)
+        img_path = os.path.join(log_dir, f"dual_track_{timestamp}.jpg")
+        cv2.imwrite(img_path, result_img)
+        info(f"保存双轨迹线检测结果图像到: {img_path}", "日志")
+        
+        # 保存文本日志信息
+        log_info = {
+            "timestamp": timestamp,
+            "center_point": center_point,
+            "deviation": deviation,
+            "left_track_mid_x": left_line[1],
+            "right_track_mid_x": right_line[1],
+            "track_width": right_line[1] - left_line[1],
+            "center_slope": center_slope
+        }
+        info(f"双轨迹线检测结果: {log_info}", "日志")
     
     # 创建左右轨迹线和中心线信息
     left_track_info = {

@@ -17,7 +17,7 @@ def process_image(image_path, save_dir=None, show_steps=False):
     
     # 检测赛道并估算距离
     start_time = time.time()
-    edge_point, edge_info = detect_horizontal_track_edge(image_path, observe=show_steps)
+    edge_point, edge_info = detect_horizontal_track_edge(image_path, observe=show_steps, save_log=True)
     processing_time = time.time() - start_time
     
     # 输出结果
