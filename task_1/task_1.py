@@ -8,7 +8,8 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base_move.move_base_hori_line import (
     arc_turn_around_hori_line,
     go_straight_by_hori_line,
-    move_to_hori_line
+    move_to_hori_line,
+    align_to_horizontal_line
 )
 from base_move.go_straight import go_straight
 from base_move.turn_degree import turn_degree
@@ -22,6 +23,11 @@ observe = True
 def run_task_1(ctrl, msg):
     section('任务1：寻找横线并绕行', "启动")
     info('开始执行任务1...', "启动")
+ 
+    # # TEST better align
+    # aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    # print(aligned)
+    # return
 
     # v2
     section('任务1-1：转弯并扫描QR码', "移动")
@@ -74,8 +80,6 @@ def run_task_1(ctrl, msg):
     else:
         go_straight(ctrl, msg, distance=move_distance, speed=move_speed, observe=observe)
 
-    return
-
     section('任务1-5：模拟装货', "停止")
     info('机器人躺下，模拟装货过程', "信息")
     start_time = time.time()
@@ -98,7 +102,7 @@ def run_task_1(ctrl, msg):
         ctrl=ctrl,
         msg=msg,
         radius=res['radius'] * 2,
-        angle_deg=85,
+        angle_deg=90,
         #
         pass_align=True,
         observe=observe

@@ -335,7 +335,7 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000, save_log=True
         "points_count": len(selected_points),  # 该组中点的数量
         "intersection_point": intersection_point,  # 中线与横向线的交点
         "distance_to_bottom": distance_to_bottom,  # 交点到图像底部的距离
-        "points": selected_points  # 添加选定的点组
+        # "points": selected_points  # 添加选定的点组
     }
     
     return bottom_edge_point, edge_info
