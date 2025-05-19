@@ -24,10 +24,10 @@ def run_task_1(ctrl, msg):
     section('任务1：寻找横线并绕行', "启动")
     info('开始执行任务1...', "启动")
  
-    # # TEST better align
-    # aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
-    # print(aligned)
-    # return
+    # TEST better align
+    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    print(aligned)
+    return
 
     # v2
     section('任务1-1：转弯并扫描QR码', "移动")
