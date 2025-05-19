@@ -50,6 +50,7 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
             error("未检测到横向线，无法进行校准", "失败")
             
             # 尝试小幅度摇头寻找横线
+            # TODO 改成上下低头；
             if attempts < max_attempts - 1:
                 small_angle = 5 * (1 if attempts % 2 == 0 else -1)
                 info(f"尝试摇头 {small_angle}度 寻找横线", "校准")
@@ -78,9 +79,6 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
         # 设置最小旋转阈值
         if abs(angle_to_rotate) < 0.5:  # 降低最小旋转阈值
             angle_to_rotate = math.copysign(0.5, angle_to_rotate)
-        
-        # 限制单次旋转角度
-        angle_to_rotate = max(-15, min(15, angle_to_rotate))
         
         # 检查累积旋转
         if abs(accumulated_angle + angle_to_rotate) > max_total_rotation:
