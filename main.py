@@ -23,6 +23,8 @@ from utils.base_msg import BaseMsg
 from task_1.task_1 import run_task_1
 from task_5.task_5 import run_task_5
 
+pass_marker = True
+
 def main():
     rclpy.init()  # 新增：在主程序中统一初始化 ROS 2 上下文
     Ctrl = Robot_Ctrl()
@@ -66,7 +68,7 @@ class Robot_Ctrl(object):
         self.odo_msg = localization_lcmt()
         self.image_processor = ImageProcessor()
         # DEBUG
-        self.marker_runner = MarkerRunner()
+        self.marker_runner = MarkerRunner(pass_flag=pass_marker)
         self.send_lock = Lock()
         self.delay_cnt = 0
         self.mode_ok = 0

@@ -23,8 +23,9 @@ class MarkerClient(Node):
     
 
 class MarkerRunner:
-    def __init__(self):
+    def __init__(self, pass_flag=False):
         self.marker_client = None
+        self.pass_flag = pass_flag
 
     def run(self):
         self.marker_client = MarkerClient()
@@ -34,6 +35,8 @@ class MarkerRunner:
             self.marker_client.destroy_node()
     
     def send_request(self, x, y, z, color, observe=False):
+        if self.pass_flag:
+            return "pass flag."
         response = self.marker_client.send_request(x, y, z, color)
         if observe:
             self.marker_client.get_logger().info(
