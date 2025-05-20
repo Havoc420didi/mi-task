@@ -55,3 +55,13 @@
 2025-05-19 20:50:40 | DEBUG    | utils.log_helper - 🐞 显示边缘斜率和中线交点
 2025-05-19 20:50:41 | INFO     | utils.log_helper - ℹ️ 保存横向边缘检测结果图像到: logs/image/horizontal_edge_20250519_205041_583040.jpg
 2025-05-19 20:50:41 | INFO     | utils.log_helper - ℹ️ 横向边缘检测结果: {'timestamp': '20250519_205041_583040', 'edge_point': (92, 1077), 'distance_to_center': -868, 'slope': -0.07008086253369272, 'distance_to_bottom': 63.83018867924534, 'intersection_point': (960, 1016), 'is_truncated': False}
+2025-05-19 21:24:41 | DEBUG    | utils.log_helper - 🐞 步骤1: 原始图像已加载
+2025-05-19 21:24:42 | DEBUG    | utils.log_helper - 🐞 步骤2: 创建黄色掩码
+2025-05-19 21:24:43 | DEBUG    | utils.log_helper - 🐞 步骤3: 提取黄色部分
+2025-05-19 21:24:44 | DEBUG    | utils.log_helper - 🐞 检测底部和顶部边缘点
+2025-05-19 21:24:45 | DEBUG    | utils.log_helper - 🐞 步骤4: 边缘检测
+2025-05-19 21:24:46 | DEBUG    | utils.log_helper - 🐞 步骤5: 检测到 18 条直线
+2025-05-19 21:24:47 | DEBUG    | utils.log_helper - 🐞 步骤6: 找到 3 条水平线
+2025-05-19 21:24:48 | DEBUG    | utils.log_helper - 🐞 显示边缘斜率和中线交点
+2025-05-19 21:24:49 | INFO     | utils.log_helper - ℹ️ 保存横向边缘检测结果图像到: logs/image/horizontal_edge_20250519_212449_369767.jpg
+2025-05-19 21:24:49 | INFO     | utils.log_helper - ℹ️ 横向边缘检测结果: {'timestamp': '20250519_212449_369767', 'edge_point': (540, 907), 'distance_to_center': -420, 'slope': -0.12202852614896989, 'distance_to_bottom': 224.25198098256737, 'intersection_point': (960, 855), 'score': 0.5611365011519962, 'valid': True, 'reason': ''}
