@@ -134,24 +134,24 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
                 ctrl.Send_cmd(msg)
             
             # 如果偏离初始方向，进行角度修正
-            if abs(yaw_error) > angle_correction_threshold:
-                # 计算角速度修正值，偏差越大修正越强
-                angular_correction = -yaw_error * 0.5  # 比例系数可调整
-                # 限制最大角速度修正
-                angular_correction = max(min(angular_correction, 0.2), -0.2)
+            # if abs(yaw_error) > angle_correction_threshold:
+            #     # 计算角速度修正值，偏差越大修正越强
+            #     angular_correction = -yaw_error * 0.5  # 比例系数可调整
+            #     # 限制最大角速度修正
+            #     angular_correction = max(min(angular_correction, 0.2), -0.2)
                 
-                if observe and abs(angular_correction) > 0.05:
-                    warning(f"方向修正: 偏差 {math.degrees(yaw_error):.1f}度，应用角速度 {angular_correction:.3f}rad/s", "角度")
+            #     if observe and abs(angular_correction) > 0.05:
+            #         warning(f"方向修正: 偏差 {math.degrees(yaw_error):.1f}度，应用角速度 {angular_correction:.3f}rad/s", "角度")
                 
-                # 应用角速度修正
-                msg.vel_des[2] = angular_correction
-                msg.life_count += 1
-                ctrl.Send_cmd(msg)
-            elif msg.vel_des[2] != 0:
-                # 如果方向已修正，重置角速度
-                msg.vel_des[2] = 0
-                msg.life_count += 1
-                ctrl.Send_cmd(msg)
+            #     # 应用角速度修正
+            #     msg.vel_des[2] = angular_correction
+            #     msg.life_count += 1
+            #     ctrl.Send_cmd(msg)
+            # elif msg.vel_des[2] != 0:
+            #     # 如果方向已修正，重置角速度
+            #     msg.vel_des[2] = 0
+            #     msg.life_count += 1
+            #     ctrl.Send_cmd(msg)
             
             if observe and current_time - start_time > 1 and (current_time % 0.5 < position_check_interval):
                 debug(f"已移动: {distance_moved:.3f}米, 目标: {abs_distance:.3f}米 (完成: {completion_ratio*100:.1f}%)", "距离")

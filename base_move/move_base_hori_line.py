@@ -296,6 +296,8 @@ def go_straight_by_hori_line(ctrl, msg, distance=0.5, speed=0.5, observe=False):
     if not aligned:
         error("无法校准到横向线水平，停止移动", "停止")
         return False
+    else:
+        success("校准完成", "完成")
     
     go_straight(ctrl, msg, distance=distance, speed=speed, observe=observe)
 
