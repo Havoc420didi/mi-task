@@ -50,7 +50,7 @@ def run_task_1(ctrl, msg):
 
     section('任务1-2：移动到横线', "移动")
     # 执行常规的移动操作，不需要 QR 码扫描
-    move_to_hori_line(ctrl, msg, target_distance=1, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=1.1, observe=observe)
 
     section('任务1-3：转弯', "旋转")
     direction = False # if res['qr_result'] == 'A-2' else True
@@ -58,12 +58,14 @@ def run_task_1(ctrl, msg):
         ctrl=ctrl,
         msg=msg,
         angle_deg=-170,  # 负值表示右转
-        target_distance=0.8,
+        target_distance=0.6,
+        min_radius=0.3,
+        max_radius=0.4,
         #
         pass_align=True,
         observe=observe,
         # TODO clear
-        bad_big_angle_corret=True
+        bad_big_angle_corret=True,
     )
 
     if turn_success:
@@ -73,7 +75,7 @@ def run_task_1(ctrl, msg):
         return
     
     section('任务1-4：直线移动', "移动")
-    move_distance = 0.5
+    move_distance = 0.3
     move_speed = 0.5
     if not direction:
         # TODO to check
@@ -93,7 +95,7 @@ def run_task_1(ctrl, msg):
     ctrl.base_msg.stand_up()
 
     section('任务1-6：返回', "移动")
-    go_straight(ctrl, msg, distance=-(move_distance + res['radius'] + 0.2), speed=0.3, observe=observe)
+    go_straight(ctrl, msg, distance=-(move_distance + res['radius'] + 0.3), observe=observe)
 
     # turn and back
     turn_degree(ctrl, msg, degree=-90)
@@ -102,15 +104,16 @@ def run_task_1(ctrl, msg):
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
-        radius=res['radius'] * 2,
-        angle_deg=85,
+        radius=res['radius'] * 2 + 0.3,
+        angle_deg=90,
         #
         pass_align=True,
-        observe=observe
+        observe=observe,
+        no_end_reset=True,
     )
 
     section('任务1-8：直线移动', "移动")
-    move_to_hori_line(ctrl, msg, target_distance=0.4, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=0.35, absolute_deg=90, observe=observe)
 
     section('任务1-9：90度旋转', "旋转")
     turn_degree(ctrl, msg, degree=0, absolute=True)  # TODO
@@ -119,4 +122,3 @@ def run_task_1(ctrl, msg):
     # TODO
     
     success("任务1完成", "完成")
-

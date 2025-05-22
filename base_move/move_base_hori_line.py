@@ -7,7 +7,10 @@ import sys
 import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from utils.detect_track import detect_horizontal_track_edge, detect_dual_track_lines, detect_left_side_track
+from utils.detect_track import (
+    detect_horizontal_track_edge, detect_horizontal_track_edge_v2,
+    detect_dual_track_lines, detect_left_side_track
+)
 from base_move.turn_degree import turn_degree
 from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
@@ -15,7 +18,7 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 # 创建此模块特定的日志记录器
 logger = get_logger("横线移动")
 
-def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
+def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3, detect_func_version=1):
     """
     控制机器人旋转到横向线水平的位置
     
@@ -41,9 +44,15 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3):
     while attempts < max_attempts and not aligned:
         section(f"尝试校准横线 {attempts+1}/{max_attempts}", "校准")
         
-        # 检测横向线边缘
-        edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
-        
+        # 检测横向线边缘; 不同版本
+        if detect_func_version == 1:
+            edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
+        elif detect_func_version == 2:
+            edge_point, edge_info = detect_horizontal_track_edge_v2(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
+        else:
+            error("未指定检测版本，请检查参数", "失败")
+            return False
+
         print('😺', edge_info)
 
         if edge_point is None or edge_info is None:
@@ -291,7 +300,7 @@ def go_straight_by_hori_line(ctrl, msg, distance=0.5, speed=0.5, observe=False):
     """
     # 首先校准到水平
     section("校准到横向线水平", "校准")
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    aligned = align_to_horizontal_line(ctrl, msg, detect_func_version=2, observe=observe)
     
     if not aligned:
         error("无法校准到横向线水平，停止移动", "停止")
@@ -301,7 +310,7 @@ def go_straight_by_hori_line(ctrl, msg, distance=0.5, speed=0.5, observe=False):
     
     go_straight(ctrl, msg, distance=distance, speed=speed, observe=observe)
 
-def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
+def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=False):
     """
     控制机器人校准并移动到横向线前的指定距离
     
@@ -316,7 +325,10 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
     """
     # 首先校准到水平
     section("校准到横向线水平", "校准")
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    if absolute_deg < 200:
+        aligned = turn_degree(ctrl, msg, absolute_deg, absolute=True)
+    else:
+        aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
     
     if not aligned:
         error("无法校准到横向线水平，停止移动", "停止")
@@ -425,11 +437,14 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, observe=False):
 
 def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2, 
                               pass_align=False,
-                              radius=None, 
+                              radius=None,
+                              min_radius=0.1,
+                              max_radius=5,
                               scan_qrcode=False,
                               qr_check_interval=0.3, 
                               observe=False,
-                              bad_big_angle_corret=False):
+                              bad_big_angle_corret=False,
+                              no_end_reset=False,):
     """
     对准前方横线，然后以计算出来的距离为半径，做一个向左或向右的圆弧旋转。
     参数:
@@ -443,6 +458,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2,
         qr_check_interval: QR码检查间隔时间(秒)，默认为0.3秒
 
         bad_big_angle_corret: 是否对大角度错误进行修正，默认为False # TODO clear
+        no_end_reset: 是否在旋转完成后不进行位置重置，默认为False
     返回:
         bool或元组: 如果scan_qrcode为False，返回bool表示是否成功完成操作；
                   如果scan_qrcode为True，返回(bool, str)元组，表示(是否成功完成操作, QR码扫描结果)
@@ -538,8 +554,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2,
     w = math.copysign(base_w, angle_deg)  # 保持角速度与角度同号
     
     # 确保r有一个最小值，避免速度过低
-    min_radius = 0.2  # 最小半径，单位：米
-    effective_r = max(r, min_radius)
+    effective_r = min(max_radius, max(r, min_radius))
     
     # 线速度，必须与角速度和半径的关系一致：v = w * r
     # 这样才能保证走圆弧
@@ -548,7 +563,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2,
     info(f"开始移动圆弧，半径: {effective_r:.3f}米, 线速度: {v:.3f}m/s, 角速度: {w:.3f}rad/s")
     if observe:
         if effective_r != r:
-            warning(f"注意: 实际半径 {r:.3f}米 太小，使用最小半径 {effective_r:.3f}米 计算速度", "警告")
+            warning(f"注意: 实际半径 {r:.3f}米，使用半径 {effective_r:.3f}米 计算速度", "警告")
     
     t = abs(angle_rad / w)  # 运动时间，取绝对值保证为正
     
@@ -855,7 +870,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2,
     if abs_angle_deg >= 170:
         adjustment_threshold = 10.0  # 大角度旋转使用更大的微调阈值，因为初步旋转已经确保大致方向正确
         
-    if angle_error > adjustment_threshold:  # 如果误差超过阈值
+    if angle_error > adjustment_threshold and not no_end_reset:  # 如果误差超过阈值
         if observe:
             warning(f"角度误差: {angle_error:.2f}度，进行微调", "角度")
         

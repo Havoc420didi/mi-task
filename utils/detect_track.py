@@ -19,7 +19,7 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000, save_log=True
         edge_point: 赛道前方边缘点的坐标 (x, y)
         edge_info: 边缘信息字典
     """
-    # observe = False  # TSET
+    observe = False  # TEST
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)
@@ -311,6 +311,12 @@ def detect_horizontal_track_edge(image, observe=False, delay=1000, save_log=True
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         log_dir = "logs/image"
         os.makedirs(log_dir, exist_ok=True)
+
+        # origin image
+        origin_image_path = os.path.join(log_dir, f"origin_horizontal_edge_{timestamp}.jpg")
+        cv2.imwrite(origin_image_path, img)
+        info(f"保存原始图像到: {origin_image_path}", "日志")
+
         img_path = os.path.join(log_dir, f"horizontal_edge_{timestamp}.jpg")
         cv2.imwrite(img_path, result_img)
         info(f"保存横向边缘检测结果图像到: {img_path}", "日志")
