@@ -36,7 +36,10 @@ class MarkerRunner:
     
     def send_request(self, x, y, z, color, observe=False):
         if self.pass_flag:
-            return "pass flag."
+            return {
+                'success': True,
+                'message': "Pass"
+            }
         response = self.marker_client.send_request(x, y, z, color)
         if observe:
             self.marker_client.get_logger().info(

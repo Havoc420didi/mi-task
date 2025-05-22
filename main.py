@@ -23,6 +23,8 @@ from utils.base_msg import BaseMsg
 from task_1.task_1 import run_task_1
 from task_5.task_5 import run_task_5
 
+from task_test.task_test import run_task_test
+
 pass_marker = True
 
 def main():
@@ -34,12 +36,14 @@ def main():
     try:
         print("Recovery stand")
         Ctrl.base_msg.stand_up()
+        Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST 
-
         run_task_1(Ctrl, msg)
 
         # run_task_5(Ctrl, msg)
+
+        # run_task_test(Ctrl, msg)
 
         # time.sleep(100)
 
@@ -104,14 +108,14 @@ class Robot_Ctrl(object):
             self.calibration_offset = self.odo_msg.xyz
             self.is_calibrated = True
             print(f"校准完成，基准值: {self.calibration_offset}")
-        # 将接收到的 odo 数据减去校准基准值
+        # # 将接收到的 odo 数据减去校准基准值
         self.odo_msg.xyz = [
             self.odo_msg.xyz[0] - self.calibration_offset[0],
             self.odo_msg.xyz[1] - self.calibration_offset[1],
             self.odo_msg.xyz[2] - self.calibration_offset[2]
         ]
-        # if self.odo_msg.timestamp % 100 == 0:
-        #     print(self.odo_msg.xyz)
+        # if self.odo_msg.timestamp % 50 == 0:
+        #     print(self.odo_msg.rpy)
 
     def odo_reset(self):
         self.calibration_offset = self.odo_msg.xyz

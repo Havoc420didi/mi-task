@@ -25,9 +25,10 @@ def run_task_1(ctrl, msg):
     info('开始执行任务1...', "启动")
  
     # TEST better align
-    aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
-    print(aligned)
-    return
+    # aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+    # print(aligned)
+    # go_straight(ctrl, msg, -10, observe=observe)
+    # return
 
     # v2
     section('任务1-1：转弯并扫描QR码', "移动")
@@ -57,7 +58,7 @@ def run_task_1(ctrl, msg):
         ctrl=ctrl,
         msg=msg,
         angle_deg=-170,  # 负值表示右转
-        target_distance=0.5,
+        target_distance=0.8,
         #
         pass_align=True,
         observe=observe,
@@ -72,11 +73,11 @@ def run_task_1(ctrl, msg):
         return
     
     section('任务1-4：直线移动', "移动")
-    move_distance = 0.3
+    move_distance = 0.5
     move_speed = 0.5
     if not direction:
         # TODO to check
-        go_straight_by_hori_line(ctrl, msg, distance=move_distance, speed=move_speed, observe=observe)
+        go_straight_by_hori_line(ctrl, msg, distance=move_distance, speed=move_distance, observe=observe)
     else:
         go_straight(ctrl, msg, distance=move_distance, speed=move_speed, observe=observe)
 
@@ -92,7 +93,7 @@ def run_task_1(ctrl, msg):
     ctrl.base_msg.stand_up()
 
     section('任务1-6：返回', "移动")
-    go_straight(ctrl, msg, distance=-(move_distance + res['radius'] * 2), speed=0.3, observe=observe)
+    go_straight(ctrl, msg, distance=-(move_distance + res['radius'] + 0.2), speed=0.3, observe=observe)
 
     # turn and back
     turn_degree(ctrl, msg, degree=-90)
@@ -102,7 +103,7 @@ def run_task_1(ctrl, msg):
         ctrl=ctrl,
         msg=msg,
         radius=res['radius'] * 2,
-        angle_deg=90,
+        angle_deg=85,
         #
         pass_align=True,
         observe=observe
