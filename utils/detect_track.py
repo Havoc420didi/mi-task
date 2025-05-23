@@ -373,6 +373,12 @@ def detect_horizontal_track_edge_v2(image, observe=False, delay=1000, save_log=T
         error("无法加载图像", "失败")
         return None, None
     
+    if save_log:
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        origin_image_path = os.path.join("logs/image", f"origin_horizontal_edge_{timestamp}.jpg")
+        cv2.imwrite(origin_image_path, img)
+        info(f"保存原始图像到: {origin_image_path}", "日志")
+    
     # 获取图像尺寸
     height, width = img.shape[:2]
     
@@ -753,7 +759,7 @@ def detect_horizontal_track_edge_v2(image, observe=False, delay=1000, save_log=T
         result_img = slope_img
     
     # 保存日志图像
-    if save_log and result_img is not None:
+    if save_log:
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         log_dir = "logs/image"
         os.makedirs(log_dir, exist_ok=True)
@@ -763,24 +769,25 @@ def detect_horizontal_track_edge_v2(image, observe=False, delay=1000, save_log=T
         cv2.imwrite(origin_image_path, img)
         info(f"保存原始图像到: {origin_image_path}", "日志")
 
-        img_path = os.path.join(log_dir, f"horizontal_edge_{timestamp}.jpg")
-        cv2.imwrite(img_path, result_img)
-        info(f"保存横向边缘检测结果图像到: {img_path}", "日志")
-        
-        # 保存文本日志信息
-        log_info = {
-            "timestamp": timestamp,
-            "edge_point": bottom_edge_point,
-            "distance_to_center": distance_to_center,
-            "slope": selected_slope,
-            "distance_to_bottom": distance_to_bottom,
-            "intersection_point": intersection_point,
-            "score": selected_score,
-            "valid": valid_result,
-            "reason": reason if not valid_result else "",
-            "is_lower_line": len(lower_horizontal_lines) > 0 and selected_line == lower_horizontal_lines[0][0]
-        }
-        info(f"横向边缘检测结果: {log_info}", "日志")
+        if result_img is not None:
+            img_path = os.path.join(log_dir, f"horizontal_edge_{timestamp}.jpg")
+            cv2.imwrite(img_path, result_img)
+            info(f"保存横向边缘检测结果图像到: {img_path}", "日志")
+            
+            # 保存文本日志信息
+            log_info = {
+                "timestamp": timestamp,
+                "edge_point": bottom_edge_point,
+                "distance_to_center": distance_to_center,
+                "slope": selected_slope,
+                "distance_to_bottom": distance_to_bottom,
+                "intersection_point": intersection_point,
+                "score": selected_score,
+                "valid": valid_result,
+                "reason": reason if not valid_result else "",
+                "is_lower_line": len(lower_horizontal_lines) > 0 and selected_line == lower_horizontal_lines[0][0]
+            }
+            info(f"横向边缘检测结果: {log_info}", "日志")
     
     # 如果结果无效，可能需要返回失败
     if not valid_result:
