@@ -59,7 +59,7 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3, detect_fu
             error("未检测到横向线，无法进行校准", "失败")
             
             # 尝试小幅度摇头寻找横线
-            # TODO 改成上下低头；
+            # TODO 或者改成上下低头?
             if attempts < max_attempts - 1:
                 small_angle = 5 * (1 if attempts % 2 == 0 else -1)
                 info(f"尝试摇头 {small_angle}度 寻找横线", "校准")
@@ -125,12 +125,20 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3, detect_fu
         attempts += 1
         
         # 检查校准结果
-        edge_point_after, edge_info_after = detect_horizontal_track_edge(
-            ctrl.image_processor.get_current_image(), 
-            observe=observe, 
-            delay=1000 if observe else 0,
-            save_log=True
-        )
+        if detect_func_version == 1:
+            edge_point_after, edge_info_after = detect_horizontal_track_edge(
+                ctrl.image_processor.get_current_image(), 
+                observe=observe, 
+                delay=1000 if observe else 0,
+                save_log=True
+            )
+        elif detect_func_version == 2:
+            edge_point_after, edge_info_after = detect_horizontal_track_edge_v2(
+                ctrl.image_processor.get_current_image(), 
+                observe=observe, 
+                delay=1000 if observe else 0,
+                save_log=True
+            )
         
         if edge_info_after and "slope" in edge_info_after:
             current_slope = edge_info_after["slope"]
@@ -437,11 +445,16 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=
 
 def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2, 
                               pass_align=False,
+                              # radius
                               radius=None,
                               min_radius=0.1,
                               max_radius=5,
+                              # mode
+                              detect_func_version=1,
+                              # Qrcode
                               scan_qrcode=False,
                               qr_check_interval=0.3, 
+                              # additional
                               observe=False,
                               bad_big_angle_corret=False,
                               no_end_reset=False,):
@@ -486,7 +499,7 @@ def arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.2,
     # 1. 对准横线
     if not pass_align:
         section("校准到横向线水平", "校准")
-        aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+        aligned = align_to_horizontal_line(ctrl, msg, detect_func_version=detect_func_version, observe=observe)
         if not aligned:
             error("无法校准到横向线水平，停止动作", "停止")
             if scan_qrcode:

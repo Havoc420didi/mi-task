@@ -21,6 +21,7 @@ from utils.marker_client import MarkerRunner
 from utils.base_msg import BaseMsg
 
 from task_1.task_1 import run_task_1
+from task_2_5.task_2_5 import run_task_2_5
 from task_5.task_5 import run_task_5
 
 from task_test.task_test import run_task_test
@@ -39,7 +40,9 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST 
-        run_task_1(Ctrl, msg)
+        # run_task_1(Ctrl, msg)
+
+        run_task_2_5(Ctrl, msg)
 
         # run_task_5(Ctrl, msg)
 
