@@ -196,7 +196,7 @@ def process_video(video_path, save_dir=None, show_steps=False):
 
 def main():
     parser = argparse.ArgumentParser(description='左侧黄色轨迹线检测演示程序')
-    parser.add_argument('--input', type=str, default='res/path/image_20250513_162556.png', help='输入图像或视频的路径')
+    parser.add_argument('--input', type=str, default='res/path/left/2.png', help='输入图像或视频的路径')
     parser.add_argument('--output', type=str, default='res/path/test/left_track_results/', help='输出结果的保存目录')
     parser.add_argument('--type', type=str, choices=['image', 'video'], help='输入类型，不指定会自动检测')
     parser.add_argument('--show', default=True, help='显示处理步骤')
