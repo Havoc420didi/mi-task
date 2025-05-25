@@ -1373,7 +1373,7 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
             # 设置速度命令 - [前进速度, 侧向速度, 角速度]
             # 侧向速度为正表示向左移动，为负表示向右移动
             # 前进速度保持为0，只进行侧向移动
-            msg.vel_des = [0, side_velocity, 0]
+            msg.vel_des = [0, -side_velocity, 0]
             
             # 使用轨迹线斜率进行小角度调整，确保机器人方向与轨迹线平行
             if not track_info["is_vertical"]:  # 对于非垂直线，进行角度校正

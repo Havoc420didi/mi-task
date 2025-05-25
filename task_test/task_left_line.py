@@ -13,5 +13,6 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 logger = get_logger("任务-test")
 
 def run_task_test(ctrl, msg):
-    # follow_left_side_track(ctrl, msg)
-    time.sleep(100)
+    turn_degree(ctrl, msg, 90, absolute=True)
+    follow_left_side_track(ctrl, msg)
+    # time.sleep(100)
