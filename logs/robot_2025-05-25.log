@@ -35,3 +35,23 @@
 2025-05-25 19:52:34 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/original_20250525_195234_036434.jpg
 2025-05-25 19:52:34 | INFO     | utils.log_helper - ℹ️ 保存左侧轨迹线检测结果图像到: logs/image/left_track_20250525_195234_036434.jpg
 2025-05-25 19:52:34 | INFO     | utils.log_helper - ℹ️ 左侧轨迹线检测结果: {'timestamp': '20250525_195234_036434', 'tracking_point': (133, 1077), 'ground_intersection': (128, 1080), 'distance_to_left': 246.0, 'slope': -0.7035398230088495, 'line_mid_x': 246.0}
+2025-05-25 21:00:13 | DEBUG    | utils.log_helper - 🐞 步骤1: 原始图像已加载
+2025-05-25 21:00:15 | DEBUG    | utils.log_helper - 🐞 步骤2: 创建黄色掩码
+2025-05-25 21:00:16 | DEBUG    | utils.log_helper - 🐞 步骤3: 左侧区域掩码
+2025-05-25 21:00:17 | DEBUG    | utils.log_helper - 🐞 步骤4: 边缘检测
+2025-05-25 21:00:18 | DEBUG    | utils.log_helper - 🐞 步骤5: 检测到 36 条直线
+2025-05-25 21:00:19 | DEBUG    | utils.log_helper - 🐞 步骤6: 左侧区域找到 4 条垂直线
+2025-05-25 21:00:20 | DEBUG    | utils.log_helper - 🐞 步骤7: 左侧最佳跟踪线和点
+2025-05-25 21:00:21 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/original_20250525_210021_481763.jpg
+2025-05-25 21:00:21 | INFO     | utils.log_helper - ℹ️ 保存左侧轨迹线检测结果图像到: logs/image/left_track_20250525_210021_481763.jpg
+2025-05-25 21:00:21 | INFO     | utils.log_helper - ℹ️ 左侧轨迹线检测结果: {'timestamp': '20250525_210021_481763', 'tracking_point': (94, 1079), 'ground_intersection': (92, 1080), 'distance_to_left': 215.0, 'slope': -0.756198347107438, 'line_mid_x': 215.0}
+2025-05-25 21:20:33 | DEBUG    | utils.log_helper - 🐞 步骤1: 原始图像已加载
+2025-05-25 21:20:34 | DEBUG    | utils.log_helper - 🐞 步骤2: 创建黄色掩码
+2025-05-25 21:20:35 | DEBUG    | utils.log_helper - 🐞 步骤3: 左侧区域掩码
+2025-05-25 21:20:36 | DEBUG    | utils.log_helper - 🐞 步骤4: 边缘检测
+2025-05-25 21:20:37 | DEBUG    | utils.log_helper - 🐞 步骤5: 检测到 36 条直线
+2025-05-25 21:20:38 | DEBUG    | utils.log_helper - 🐞 步骤6: 左侧区域找到 4 条垂直线
+2025-05-25 21:20:39 | DEBUG    | utils.log_helper - 🐞 步骤7: 左侧最佳跟踪线和点
+2025-05-25 21:20:40 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/original_20250525_212040_471018.jpg
+2025-05-25 21:20:40 | INFO     | utils.log_helper - ℹ️ 保存左侧轨迹线检测结果图像到: logs/image/left_track_20250525_212040_471018.jpg
+2025-05-25 21:20:40 | INFO     | utils.log_helper - ℹ️ 左侧轨迹线检测结果: {'timestamp': '20250525_212040_471018', 'tracking_point': (94, 1079), 'ground_intersection': (92, 1080), 'distance_to_left': 215.0, 'slope': -0.756198347107438, 'line_mid_x': 215.0}

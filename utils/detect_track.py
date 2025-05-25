@@ -1372,11 +1372,8 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
         # 优先选择在图像下半部分的线段
         height_score = min(1.0, mid_y / (height * 0.6))
         
-        # 斜率得分，垂直度越高越好
-        slope_score = min(1.0, abs(slope) / 20) if abs(slope) < 100 else 1.0
-        
         # 综合评分，加大位置权重
-        return length_score * 0.2 + position_score * 0.5 + height_score * 0.2 + slope_score * 0.1
+        return length_score * 0.2 + position_score * 0.5 + height_score * 0.2
     
     # 对线段进行评分并排序
     left_vertical_lines = sorted(left_vertical_lines, key=score_left_line, reverse=True)
