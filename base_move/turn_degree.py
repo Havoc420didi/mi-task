@@ -43,7 +43,7 @@ def turn_degree(ctrl, msg, degree=90, absolute=False, precision=False):
     
     # 定义允许的误差范围（弧度）
     # 如果是精确模式，使用更小的误差阈值
-    limit = 0.03 if precision else 0.04  # 约1.7度或2.3度
+    limit = 0.05
     
     # 计算最短旋转方向和距离
     def circle_dist(target, location):
@@ -94,7 +94,7 @@ def turn_degree(ctrl, msg, degree=90, absolute=False, precision=False):
         debug(f"等待旋转完成: {wait_time:.2f}秒", "时间")
         
         # 精确模式下使用实时监控而不是固定等待时间
-        if precision and abs(dist) > 0.1:  # 对于较大角度
+        if abs(dist) > 0.1:  # 对于较大角度
             start_time = time.time()
             last_yaw = current_yaw
             stable_count = 0

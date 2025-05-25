@@ -11,41 +11,36 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 
 observe = True
 
-def run_task_2_5(Ctrl, msg):
+def run_task_2_5(Ctrl, msg, direction='left'):
     section('任务2.5：预备进入任务3', "启动")
 
     # TEST
     turn_degree(Ctrl, msg, 90, absolute=observe)
 
-    align_to_horizontal_line(
-        Ctrl,
-        msg,
-        detect_func_version=2,
-        observe=observe,
-    )
-
-    return
-
     section('任务2.5-1：第一次旋转', "移动")
 
-    arc_turn_around_hori_line(
+    turn_success, res = arc_turn_around_hori_line(
         Ctrl,
         msg,
-        angle_deg=-90,
-        target_distance=0.5,
+        angle_deg=90 if direction == 'left' else -90,
+        target_distance=0.3,
         detect_func_version=2,
         observe=observe,
     )
 
     section('任务2.5-2：第二次旋转', "移动")
 
-    arc_turn_around_hori_line(
-        Ctrl,
-        msg,
-        angle_deg=90,
-        target_distance=0.5,
-        detect_func_version=2,
-        observe=observe,
-    )
+    turn_degree(Ctrl, msg, degree=90, absolute=True)
+
+    # arc_turn_around_hori_line(
+    #     Ctrl,
+    #     msg,
+    #     angle_deg=70,
+    #     # target_distance=0.5,
+    #     pass_align=True,
+    #     radius=res['radius'],
+    #     detect_func_version=2,
+    #     observe=observe,
+    # )
 
     
