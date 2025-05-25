@@ -1248,11 +1248,10 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
     
     # 计算图像中间和左侧区域的范围
     center_x = width // 2
-    # 主要关注视野的左半部分
-    left_region_width = center_x
-    left_region_height = height
+    # 主要关注视野的左半部分，但稍微扩大一点以确保捕捉到左侧线
+    left_region_width = int(center_x * 1.2)  # 扩大左侧搜索区域
     left_bound = 0
-    right_bound = center_x
+    right_bound = min(width, left_region_width)
     bottom_bound = height
     top_bound = 0
     
@@ -1268,17 +1267,17 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
     # 转换到HSV颜色空间以便更容易提取黄色
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     
-    # 黄色的HSV范围 - 扩大范围以更好地捕捉不同光照条件下的黄色
-    lower_yellow = np.array([15, 80, 80])  # 更宽松的黄色下限
-    upper_yellow = np.array([35, 255, 255])  # 更宽松的黄色上限
+    # 黄色的HSV范围 - 进一步扩大范围以适应不同光照条件
+    lower_yellow = np.array([12, 70, 70])  # 更宽松的黄色下限
+    upper_yellow = np.array([38, 255, 255])  # 更宽松的黄色上限
     
     # 创建黄色的掩码
     mask = cv2.inRange(hsv, lower_yellow, upper_yellow)
     
     # 形态学操作以改善掩码
-    kernel = np.ones((5, 5), np.uint8)  # 增大kernel尺寸
+    kernel = np.ones((5, 5), np.uint8)
     mask = cv2.dilate(mask, kernel, iterations=1)
-    mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)  # 添加腐蚀操作去除噪点
+    mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)
     
     if observe:
         debug("步骤2: 创建黄色掩码", "处理")
@@ -1301,9 +1300,9 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
         cv2.imshow("边缘检测", edges)
         cv2.waitKey(delay)
     
-    # 霍夫变换检测直线
-    lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=25, 
-                           minLineLength=height*0.15, maxLineGap=50)  # 调整参数以检测更长的线段
+    # 霍夫变换检测直线 - 降低minLineLength以更好地检测近距离的线段
+    lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=20, 
+                           minLineLength=height*0.1, maxLineGap=60)  # 调整参数以检测更短的线段
     
     if lines is None or len(lines) == 0:
         error("未检测到直线", "失败")
@@ -1318,7 +1317,7 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
         cv2.imshow("检测到的直线", lines_img)
         cv2.waitKey(delay)
     
-    # 筛选左侧区域内的近似垂直线
+    # 筛选左侧区域内的近似垂直线，放宽条件以捕获更多可能的线
     left_vertical_lines = []
     for line in lines:
         x1, y1, x2, y2 = line[0]
@@ -1333,8 +1332,8 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
         else:
             slope = (y2 - y1) / (x2 - x1)
         
-        # 筛选接近垂直的线 (斜率较大)
-        if abs(slope) > 0.7:  # 设置较宽松的垂直线斜率阈值
+        # 放宽垂直线的斜率范围，以适应近距离时线的倾斜
+        if abs(slope) > 0.5:  # 降低垂直线斜率阈值
             line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
             # 计算线的中点坐标
             mid_x = (x1 + x2) / 2
@@ -1360,15 +1359,24 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
         cv2.imshow("左侧垂直线", left_lines_img)
         cv2.waitKey(delay)
     
-    # 按线段长度和位置进行评分，优先选择更长且更靠近图像左边的线
+    # 修改评分函数，优先选择最左侧的线
     def score_left_line(line_info):
-        _, mid_x, _, _, length = line_info
-        # 线段越长分数越高
+        _, mid_x, mid_y, slope, length = line_info
+        
+        # 线段越长分数越高，但降低权重
         length_score = min(1.0, length / (height * 0.3))
-        # 越靠近左边分数越高
+        
+        # 越靠近左边分数越高，增加权重
         position_score = 1.0 - (mid_x / center_x)
-        # 综合评分
-        return length_score * 0.7 + position_score * 0.3
+        
+        # 优先选择在图像下半部分的线段
+        height_score = min(1.0, mid_y / (height * 0.6))
+        
+        # 斜率得分，垂直度越高越好
+        slope_score = min(1.0, abs(slope) / 20) if abs(slope) < 100 else 1.0
+        
+        # 综合评分，加大位置权重
+        return length_score * 0.2 + position_score * 0.5 + height_score * 0.2 + slope_score * 0.1
     
     # 对线段进行评分并排序
     left_vertical_lines = sorted(left_vertical_lines, key=score_left_line, reverse=True)
@@ -1387,9 +1395,6 @@ def detect_left_side_track(image, observe=False, delay=1000, save_log=True):
     tracking_point = (x2, y2) if y2 > y1 else (x1, y1)
     
     # 计算线与地面的交点
-    # 使用线段的方程: (y - y1) = slope * (x - x1)
-    # 地面对应图像底部: y = height
-    # 解这个方程得到交点的x坐标
     if abs(slope) < 0.01:  # 几乎垂直
         ground_intersection_x = x1
     else:

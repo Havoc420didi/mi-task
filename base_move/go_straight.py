@@ -196,6 +196,12 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     
     return go_success
 
+def go_straight_until_bar(ctrl, msg, distance, speed=0.5, observe=False):
+    """
+    控制机器人沿直线行走指定距离，直到检测到栏杆
+    """
+    pass
+
 # 用法示例
 if __name__ == "__main__":
     # 这里是示例代码，实际使用时需要提供合适的ctrl和msg对象

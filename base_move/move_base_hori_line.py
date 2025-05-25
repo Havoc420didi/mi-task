@@ -1224,13 +1224,13 @@ def follow_dual_tracks(ctrl, msg, speed=0.5, max_time=30, target_distance=None, 
 
 def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=30, observe=False):
     """
-    控制机器狗向左侧移动并靠近左侧的黄色轨迹线
+    控制机器狗向左侧移动并靠近左侧的黄色轨迹线，只进行侧向移动，不进行前进
     
     参数:
     ctrl: Robot_Ctrl 对象，包含里程计信息
     msg: robot_control_cmd_lcmt 对象，用于发送命令
     target_distance: 目标与左侧线的像素距离，默认为150像素（保持一定间距）
-    speed: 移动速度(米/秒)，默认为0.3米/秒
+    speed: 侧向移动的最大速度(米/秒)，默认为0.3米/秒
     max_time: 最大执行时间(秒)，默认为30秒
     observe: 是否输出中间状态信息和可视化结果，默认为False
     
@@ -1256,22 +1256,22 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
         if hasattr(ctrl, 'place_marker'):
             ctrl.place_marker(start_position[0], start_position[1], start_position[2] if len(start_position) > 2 else 0.0, 'green', observe=True)
     
-    # PID控制参数 - 侧向移动的PID参数
-    kp_side = 0.002  # 比例系数
+    # PID控制参数 - 侧向移动的PID参数，根据近距离跟踪需求调整
+    kp_side = 0.0025  # 比例系数
     ki_side = 0.0001  # 积分系数
-    kd_side = 0.0005  # 微分系数
+    kd_side = 0.001   # 微分系数
     
     # 记录目标到达状态和稳定计数
     target_reached = False
     stable_count = 0
-    required_stable_count = 10  # 需要连续稳定的检测次数
+    required_stable_count = 8  # 需要连续稳定的检测次数
     
     # PID控制变量
     previous_error = 0
     integral = 0
     
     # 最大侧向速度限制
-    max_side_velocity = 0.3  # m/s
+    max_side_velocity = speed  # 使用参数传入的速度作为最大侧向速度
     
     # 检测成功计数器
     detection_success_count = 0
@@ -1283,6 +1283,9 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
     # 滤波队列
     filter_size = 5
     distance_queue = []
+    
+    # 动态调整目标距离的阈值
+    target_reached_threshold = 25  # 在目标距离±25像素范围内视为达到目标
     
     # 开始跟踪循环
     while time.time() - start_time < max_time:
@@ -1321,7 +1324,7 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
             error = target_distance - filtered_distance
             
             # 检查是否达到目标位置
-            if abs(error) < 20:  # 误差小于20像素视为达到目标
+            if abs(error) < target_reached_threshold:  # 误差小于阈值视为达到目标
                 stable_count += 1
                 if stable_count >= required_stable_count:
                     if not target_reached:
@@ -1348,38 +1351,41 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
             # 计算侧向速度
             side_velocity = p_control + i_control + d_control
             
+            # 应用非线性控制，加快大距离靠近，减缓小距离微调
+            if abs(error) > 100:
+                # 大误差时，增强响应
+                side_velocity *= 1.2
+            elif abs(error) < 40:
+                # 小误差时，减弱响应，增加稳定性
+                side_velocity *= 0.7
+            
             # 限制侧向速度范围
             side_velocity = max(-max_side_velocity, min(max_side_velocity, side_velocity))
             
-            # 根据目标状态调整速度
-            forward_speed = speed
+            # 如果已达到目标，进一步降低侧向速度以减少振荡
             if target_reached:
-                # 如果已达到目标，降低侧向速度以减少振荡
-                side_velocity *= 0.5
-                # 降低前进速度让侧向移动更平稳
-                forward_speed *= 0.7
+                side_velocity *= 0.4
             
             if observe and time.time() % 0.5 < 0.02:
                 debug(f"误差: {error:.1f}px, P: {p_control:.4f}, I: {i_control:.4f}, D: {d_control:.4f}", "控制")
-                debug(f"控制指令: 前进={forward_speed:.2f}m/s, 侧向={side_velocity:.2f}m/s", "速度")
+                debug(f"控制指令: 侧向={side_velocity:.2f}m/s", "速度")
             
             # 设置速度命令 - [前进速度, 侧向速度, 角速度]
             # 侧向速度为正表示向左移动，为负表示向右移动
-            msg.vel_des = [forward_speed, side_velocity, 0]
+            # 前进速度保持为0，只进行侧向移动
+            msg.vel_des = [0, side_velocity, 0]
             
             # 使用轨迹线斜率进行小角度调整，确保机器人方向与轨迹线平行
-            # 斜率大于0表示向右倾斜，需要顺时针旋转(负角速度)
-            # 斜率小于0表示向左倾斜，需要逆时针旋转(正角速度)
             if not track_info["is_vertical"]:  # 对于非垂直线，进行角度校正
                 slope = track_info["slope"]
                 # 计算旋转角度 - 垂直线的ideal_angle应该是0
                 angle_correction = -math.atan(1/slope) if abs(slope) > 0.01 else 0
                 # 将角度校正应用为小的角速度
-                angular_velocity = angle_correction * 0.2  # 角速度控制系数
+                angular_velocity = angle_correction * 0.25
                 # 限制角速度范围
-                angular_velocity = max(-0.2, min(0.2, angular_velocity))
+                angular_velocity = max(-0.25, min(0.25, angular_velocity))
                 
-                if abs(angular_velocity) > 0.02:  # 只在需要明显校正时应用
+                if abs(angular_velocity) > 0.01:  # 只在需要明显校正时应用
                     msg.vel_des[2] = angular_velocity
                     if observe and time.time() % 0.5 < 0.02:
                         debug(f"应用角度校正，斜率: {slope:.2f}, 角速度: {angular_velocity:.3f}", "校正")
@@ -1389,9 +1395,6 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
             
             # 如果之前有有效检测结果，使用上一次的控制值但降低强度
             if last_valid_track_info is not None and len(distance_queue) > 0:
-                # 使用上一次的距离，但降低侧向速度
-                reduced_speed = speed * 0.5  # 降低前进速度
-                
                 # 如果上次距离已经接近目标，维持当前位置
                 last_error = target_distance - distance_queue[-1]
                 if abs(last_error) < 50:  # 如果接近目标距离
@@ -1400,19 +1403,19 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
                         info("接近目标位置，保持当前侧向位置", "保持")
                 else:
                     # 向目标方向缓慢移动
-                    side_velocity = 0.05 * (1 if last_error > 0 else -1)
+                    side_velocity = 0.08 * (1 if last_error > 0 else -1)
                     if observe:
                         info(f"距离目标较远，缓慢向{'左' if side_velocity > 0 else '右'}移动", "调整")
                 
-                msg.vel_des = [reduced_speed, side_velocity, 0]
+                msg.vel_des = [0, side_velocity, 0]
                 if observe:
-                    warning(f"使用降低强度的控制: 前进={reduced_speed:.2f}m/s, 侧向={side_velocity:.2f}m/s", "恢复")
+                    warning(f"使用降低强度的控制: 侧向={side_velocity:.2f}m/s", "恢复")
             else:
-                # 如果从未检测到轨迹线，降低速度直接向前
-                reduced_speed = speed * 0.3
-                msg.vel_des = [reduced_speed, 0, 0]
+                # 如果从未检测到轨迹线，默认向左侧移动一点，尝试找到轨迹线
+                default_side_velocity = 0.1
+                msg.vel_des = [0, default_side_velocity, 0]
                 if observe:
-                    warning(f"无法检测到左侧轨迹线，降低速度前进: {reduced_speed:.2f}m/s", "警告")
+                    warning(f"无法检测到左侧轨迹线，向左移动尝试寻找: {default_side_velocity:.2f}m/s", "警告")
         
         # 发送命令
         msg.life_count += 1
@@ -1438,11 +1441,11 @@ def follow_left_side_track(ctrl, msg, target_distance=150, speed=0.3, max_time=3
     if observe:
         info("开始平滑停止", "停止")
     
-    # 先降低速度再停止，实现平滑停止
-    slowdown_steps = 5
+    # 平滑停止 - 由于没有前进速度，只需要停止侧向移动
+    slowdown_steps = 3
     for i in range(slowdown_steps, 0, -1):
         slowdown_factor = i / slowdown_steps
-        msg.vel_des = [speed * slowdown_factor, 0, 0]
+        msg.vel_des = [0, 0, 0]  # 完全停止所有移动
         msg.life_count += 1
         ctrl.Send_cmd(msg)
         time.sleep(0.1)
