@@ -23,6 +23,7 @@ from utils.base_msg import BaseMsg
 from task_1.task_1 import run_task_1
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
+from task_test.task_left_line import run_task_test
 
 pass_marker = True
 
@@ -42,7 +43,9 @@ def main():
 
         # run_task_2_5(Ctrl, msg)
 
-        run_task_4(Ctrl, msg)
+        # run_task_4(Ctrl, msg)
+
+        run_task_test(Ctrl, msg)
 
         # time.sleep(100)
 

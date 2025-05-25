@@ -51,7 +51,7 @@ class ImageSubscriber(Node):
         if self.cv_image is not None:
             # Generate a timestamped filename
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filename = f"../captured_images/test/image_{timestamp}.png"
+            filename = f"./captured_images/left_path/image_{timestamp}.png"
             
             cv2.imwrite(filename, self.cv_image)
             self.get_logger().info(f"Saved image as {filename}")

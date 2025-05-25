@@ -5,7 +5,7 @@ import os
 # 添加父目录到路径，以便能够导入utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from task_arrow_test.detect_arrow_direction import ArrowDetector
+from task_test.detect_arrow_direction import ArrowDetector
 from base_move.turn_degree import turn_degree
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 

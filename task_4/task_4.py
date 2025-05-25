@@ -22,5 +22,7 @@ def run_task_4(ctrl, msg):
 
     turn_degree(ctrl, msg, 90, absolute=90)
 
-    go_straight(ctrl, msg, distance=6)
+    time.sleep(100)
+
+    # go_straight(ctrl, msg, distance=6)
 
