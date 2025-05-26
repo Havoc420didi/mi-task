@@ -25,7 +25,7 @@ from task_2.task_2 import run_task_2
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
 from task_test.task_left_line import run_task_test
-from task_test.go_to_xy_example import run_go_to_xy_example
+# from task_test.go_to_xy_example import run_go_to_xy_example
 
 pass_marker = True
 
@@ -52,7 +52,6 @@ def main():
         # run_task_test(Ctrl, msg)
         
         # 坐标导航示例
-        run_go_to_xy_example(Ctrl, msg)
 
         # time.sleep(100)
 

@@ -3,15 +3,9 @@ import sys
 import os
 import math
 
-# sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# from base_move.move_base_hori_line import (
-#     arc_turn_around_hori_line,
-#     go_straight_by_hori_line,
-#     move_to_hori_line,
-#     align_to_horizontal_line
-# )
-# from base_move.go_straight import go_straight
-# from base_move.turn_degree import turn_degree
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base_move.go_to_xy import go_to_xy
+from base_move.turn_degree import turn_degree
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 
 # 创建本模块特定的日志记录器
@@ -20,6 +14,11 @@ logger = get_logger("任务1")
 observe = True
 
 def run_task_2(ctrl, msg):
+
+    # 微调 xy 和角度
+
+    go_to_xy(ctrl, msg, 0.9, 0.2, speed=0.5, observe=True)
+    turn_degree(ctrl, msg, 0, absolute=True, observe=True)
 
     # print("Recovery stand")
     # Ctrl.base_msg.stand_up()
@@ -52,7 +51,6 @@ def run_task_2(ctrl, msg):
     # time.sleep(1)
 
     #获取微调角度
-    
 
     # 连续三重弯道行走
     directions = [

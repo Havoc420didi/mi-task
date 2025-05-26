@@ -25,7 +25,7 @@ def run_go_to_xy_example(ctrl, msg):
     try:
         # 示例1：简单导航到一个目标点
         section('示例1：简单导航', "开始")
-        target_x, target_y = 0.8, 0.2  # 前进1米
+        target_x, target_y = 0.85, 0.2  # 前进1米
         info(f"移动到坐标点: ({target_x}, {target_y})", "目标")
         
         nav_success = go_to_xy(ctrl, msg, target_x, target_y, speed=0.5, observe=True)
