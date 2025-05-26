@@ -9,7 +9,7 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 # 创建本模块特定的日志记录器
 logger = get_logger("旋转控制")
 
-def turn_degree(ctrl, msg, degree=90, absolute=False, precision=False):
+def turn_degree(ctrl, msg, degree=90, absolute=False, precision=True):
     """
     结合里程计实现精确稳定的旋转指定角度
     
