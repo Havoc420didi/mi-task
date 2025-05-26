@@ -18,7 +18,7 @@ def run_task_2(ctrl, msg):
     # 微调 xy 和角度
 
     go_to_xy(ctrl, msg, 0.9, 0.2, speed=0.5, observe=True)
-    turn_degree(ctrl, msg, 0, absolute=True, observe=True)
+    turn_degree(ctrl, msg, 0, absolute=True)
 
     # print("Recovery stand")
     # Ctrl.base_msg.stand_up()
