@@ -24,7 +24,7 @@ def run_task_2_5(Ctrl, msg, direction='left'):
         msg,
         angle_deg=90 if direction == 'left' else -90,
         target_distance=0.3,
-        detect_func_version=2,
+        detect_func_version=3,
         observe=observe,
     )
 

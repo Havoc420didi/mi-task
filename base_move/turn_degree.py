@@ -9,7 +9,7 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 # 创建本模块特定的日志记录器
 logger = get_logger("旋转控制")
 
-def turn_degree(ctrl, msg, degree=90, absolute=False, precision=False):
+def turn_degree(ctrl, msg, degree=90, absolute=False, precision=True):
     """
     结合里程计实现精确稳定的旋转指定角度
     
@@ -244,3 +244,22 @@ def turn_degree(ctrl, msg, degree=90, absolute=False, precision=False):
     
     success("旋转成功完成", "完成")
     return True
+
+def turn_degree_twice(ctrl, msg, degree=90, absolute=False, precision=False):
+    """
+    结合里程计实现精确稳定的旋转指定角度
+    
+    参数:
+    ctrl: Robot_Ctrl 对象，包含里程计信息
+    msg: robot_control_cmd_lcmt 对象，用于发送命令
+    degree: 要旋转的角度，正值表示逆时针，负值表示顺时针，默认为90度
+    absolute: 是否绝对角度，默认为 False
+    precision: 是否启用高精度模式，该模式下会使用更慢的速度和更细致的微调，默认为 False
+
+    返回:
+    Bool: 是否成功旋转到指定角度
+    """
+    aligned = turn_degree(ctrl, msg, degree=degree, absolute=absolute, precision=precision)
+    if not aligned:
+        turn_degree(ctrl, msg, degree=degree, absolute=absolute, precision=precision)
+    

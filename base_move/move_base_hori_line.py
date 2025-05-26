@@ -8,7 +8,7 @@ import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.detect_track import (
-    detect_horizontal_track_edge, detect_horizontal_track_edge_v2,
+    detect_horizontal_track_edge, detect_horizontal_track_edge_v2, detect_horizontal_track_edge_v3,
     detect_dual_track_lines, detect_left_side_track
 )
 from base_move.turn_degree import turn_degree
@@ -49,6 +49,8 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3, detect_fu
             edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
         elif detect_func_version == 2:
             edge_point, edge_info = detect_horizontal_track_edge_v2(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
+        elif detect_func_version == 3:
+            edge_point, edge_info = detect_horizontal_track_edge_v3(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
         else:
             error("未指定检测版本，请检查参数", "失败")
             return False
@@ -334,6 +336,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=
     # 首先校准到水平
     section("校准到横向线水平", "校准")
     if absolute_deg < 200:
+        aligned = turn_degree(ctrl, msg, absolute_deg, absolute=True)
         aligned = turn_degree(ctrl, msg, absolute_deg, absolute=True)
     else:
         aligned = align_to_horizontal_line(ctrl, msg, observe=observe)

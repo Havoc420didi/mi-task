@@ -17,13 +17,15 @@ from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
 from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.localization_lcmt import localization_lcmt
 from utils.image_raw import ImageProcessor
-from utils.marker_client import MarkerRunner
+# from utils.marker_client import MarkerRunner
 from utils.base_msg import BaseMsg
 
 from task_1.task_1 import run_task_1
+from task_2.task_2 import run_task_2
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
 from task_test.task_left_line import run_task_test
+# from task_test.go_to_xy_example import run_go_to_xy_example
 
 pass_marker = True
 
@@ -41,11 +43,15 @@ def main():
         # time.sleep(100) # TEST 
         # run_task_1(Ctrl, msg)
 
+        run_task_2(Ctrl, msg)
+
         # run_task_2_5(Ctrl, msg)
 
         # run_task_4(Ctrl, msg)
 
-        run_task_test(Ctrl, msg)
+        # run_task_test(Ctrl, msg)
+        
+        # 坐标导航示例
 
         # time.sleep(100)
 
@@ -74,7 +80,7 @@ class Robot_Ctrl(object):
         self.odo_msg = localization_lcmt()
         self.image_processor = ImageProcessor()
         # DEBUG
-        self.marker_runner = MarkerRunner(pass_flag=pass_marker)
+        # self.marker_runner = MarkerRunner(pass_flag=pass_marker)
         self.send_lock = Lock()
         self.delay_cnt = 0
         self.mode_ok = 0
@@ -94,7 +100,7 @@ class Robot_Ctrl(object):
         self.rec_thread.start()
         self.odo_thread.start()
         self.image_processor.run()
-        self.marker_runner.run()
+        # self.marker_runner.run()
 
     def msg_handler(self, channel, data):
         self.rec_msg = robot_control_response_lcmt().decode(data)
@@ -160,6 +166,7 @@ class Robot_Ctrl(object):
         self.send_lock.release()
 
     def place_marker(self, x, y, z, color, observe=False):
+        return None
         """调用 MarkerRunner 放置标志物"""
         if self.marker_runner is None or self.marker_runner.marker_client is None:
             print("MarkerRunner 未初始化，无法放置标志物")
