@@ -43,4 +43,25 @@ def run_task_2_5(Ctrl, msg, direction='left'):
     #     observe=observe,
     # )
 
+def run_task_2_5_back(Ctrl, msg, direction='left'):
+    section('任务2.5-back：预备进入任务3', "启动")
+
+    arc_turn_around_hori_line(
+        Ctrl,
+        msg,
+        angle_deg=90 if direction == 'left' else -90,
+        target_distance=0.3,
+        detect_func_version=2,
+        observe=observe,
+    )
+
+    turn_degree(Ctrl, msg, degree=90, absolute=True)
+
+    # arc_turn_around_hori_line(
+    #     Ctrl,
+    #     msg,
+    #     angle_deg=70,
+    #     target_distance=0.5,
+    #     pass_align=True,
+    # )
     
