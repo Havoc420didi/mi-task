@@ -1,8 +1,10 @@
 '''
-此程序实现了一个让机器狗以较低体高前进的步态
-- 使用LCM通信接口
-- 自定义了体高较低的步态参数
-- 适合在平坦地面上低姿态前进
+This demo show the communication interface of MR813 motion control board based on Lcm
+- robot_control_cmd_lcmt.py
+- file_send_lcmt.py
+- Gait_Def_moonwalk.toml
+- Gait_Params_moonwalk.toml
+- Usergait_List.toml
 '''
 import lcm
 import sys
@@ -31,12 +33,9 @@ def main():
     usergait_msg = file_send_lcmt()
     cmd_msg = robot_control_cmd_lcmt()
     try:
-        # 加载低体高步态参数
-        steps = toml.load("Gait_Params_low_height.toml")
+        steps = toml.load("Gait_Params_up.toml")
         full_steps = {'step':[robot_cmd]}
-        k = 0
-        
-        # 处理步态参数
+        k =0
         for i in steps['step']:
             cmd = copy.deepcopy(robot_cmd)
             cmd['duration'] = i['duration']
@@ -55,73 +54,45 @@ def main():
                 cmd['acc_des'] = i['weight']
                 cmd['value'] = i['use_mpc_traj']
                 cmd['contact'] = math.floor(i['landing_gain'] * 1e1)
-                cmd['ctrl_point'][2] = i['mu']
+                cmd['ctrl_point'][2] =  i['mu']
             if k == 0:
                 full_steps['step'] = [cmd]
             else:
                 full_steps['step'].append(cmd)
-            k = k + 1
-            
-        # 保存完整步态参数
-        f = open("Gait_Params_low_height_full.toml", 'w')
-        f.write("# Gait Params for Low Height\n")
+            k=k+1
+        f = open("Gait_Params_up_full.toml", 'w')
+        f.write("# Gait Params\n")
         f.writelines(toml.dumps(full_steps))
         f.close()
 
-        # 发送步态定义和参数文件
-        file_obj_gait_def = open("Gait_Def_low_height.toml", 'r')
-        file_obj_gait_params = open("Gait_Params_low_height_full.toml", 'r')
-        
+        file_obj_gait_def = open("Gait_Def_up.toml",'r')
+        file_obj_gait_params = open("Gait_Params_up_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
-        lcm_usergait.publish("user_gait_file", usergait_msg.encode())
+        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
         time.sleep(0.5)
-        
         usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file", usergait_msg.encode())
+        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
         time.sleep(0.1)
-        
         file_obj_gait_def.close()
         file_obj_gait_params.close()
 
-        # 执行用户步态列表
-        user_gait_list = open("Usergait_List.toml", 'r')
-        steps = toml.load(user_gait_list)
-        for step in steps['step']:
-            cmd_msg.mode = step['mode']
-            cmd_msg.value = step['value']
-            cmd_msg.contact = step['contact']
-            cmd_msg.gait_id = step['gait_id']
-            cmd_msg.duration = step['duration']
-            cmd_msg.life_count += 1
-            for i in range(3):
-                cmd_msg.vel_des[i] = step['vel_des'][i]
-                cmd_msg.rpy_des[i] = step['rpy_des'][i]
-                cmd_msg.pos_des[i] = step['pos_des'][i]
-                cmd_msg.acc_des[i] = step['acc_des'][i]
-                cmd_msg.acc_des[i+3] = step['acc_des'][i+3]
-                cmd_msg.foot_pose[i] = step['foot_pose'][i]
-                cmd_msg.ctrl_point[i] = step['ctrl_point'][i]
-            for i in range(2):
-                cmd_msg.step_height[i] = step['step_height'][i]
-            lcm_cmd.publish("robot_control_cmd", cmd_msg.encode())
-            time.sleep(0.1)
-            
-        # 保持心跳信号
-        print("低体高步态执行中...")
-        for i in range(75): # 15秒心跳，维持步态
-            lcm_cmd.publish("robot_control_cmd", cmd_msg.encode())
-            time.sleep(0.2)
-            
+        cmd_msg.mode = 62
+        cmd_msg.value = 0
+        cmd_msg.contact = 15
+        cmd_msg.gait_id = 110
+        cmd_msg.duration = 1000
+        cmd_msg.life_count += 1
+        for i in range(325): #15s Heat beat It is used to maintain the heartbeat when life count is not updated
+            lcm_cmd.publish("robot_control_cmd",cmd_msg.encode())
+            time.sleep( 0.2 )
     except KeyboardInterrupt:
-        # 发生中断时，切换到纯阻尼模式
-        cmd_msg.mode = 7 # PureDamper
+        cmd_msg.mode = 7 #PureDamper before KeyboardInterrupt:
         cmd_msg.gait_id = 0
         cmd_msg.duration = 0
         cmd_msg.life_count += 1
-        lcm_cmd.publish("robot_control_cmd", cmd_msg.encode())
-        print("步态执行已中断")
+        lcm_cmd.publish("robot_control_cmd",cmd_msg.encode())
         pass
     sys.exit()
 
 if __name__ == '__main__':
-    main() 
+    main()
