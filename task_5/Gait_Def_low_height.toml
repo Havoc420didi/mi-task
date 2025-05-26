@@ -1,0 +1,36 @@
+# Gait Definition for Low Height Walking
+
+[[customized_gait]]
+name = "low_height"
+id = 0
+gait_type = 0
+foot_support = 15
+duration = 0.5
+des_vel_x = 0.0
+des_vel_y = 0.0
+des_vel_yaw = 0.0
+use_full_cycle = 0
+mu = 0.5
+max_foot_vel = 4.0
+load_force = 0.0
+kp_foot_x = 500.0
+kp_foot_y = 500.0
+kp_foot_z = 500.0
+kd_foot_x = 5.0
+kd_foot_y = 5.0
+kd_foot_z = 5.0
+kp_body_x = 500.0
+kp_body_y = 500.0
+kp_body_z = 500.0
+kd_body_x = 5.0
+kd_body_y = 5.0
+kd_body_z = 5.0
+kp_body_wx = 200.0
+kp_body_wy = 200.0
+kp_body_wz = 200.0
+kd_body_wx = 5.0
+kd_body_wy = 5.0
+kd_body_wz = 5.0
+kb_foot_x = 0.0
+kb_foot_y = 0.0
+kb_foot_z = 0.0 
