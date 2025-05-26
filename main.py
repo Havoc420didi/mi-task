@@ -24,6 +24,7 @@ from task_1.task_1 import run_task_1
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
 from task_test.task_left_line import run_task_test
+from task_test.go_to_xy_example import run_go_to_xy_example
 
 pass_marker = True
 
@@ -39,13 +40,16 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST 
-        run_task_1(Ctrl, msg)
+        # run_task_1(Ctrl, msg)
 
         # run_task_2_5(Ctrl, msg)
 
         # run_task_4(Ctrl, msg)
 
         # run_task_test(Ctrl, msg)
+        
+        # 坐标导航示例
+        run_go_to_xy_example(Ctrl, msg)
 
         # time.sleep(100)
 
