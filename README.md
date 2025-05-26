@@ -42,18 +42,16 @@ RGB 摄像机所在位置的确定：
 
 以及反方向。
 
-## Task-4：石板路
+## Task-4：石板路 & 过栅栏
 
-![alt text](./res/readme/image-6.png)
+![alt text](./res/re adme/image-6.png)
 ![alt text](./res/readme/image-7.png)
 
-## Task-5：过栅栏
 ![alt text](./res/readme/image-8.png)
 
-## Task-5.5：走向卸货
+## Task-5：走向卸货 & 卸货
 从上一个赛道结束到 B 二维码。
 
-## Task-6：卸货
 也可能在另一边。
 这里是感觉在走过去的过程中就能判断二维码。
 

@@ -43,11 +43,11 @@ def main():
         # time.sleep(100) # TEST 
         # run_task_1(Ctrl, msg)
 
-        run_task_2(Ctrl, msg)
+        # run_task_2(Ctrl, msg)
 
         # run_task_2_5(Ctrl, msg)
 
-        # run_task_4(Ctrl, msg)
+        run_task_4(Ctrl, msg)
 
         # run_task_test(Ctrl, msg)
         

@@ -1,19 +1,25 @@
-'''
-This demo show the communication interface of MR813 motion control board based on Lcm
-- robot_control_cmd_lcmt.py
-- file_send_lcmt.py
-- Gait_Def_moonwalk.toml
-- Gait_Params_moonwalk.toml
-- Usergait_List.toml
-'''
-import lcm
-import sys
 import time
+import sys
+import os
 import toml
 import copy
 import math
-from robot_control_cmd_lcmt import robot_control_cmd_lcmt
+import lcm
+
+# 添加父目录到路径，以便能够导入utils
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# 添加当前目录到路径，确保可以找到local文件
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+from base_move.turn_degree import turn_degree
+from base_move.go_straight import go_straight
 from file_send_lcmt import file_send_lcmt
+
+# 创建本模块特定的日志记录器
+logger = get_logger("任务3")
+
+observe = True
 
 robot_cmd = {
     'mode':0, 'gait_id':0, 'contact':0, 'life_count':0,
@@ -25,15 +31,24 @@ robot_cmd = {
     'foot_pose':[0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     'step_height':[0.0, 0.0],
     'value':0,  'duration':0
-    }
+}
 
-def main():
-    lcm_cmd = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
-    lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
+def run_task_5(ctrl, msg):
+    """
+    俯身通过一个栅栏
+    """
+    section('任务5：步态切换', "启动")
+    info('开始执行任务5...', "启动")
+
+    turn_degree(ctrl, msg, 90, absolute=True)
+
+    section('任务5-1：切换步态', "启动")
+    # 切换步态
     usergait_msg = file_send_lcmt()
-    cmd_msg = robot_control_cmd_lcmt()
+    lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
+    
     try:
-        steps = toml.load("Gait_Params_up.toml")
+        steps = toml.load("./task_5/Gait_Params_up.toml")
         full_steps = {'step':[robot_cmd]}
         k =0
         for i in steps['step']:
@@ -60,13 +75,14 @@ def main():
             else:
                 full_steps['step'].append(cmd)
             k=k+1
-        f = open("Gait_Params_up_full.toml", 'w')
+        f = open("./task_5/Gait_Params_up_full.toml", 'w')
         f.write("# Gait Params\n")
         f.writelines(toml.dumps(full_steps))
         f.close()
 
-        file_obj_gait_def = open("Gait_Def_up.toml",'r')
-        file_obj_gait_params = open("Gait_Params_up_full.toml",'r')
+        # pre
+        file_obj_gait_def = open("./task_5/Gait_Def_up.toml",'r')
+        file_obj_gait_params = open("./task_5/Gait_Params_up_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
         lcm_usergait.publish("user_gait_file",usergait_msg.encode())
         time.sleep(0.5)
@@ -76,23 +92,27 @@ def main():
         file_obj_gait_def.close()
         file_obj_gait_params.close()
 
-        cmd_msg.mode = 62
-        cmd_msg.value = 0
-        cmd_msg.contact = 15
-        cmd_msg.gait_id = 110
-        cmd_msg.duration = 1000
-        cmd_msg.life_count += 1
-        for i in range(325): #15s Heat beat It is used to maintain the heartbeat when life count is not updated
-            lcm_cmd.publish("robot_control_cmd",cmd_msg.encode())
-            time.sleep( 0.2 )
-    except KeyboardInterrupt:
-        cmd_msg.mode = 7 #PureDamper before KeyboardInterrupt:
-        cmd_msg.gait_id = 0
-        cmd_msg.duration = 0
-        cmd_msg.life_count += 1
-        lcm_cmd.publish("robot_control_cmd",cmd_msg.encode())
-        pass
-    sys.exit()
+        file_obj_gait_params = open("./task_5/Gait_Params_up_full.toml",'r')
+        usergait_msg.data = file_obj_gait_params.read()
+        lcm_usergait.publish("user_gait_file", usergait_msg.encode())
+        time.sleep(0.5)
+        file_obj_gait_params.close()
 
-if __name__ == '__main__':
-    main()
+        msg.mode = 62
+        msg.value = 0
+        msg.contact = 15
+        msg.gait_id = 110
+        msg.duration = 1000
+        msg.life_count += 1
+        
+        for i in range(50):
+            ctrl.Send_cmd(msg)
+            time.sleep(0.2)
+
+    except KeyboardInterrupt:
+        msg.mode = 7 #PureDamper before KeyboardInterrupt:
+        msg.gait_id = 0
+        msg.duration = 0
+        msg.life_count += 1
+        ctrl.Send_cmd(msg)
+        pass
