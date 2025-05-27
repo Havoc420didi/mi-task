@@ -1334,3 +1334,4 @@ def follow_left_side_track(ctrl, msg, min_distance=600, max_distance=650, speed=
         if observe:
             warning("无法检测最终位置的左侧轨迹线", "警告")
         return False
+

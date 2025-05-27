@@ -12,6 +12,8 @@ from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
 
+from task_4.pass_bar import pass_bar
+
 # 创建本模块特定的日志记录器
 logger = get_logger("任务4")
 
@@ -22,12 +24,23 @@ def run_task_4(ctrl, msg):
         msg: 控制消息对象
         image_processor: 可选的图像处理器实例
     """
-
-    section('任务4-1：直线移动', "移动")
-    go_straight(ctrl, msg, distance=6)
-    
-    section('任务4-2：移动直到灰色天空比例小于阈值', "天空检测")
+    section('任务4-1：移动直到灰色天空比例小于阈值', "天空检测")
     go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2)
+
+    section('任务4-2：通过栏杆', "移动")
+    pass_bar(ctrl, msg)
+
+    section('任务4-3：直线移动 - 石板路', "移动")
+    # 设置机器人运动模式为快步跑
+    msg.mode = 11  # 运动模式
+    msg.gait_id = 3  # 步态ID（快步跑）
+    msg.vel_des = [0.35, 0, 0]  # 期望速度
+    msg.pos_des = [ 0, 0, 0]
+    msg.duration = 0  # 零时长表示持续运动，直到接收到新命令
+    msg.step_height = [0.21, 0.21]  # 持续运动时摆动腿的离地高度
+    msg.life_count += 1
+    ctrl.Send_cmd(msg)
+    time.sleep(5000)  # 持续5秒钟
 
 
 def go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2, step_distance=0.5, max_distance=10, speed=0.3):
@@ -109,5 +122,24 @@ def go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2, step_d
     
     return success_flag
 
-    
 
+def run_task_4_back(ctrl, msg):
+    section('任务4-1：直线移动', "移动")
+    # 设置机器人运动模式为快步跑
+    msg.mode = 11  # 运动模式
+    msg.gait_id = 3  # 步态ID（快步跑）
+    msg.vel_des = [0.35, 0, 0]  # 期望速度
+    msg.pos_des = [ 0, 0, 0]
+    msg.duration = 0  # 零时长表示持续运动，直到接收到新命令
+    msg.step_height = [0.21, 0.21]  # 持续运动时摆动腿的离地高度
+    msg.life_count += 1
+    ctrl.Send_cmd(msg)
+    time.sleep(5000)  # 持续5秒钟
+
+    section('任务4-2：移动直到灰色天空比例小于阈值', "天空检测")
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2)
+
+    section('任务4-3：通过栏杆', "移动")
+    pass_bar(ctrl, msg)
+
+    

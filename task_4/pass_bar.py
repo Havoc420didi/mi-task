@@ -33,22 +33,16 @@ robot_cmd = {
     'value':0,  'duration':0
 }
 
-def run_task_5(ctrl, msg):
+def pass_bar(ctrl, msg):
     """
     俯身通过一个栅栏
     """
-    section('任务5：步态切换', "启动")
-    info('开始执行任务5...', "启动")
-
-    turn_degree(ctrl, msg, 90, absolute=True)
-
-    section('任务5-1：切换步态', "启动")
     # 切换步态
     usergait_msg = file_send_lcmt()
     lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
     
     try:
-        steps = toml.load("./task_5/Gait_Params_up.toml")
+        steps = toml.load("./task_4/Gait_Params_stoop.toml")
         full_steps = {'step':[robot_cmd]}
         k =0
         for i in steps['step']:
@@ -75,14 +69,14 @@ def run_task_5(ctrl, msg):
             else:
                 full_steps['step'].append(cmd)
             k=k+1
-        f = open("./task_5/Gait_Params_up_full.toml", 'w')
+        f = open("./task_4/Gait_Params_stoop_full.toml", 'w')
         f.write("# Gait Params\n")
         f.writelines(toml.dumps(full_steps))
         f.close()
 
         # pre
-        file_obj_gait_def = open("./task_5/Gait_Def_up.toml",'r')
-        file_obj_gait_params = open("./task_5/Gait_Params_up_full.toml",'r')
+        file_obj_gait_def = open("./task_4/Gait_Def_stoop.toml",'r')
+        file_obj_gait_params = open("./task_4/Gait_Params_stoop_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
         lcm_usergait.publish("user_gait_file",usergait_msg.encode())
         time.sleep(0.5)
@@ -92,7 +86,7 @@ def run_task_5(ctrl, msg):
         file_obj_gait_def.close()
         file_obj_gait_params.close()
 
-        file_obj_gait_params = open("./task_5/Gait_Params_up_full.toml",'r')
+        file_obj_gait_params = open("./task_4/Gait_Params_stoop_full.toml",'r')
         usergait_msg.data = file_obj_gait_params.read()
         lcm_usergait.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.5)
