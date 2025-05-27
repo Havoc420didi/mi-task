@@ -144,7 +144,7 @@ def go_to_xy(ctrl, msg, target_x, target_y, speed=0.5, precision=True, observe=F
             # 更新速度命令
             msg.vel_des = [vel_x, vel_y, 0]  # [前进速度, 侧向速度, 角速度]
             msg.duration = 0  # 持续执行直到下一个命令
-            msg.life_count += 1
+            msg.life_count = (msg.life_count + 1) % 127  # 防止溢出，确保life_count在int8_t范围内
             ctrl.Send_cmd(msg)
             
             if observe and (current_time - start_time) % 1.0 < position_check_interval:

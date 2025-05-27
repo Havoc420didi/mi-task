@@ -20,7 +20,7 @@ from utils.image_raw import ImageProcessor
 # from utils.marker_client import MarkerRunner
 from utils.base_msg import BaseMsg
 
-from task_1.task_1 import run_task_1
+from task_1.task_1 import run_task_1, run_task_1_back
 from task_2.task_2 import run_task_2, run_task_2_back
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
@@ -46,13 +46,15 @@ def main():
         # run_task_1(Ctrl, msg)
 
         run_task_2(Ctrl, msg)
-        turn_degree(Ctrl, msg, -90, absolute=True)
-        run_task_2_back(Ctrl, msg)
         # run_task_2_5(Ctrl, msg)
 
         # run_task_4(Ctrl, msg)
 
         # run_task_test(Ctrl, msg)
+
+        # run_task_2_back(Ctrl, msg)
+
+        # run_task_1_back(Ctrl, msg)
         
         # 坐标导航示例
 
