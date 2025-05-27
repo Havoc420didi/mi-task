@@ -43,10 +43,11 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST 
-        # run_task_1(Ctrl, msg)
+        run_task_1(Ctrl, msg)
 
-        run_task_2(Ctrl, msg)
-        # run_task_2_5(Ctrl, msg)
+        res = run_task_2(Ctrl, msg)
+
+        run_task_2_5(Ctrl, msg)
 
         # run_task_4(Ctrl, msg)
 
