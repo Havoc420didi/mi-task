@@ -19,6 +19,26 @@ from task_4.pass_bar import pass_bar
 logger = get_logger("任务4")
 
 def run_task_4(ctrl, msg):
+    section('任务4-1：直线移动', "移动")
+    # 设置机器人运动模式为快步跑
+    msg.mode = 11  # 运动模式
+    msg.gait_id = 3  # 步态ID（快步跑）
+    msg.vel_des = [0.35, 0, 0]  # 期望速度
+    msg.pos_des = [ 0, 0, 0]
+    msg.duration = 0  # 零时长表示持续运动，直到接收到新命令
+    msg.step_height = [0.21, 0.21]  # 持续运动时摆动腿的离地高度
+    msg.life_count += 1
+    ctrl.Send_cmd(msg)
+    time.sleep(5)  # 持续5秒钟
+
+    section('任务4-2：移动直到灰色天空比例小于阈值', "天空检测")
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2)
+
+    section('任务4-3：通过栏杆', "移动")
+    pass_bar(ctrl, msg)
+
+
+def run_task_4_back(ctrl, msg):
     """
     参数:
         ctrl: Robot_Ctrl对象
@@ -124,25 +144,3 @@ def go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2, step_d
         warning(f"已达到最大移动距离 {max_distance} 米，但未找到天空比例小于 {sky_ratio_threshold:.2%} 的位置", "超时")
     
     return success_flag
-
-
-def run_task_4_back(ctrl, msg):
-    section('任务4-1：直线移动', "移动")
-    # 设置机器人运动模式为快步跑
-    msg.mode = 11  # 运动模式
-    msg.gait_id = 3  # 步态ID（快步跑）
-    msg.vel_des = [0.35, 0, 0]  # 期望速度
-    msg.pos_des = [ 0, 0, 0]
-    msg.duration = 0  # 零时长表示持续运动，直到接收到新命令
-    msg.step_height = [0.21, 0.21]  # 持续运动时摆动腿的离地高度
-    msg.life_count += 1
-    ctrl.Send_cmd(msg)
-    time.sleep(5)  # 持续5秒钟
-
-    section('任务4-2：移动直到灰色天空比例小于阈值', "天空检测")
-    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2)
-
-    section('任务4-3：通过栏杆', "移动")
-    pass_bar(ctrl, msg)
-
-    
