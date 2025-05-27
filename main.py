@@ -21,11 +21,13 @@ from utils.image_raw import ImageProcessor
 from utils.base_msg import BaseMsg
 
 from task_1.task_1 import run_task_1
-from task_2.task_2 import run_task_2
+from task_2.task_2 import run_task_2, run_task_2_back
 from task_2_5.task_2_5 import run_task_2_5
 from task_4.task_4 import run_task_4
 from task_test.task_left_line import run_task_test
 # from task_test.go_to_xy_example import run_go_to_xy_example
+
+from base_move.turn_degree import turn_degree
 
 pass_marker = True
 
@@ -43,11 +45,12 @@ def main():
         # time.sleep(100) # TEST 
         # run_task_1(Ctrl, msg)
 
-        # run_task_2(Ctrl, msg)
-
+        run_task_2(Ctrl, msg)
+        turn_degree(Ctrl, msg, -90, absolute=True)
+        run_task_2_back(Ctrl, msg)
         # run_task_2_5(Ctrl, msg)
 
-        run_task_4(Ctrl, msg)
+        # run_task_4(Ctrl, msg)
 
         # run_task_test(Ctrl, msg)
         
