@@ -33,7 +33,7 @@ from task_5.task_5 import run_task_5
 # from task_test.go_to_xy_example import run_go_to_xy_example
 
 
-from base_move.turn_degree import turn_degree
+from base_move.turn_degree import turn_degree, turn_degree_v2
 
 pass_marker = True
 
@@ -56,14 +56,16 @@ def main():
         # print(f"arrow_direction: {arrow_direction}")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        # arrow_direction = 'right' # TEST
+        arrow_direction = 'right' # TEST
 
         # if arrow_direction == 'left':
         #     run_task_4(Ctrl, msg)
         # else:
         #     run_task_3(Ctrl, msg)
 
-        run_task_5(Ctrl, msg)
+        turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
+
+        run_task_5(Ctrl, msg, direction=arrow_direction)
 
         return
 
