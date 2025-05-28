@@ -45,11 +45,17 @@ def run_task_4_back(ctrl, msg):
         msg: 控制消息对象
         image_processor: 可选的图像处理器实例
     """
-    section('任务4-1：移动直到灰色天空比例小于阈值', "天空检测")
-    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2)
+    section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.30)
 
     section('任务4-2：通过栏杆', "移动")
     pass_bar(ctrl, msg)
+    
+    go_straight(ctrl, msg, distance=0.5, speed=0.35)
+    time.sleep(5)
+    ctrl.base_msg.stand_up()
+
+    return
 
     section('任务4-3：前进直到遇到黄线 - 石板路', "移动")
     # 使用新创建的函数，直走直到遇到黄线并停在距离黄线0.5米处
@@ -66,20 +72,25 @@ def run_task_4_back(ctrl, msg):
     )
 
 
-def go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2, step_distance=0.5, max_distance=10, speed=0.3):
+def go_straight_until_sky_ratio_below(ctrl, msg,
+                                      sky_ratio_threshold=0.2,
+                                      step_distance=0.5,
+                                      max_distance=2,
+                                      speed=0.3
+                                      ):
     """
-    控制机器人沿直线行走，直到灰色天空比例小于指定阈值
+    控制机器人沿直线行走，直到灰色天空比例低于指定阈值
     
     参数:
         ctrl: Robot_Ctrl对象
         msg: 控制命令消息对象
-        sky_ratio_threshold: 灰色天空比例阈值，当检测到的比例小于此值时停止
+        sky_ratio_threshold: 灰色天空比例阈值，当检测到的比例低于此值时停止
         step_distance: 每次移动的步长(米)
         max_distance: 最大移动距离(米)，防止无限前进
         speed: 移动速度(米/秒)
     
     返回:
-        bool: 是否成功找到天空比例小于阈值的位置
+        bool: 是否成功找到天空比例低于阈值的位置
     """
     total_distance = 0
     success_flag = False
@@ -106,9 +117,9 @@ def go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.2, step_d
             sky_ratio = analyze_gray_sky_ratio(temp_image_path)
             info(f"当前灰色天空比例: {sky_ratio:.2%}", "分析")
             
-            # 如果天空比例小于阈值，停止移动
+            # 如果天空比例高于阈值，停止移动
             if sky_ratio < sky_ratio_threshold:
-                success(f"检测到灰色天空比例({sky_ratio:.2%})小于阈值({sky_ratio_threshold:.2%})，停止移动", "完成")
+                success(f"检测到灰色天空比例({sky_ratio:.2%})低于阈值({sky_ratio_threshold:.2%})，停止移动", "完成")
                 success_flag = True
                 break
                 

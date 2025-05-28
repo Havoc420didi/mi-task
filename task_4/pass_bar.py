@@ -37,9 +37,11 @@ def pass_bar(ctrl, msg):
     """
     俯身通过一个栅栏
     """
+    step_num = 8
+
     # 切换步态
     usergait_msg = file_send_lcmt()
-    lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
+    # lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
     
     try:
         steps = toml.load("./task_4/Gait_Params_stoop.toml")
@@ -78,18 +80,12 @@ def pass_bar(ctrl, msg):
         file_obj_gait_def = open("./task_4/Gait_Def_stoop.toml",'r')
         file_obj_gait_params = open("./task_4/Gait_Params_stoop_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.5)
         usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.1)
         file_obj_gait_def.close()
-        file_obj_gait_params.close()
-
-        file_obj_gait_params = open("./task_4/Gait_Params_stoop_full.toml",'r')
-        usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file", usergait_msg.encode())
-        time.sleep(0.5)
         file_obj_gait_params.close()
 
         msg.mode = 62
@@ -99,9 +95,9 @@ def pass_bar(ctrl, msg):
         msg.duration = 1000
         msg.life_count += 1
         
-        for i in range(50):
+        for i in range(step_num):
             ctrl.Send_cmd(msg)
-            time.sleep(0.2)
+            time.sleep(1)
 
     except KeyboardInterrupt:
         msg.mode = 7 #PureDamper before KeyboardInterrupt:
