@@ -28,6 +28,7 @@ from task_test.task_left_line import run_task_test
 from task_5.task_5 import run_task_5
 # from task_test.go_to_xy_example import run_go_to_xy_example
 
+
 from base_move.turn_degree import turn_degree
 
 pass_marker = True
@@ -44,10 +45,11 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST 
-        run_task_1(Ctrl, msg)
+        # run_task_1(Ctrl, msg)
 
-        arrow_direction = run_task_2(Ctrl, msg)
+        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
 
+        print(f"arrow_direction: {arrow_direction}")
         run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':

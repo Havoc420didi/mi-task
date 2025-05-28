@@ -8,7 +8,7 @@ import queue
 from threading import Thread, Lock
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from base_move.go_to_xy import go_to_xy
+from base_move.go_to_xy import go_to_xy, go_to_xy_v2
 from base_move.turn_degree import turn_degree, turn_degree_twice, turn_degree_v2
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.decode_arrow import detect_arrow_direction, visualize_arrow_detection
@@ -100,7 +100,7 @@ class AsyncArrowDetector:
                             # 保存检测结果的可视化图像
                             timestamp = time.strftime("%Y%m%d_%H%M%S")
                             save_path = f"{self.save_dir}/arrow_detection_{timestamp}.jpg"
-                            visualize_arrow_detection(img, save_path=save_path)
+                            # visualize_arrow_detection(img, save_path=save_path)
                             info(f"箭头检测可视化结果已保存至: {save_path}", "箭头检测")
                     except Exception as e:
                         error(f"异步箭头检测出错: {str(e)}", "错误")
@@ -115,9 +115,9 @@ class AsyncArrowDetector:
         with self.lock:
             return self.arrow_result, self.result_time, self.last_processed_image
 
-def run_task_2(ctrl, msg):
+def run_task_2(ctrl, msg, xy_flag=False):
     # 微调 xy 和角度
-    go_to_xy(ctrl, msg, 0.9, 0.25, speed=0.5, observe=True)
+    go_to_xy_v2(ctrl, msg, 0.9, 0.25, speed=0.5, observe=True)
     turn_degree(ctrl, msg, 0.8, absolute=True)
 
     print('角度为',ctrl.odo_msg.rpy[2])
@@ -145,7 +145,7 @@ def run_task_2(ctrl, msg):
         (0.3,0,0.6,0,0,0,1),
         # #前走一点
         # (0.3,0,0,0,0,0,0.5)
-        ]  # [vel_x, vel_z] 对应 [左转, 右转, 左转]
+    ]  # [vel_x, vel_z] 对应 [左转, 右转, 左转]
     
     gotoxy=[
         (0.87,0.23),
@@ -184,8 +184,9 @@ def run_task_2(ctrl, msg):
         msg.life_count += 1
         ctrl.Send_cmd(msg)
         
-        # 根据转弯方向调整持续时间（假设半圆需要3秒）
-        go_to_xy(ctrl, msg, gotoxy[i][0], gotoxy[i][1], speed=0.5, observe=True)
+        # 根据转弯方向调整持续时间（假设半圆需要3秒
+        if xy_flag:
+            go_to_xy(ctrl, msg, gotoxy[i][0], gotoxy[i][1], speed=0.5, observe=True)
         # 打印当前方向
         print(f"开始 {text[i]} ")
         print(f"第{i}次",'角度为',ctrl.odo_msg.rpy[2])
@@ -222,14 +223,14 @@ def run_task_2(ctrl, msg):
                 image = ctrl.image_processor.get_current_image()
                 if image is not None:
                     # 直接在当前图像上检测
-                    arrow_direction = detect_arrow_direction(image, observe=True)
+                    arrow_direction = detect_arrow_direction(image, observe=False)
                     info(f"直接检测到箭头方向: {arrow_direction}", "箭头检测")
                     
                     # 保存检测结果的可视化图像
                     timestamp = time.strftime("%Y%m%d_%H%M%S")
                     save_path = f"logs/image/arrow_detection_final_{timestamp}.jpg"
                     os.makedirs(os.path.dirname(save_path), exist_ok=True)
-                    visualize_arrow_detection(image, save_path=save_path)
+                    # visualize_arrow_detection(image, save_path=save_path)
                     info(f"最终箭头检测可视化结果已保存至: {save_path}", "箭头检测")
                 else:
                     warning("无法获取当前图像，箭头方向检测失败", "箭头检测")
