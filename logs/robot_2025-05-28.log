@@ -537,3 +537,78 @@
 2025-05-28 23:02:20 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_230220_810282.jpg
 2025-05-28 23:02:20 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_230220_810282', 'center_point': (852, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 397.0, 'right_track_mid_x': 1351.5, 'track_width': 954.5, 'center_slope': -0.16286380575687864, 'stone_path_mode': False}
 2025-05-28 23:02:20 | INFO     | utils.log_helper - ℹ️ 选择石板路模式结果
+2025-05-28 23:08:28 | INFO     | utils.log_helper - ========== 🚀 离线双轨道线居中测试 🚀 ==========
+2025-05-28 23:08:28 | INFO     | utils.log_helper - ℹ️ 使用自动检测模式
+2025-05-28 23:08:28 | INFO     | utils.log_helper - ============ 🚀 开始模拟双轨道居中 🚀 ============
+2025-05-28 23:08:28 | ERROR    | utils.log_helper - 🚫 测试过程中发生异常: name 'auto_detect_dual_track_lines' is not defined
+2025-05-28 23:08:28 | INFO     | utils.log_helper - ==========  离线双轨道线居中测试  ==========
+2025-05-28 23:09:42 | INFO     | utils.log_helper - ========== 🚀 离线双轨道线居中测试 🚀 ==========
+2025-05-28 23:09:42 | INFO     | utils.log_helper - ℹ️ 使用自动检测模式
+2025-05-28 23:09:42 | INFO     | utils.log_helper - ============ 🚀 开始模拟双轨道居中 🚀 ============
+2025-05-28 23:09:42 | DEBUG    | utils.log_helper - 🐞 增强对比度和颜色检测
+2025-05-28 23:09:43 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:09:43 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:09:44 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:09:44 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 127 条直线
+2025-05-28 23:09:45 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 30 条垂直线
+2025-05-28 23:09:45 | DEBUG    | utils.log_helper - 🐞 步骤4.5: 合并后找到 9 条垂直线
+2025-05-28 23:09:46 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.96
+2025-05-28 23:09:46 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_230946_842936.jpg
+2025-05-28 23:09:46 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_230946_842936', 'center_point': (838, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 409.3663817066892, 'right_track_mid_x': 1378.603238665647, 'track_width': 969.2368569589578, 'center_slope': -0.16918184085806812, 'stone_path_mode': True}
+2025-05-28 23:09:46 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:09:47 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:09:47 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:09:48 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 65 条直线
+2025-05-28 23:09:48 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 8 条垂直线
+2025-05-28 23:09:49 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.92
+2025-05-28 23:09:49 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_230949_965350.jpg
+2025-05-28 23:09:49 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_230949_965350', 'center_point': (852, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 397.0, 'right_track_mid_x': 1351.5, 'track_width': 954.5, 'center_slope': -0.16286380575687864, 'stone_path_mode': False}
+2025-05-28 23:09:49 | INFO     | utils.log_helper - ℹ️ 选择石板路模式结果
+2025-05-28 23:09:49 | DEBUG    | utils.log_helper - 👁️ 迭代 1/50: 原始偏差: -0.0px, 滤波后: -0.0px
+2025-05-28 23:09:49 | INFO     | utils.log_helper - 📍 已接近中心，稳定计数: 1/3
+2025-05-28 23:09:50 | DEBUG    | utils.log_helper - 🐞 增强对比度和颜色检测
+2025-05-28 23:09:50 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:09:51 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:09:51 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:09:52 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 127 条直线
+2025-05-28 23:09:52 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 30 条垂直线
+2025-05-28 23:09:53 | DEBUG    | utils.log_helper - 🐞 步骤4.5: 合并后找到 9 条垂直线
+2025-05-28 23:09:53 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.96
+2025-05-28 23:09:54 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_230954_224929.jpg
+2025-05-28 23:09:54 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_230954_224929', 'center_point': (838, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 409.3663817066892, 'right_track_mid_x': 1378.603238665647, 'track_width': 969.2368569589578, 'center_slope': -0.16918184085806812, 'stone_path_mode': True}
+2025-05-28 23:09:54 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:09:54 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:09:55 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:09:55 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 65 条直线
+2025-05-28 23:09:56 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 8 条垂直线
+2025-05-28 23:09:56 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.92
+2025-05-28 23:09:57 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_230957_339325.jpg
+2025-05-28 23:09:57 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_230957_339325', 'center_point': (852, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 397.0, 'right_track_mid_x': 1351.5, 'track_width': 954.5, 'center_slope': -0.16286380575687864, 'stone_path_mode': False}
+2025-05-28 23:09:57 | INFO     | utils.log_helper - ℹ️ 选择石板路模式结果
+2025-05-28 23:09:57 | DEBUG    | utils.log_helper - 👁️ 迭代 2/50: 原始偏差: -0.0px, 滤波后: -0.0px
+2025-05-28 23:09:57 | INFO     | utils.log_helper - 📍 已接近中心，稳定计数: 2/3
+2025-05-28 23:09:57 | DEBUG    | utils.log_helper - 🐞 增强对比度和颜色检测
+2025-05-28 23:09:58 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:09:58 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:09:59 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:09:59 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 127 条直线
+2025-05-28 23:10:00 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 30 条垂直线
+2025-05-28 23:10:00 | DEBUG    | utils.log_helper - 🐞 步骤4.5: 合并后找到 9 条垂直线
+2025-05-28 23:10:01 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.96
+2025-05-28 23:10:01 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_231001_584135.jpg
+2025-05-28 23:10:01 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_231001_584135', 'center_point': (838, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 409.3663817066892, 'right_track_mid_x': 1378.603238665647, 'track_width': 969.2368569589578, 'center_slope': -0.16918184085806812, 'stone_path_mode': True}
+2025-05-28 23:10:01 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-28 23:10:02 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-28 23:10:02 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-28 23:10:03 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 65 条直线
+2025-05-28 23:10:03 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 8 条垂直线
+2025-05-28 23:10:04 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.92
+2025-05-28 23:10:04 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250528_231004_698144.jpg
+2025-05-28 23:10:04 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250528_231004_698144', 'center_point': (852, 1080), 'deviation': -2.2737367544323206e-13, 'left_track_mid_x': 397.0, 'right_track_mid_x': 1351.5, 'track_width': 954.5, 'center_slope': -0.16286380575687864, 'stone_path_mode': False}
+2025-05-28 23:10:04 | INFO     | utils.log_helper - ℹ️ 选择石板路模式结果
+2025-05-28 23:10:04 | DEBUG    | utils.log_helper - 👁️ 迭代 3/50: 原始偏差: -0.0px, 滤波后: -0.0px
+2025-05-28 23:10:04 | INFO     | utils.log_helper - 📍 已接近中心，稳定计数: 3/3
+2025-05-28 23:10:04 | SUCCESS  | utils.log_helper - 🏁 成功居中，最终偏差: -0.0px
+2025-05-28 23:10:11 | INFO     | utils.log_helper - ℹ️ 轨迹检测成功率: 100.0% (3/3)
+2025-05-28 23:10:11 | SUCCESS  | utils.log_helper - ✅ 测试成功完成
+2025-05-28 23:10:11 | INFO     | utils.log_helper - ==========  离线双轨道线居中测试  ==========
