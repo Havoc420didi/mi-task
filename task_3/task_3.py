@@ -87,12 +87,6 @@ def run_task_3(ctrl, msg):
         file_obj_gait_def.close()
         file_obj_gait_params.close()
 
-        file_obj_gait_params = open("./task_3/Gait_Params_up_full.toml",'r')
-        usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file", usergait_msg.encode())
-        time.sleep(0.5)
-        file_obj_gait_params.close()
-
         msg.mode = 62
         msg.value = 0
         msg.contact = 15
