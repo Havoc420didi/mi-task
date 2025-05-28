@@ -57,7 +57,6 @@ def main():
         # print(f"arrow_direction: {arrow_direction}")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        turn_degree_v2(Ctrl, msg, degree=-90, absolute=True)
 
         arrow_direction = 'right' # TEST
 
@@ -67,7 +66,6 @@ def main():
         #     run_task_3(Ctrl, msg)
 
         # turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-
         # run_task_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':

@@ -298,6 +298,12 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
             error("左侧或右侧未检测到轨迹线", "失败")
             return None, None, None
     
+    if observe:
+        debug(f"左侧候选线数量: {len(left_lines)}, 右侧候选线数量: {len(right_lines)}", "线候选")
+        
+    # 优化说明：在默认模式下，评分函数和线对选择都优先考虑更靠近图像中心的线段
+    # 这有助于减少对图像边缘可能出现的干扰线的选择，提高轨道线检测的准确性
+    
     # 改进的评分函数 - 同时考虑斜率、位置、长度和在图像中的位置
     def score_line(line_info, is_left):
         _, mid_x, mid_y, slope, length = line_info
@@ -325,8 +331,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
             # 石板路上的轨道宽度可能不同
             expected_track_width = width * 0.5  # 石板路轨道宽度估计
         else:
-            # 普通轨道的期望位置
-            expected_track_width = width * 0.45  # 普通轨道宽度估计
+            # 普通轨道的期望位置 - 默认模式下更靠近中心
+            expected_track_width = width * 0.4  # 普通轨道宽度估计，更窄以接近中心
             
         # 计算预期的线位置（基于图像中心和轨道宽度）
         expected_x = center_x - expected_track_width * 0.5 if is_left else center_x + expected_track_width * 0.5
@@ -334,6 +340,10 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         # 计算中点与预期位置的偏差
         x_distance = abs(mid_x - expected_x)
         x_score = max(0, 1.0 - x_distance / (width * 0.25))
+        
+        # 计算到图像中心的距离得分 - 默认模式下更重视靠近中心的线
+        distance_to_center = abs(mid_x - center_x)
+        center_proximity_score = max(0, 1.0 - distance_to_center / (width * 0.4))
         
         # 计算底部点与预期位置的偏差
         # 估计线延伸到底部的x坐标
@@ -392,13 +402,14 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
                 bottom_reach_score * 0.1        # 是否到达底部
             )
         else:
-            # 普通轨道模式下更平衡考虑各因素
+            # 普通轨道模式下更关注中心接近性
             final_score = (
-                y_score * 0.2 +                 # 底部接近度
-                length_score * 0.2 +            # 线段长度
+                y_score * 0.15 +                # 底部接近度
+                length_score * 0.15 +           # 线段长度
                 x_score * 0.15 +                # 中点位置
-                bottom_x_score * 0.2 +          # 底部点位置
-                slope_score * 0.15 +            # 斜率合适性
+                center_proximity_score * 0.2 +  # 与中心的接近度 (新增)
+                bottom_x_score * 0.15 +         # 底部点位置
+                slope_score * 0.1 +             # 斜率合适性
                 bottom_reach_score * 0.1        # 是否到达底部
             )
         
@@ -458,8 +469,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
                         expected_width = width * 0.5  # 石板路可能更宽一些
                         allowed_deviation = width * 0.3  # 允许的偏差范围
                     else:
-                        expected_width = width * 0.45  # 普通轨道相对窄一些
-                        allowed_deviation = width * 0.25  # 允许的偏差范围
+                        expected_width = width * 0.4  # 普通轨道相对窄一些，更靠近中心
+                        allowed_deviation = width * 0.2  # 允许的偏差范围，更精确
                     
                     width_diff = abs(track_width - expected_width)
                     width_score = max(0, 1.0 - width_diff / allowed_deviation)
@@ -498,7 +509,25 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
                 
                 # 综合评分 - 调整权重
                 # 更重视平行性和底部宽度
-                pair_score = (left_score + right_score) * 0.3 + parallel_score * 0.25 + width_score * 0.2 + symmetry_score * 0.1 + bottom_width_score * 0.15
+                if stone_path_mode:
+                    pair_score = (left_score + right_score) * 0.3 + parallel_score * 0.25 + width_score * 0.2 + symmetry_score * 0.1 + bottom_width_score * 0.15
+                else:
+                    # 默认模式下，增加对中心接近性的权重
+                    # 计算左右线到中心的距离
+                    left_to_center = abs(left_x - center_x)
+                    right_to_center = abs(right_x - center_x)
+                    
+                    # 标准化距离（与图像宽度相关）
+                    left_center_ratio = left_to_center / (width * 0.5)
+                    right_center_ratio = right_to_center / (width * 0.5)
+                    
+                    # 接近度得分 - 越接近中心分数越高
+                    left_center_score = max(0, 1.0 - left_center_ratio)
+                    right_center_score = max(0, 1.0 - right_center_ratio)
+                    center_proximity_score = (left_center_score + right_center_score) / 2
+                    
+                    # 给予中心接近性更高的权重
+                    pair_score = (left_score + right_score) * 0.25 + parallel_score * 0.2 + width_score * 0.15 + symmetry_score * 0.1 + bottom_width_score * 0.1 + center_proximity_score * 0.2
                 
                 if pair_score > best_pair_score:
                     best_pair_score = pair_score
@@ -879,9 +908,17 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         log_dir = "logs/image"
         os.makedirs(log_dir, exist_ok=True)
-        img_path = os.path.join(log_dir, f"dual_track_{timestamp}.jpg")
-        cv2.imwrite(img_path, result_img)
-        info(f"保存双轨迹线检测结果图像到: {img_path}", "日志")
+        
+        # 保存结果图像
+        result_img_path = os.path.join(log_dir, f"dual_track_{timestamp}.jpg")
+        cv2.imwrite(result_img_path, result_img)
+        
+        # 保存原图
+        orig_img_path = os.path.join(log_dir, f"dual_track_orig_{timestamp}.jpg")
+        cv2.imwrite(orig_img_path, img)
+        
+        info(f"保存双轨迹线检测结果图像到: {result_img_path}", "日志")
+        info(f"保存原始图像到: {orig_img_path}", "日志")
         
         # 保存文本日志信息
         log_info = {
@@ -920,7 +957,475 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     
     return center_info, left_track_info, right_track_info
 
-def auto_detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, max_retries=2):
+def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_log=True, expected_track_width_ratio=0.45):
+    """
+    通过先检测中心线，然后向两侧扩展来检测双轨迹线
+    
+    参数:
+    image: 输入图像，可以是文件路径或者已加载的图像数组
+    observe: 是否输出中间状态信息和可视化结果，默认为False
+    delay: 展示每个步骤的等待时间(毫秒)
+    save_log: 是否保存日志和图像
+    expected_track_width_ratio: 预期轨道宽度占图像宽度的比例，默认为0.45
+    
+    返回:
+    tuple: (中心线信息, 左轨迹线信息, 右轨迹线信息)
+           如果检测失败返回(None, None, None)
+    """
+    # 如果输入是字符串（文件路径），则加载图像
+    if isinstance(image, str):
+        img = cv2.imread(image)
+    else:
+        img = image.copy()
+    
+    if img is None:
+        error("无法加载图像", "失败")
+        return None, None, None
+    
+    # 获取图像尺寸
+    height, width = img.shape[:2]
+    
+    # 计算图像中间区域的范围
+    center_x = width // 2
+    
+    # 转换到HSV颜色空间以便更容易提取黄色
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    
+    # 标准黄色的HSV范围
+    lower_yellow = np.array([15, 80, 80])
+    upper_yellow = np.array([35, 255, 255])
+    
+    # 创建黄色的掩码
+    mask = cv2.inRange(hsv, lower_yellow, upper_yellow)
+    
+    # 对较暗的黄色使用更宽松的阈值
+    lower_dark_yellow = np.array([10, 60, 60])
+    upper_dark_yellow = np.array([40, 255, 255])
+    dark_mask = cv2.inRange(hsv, lower_dark_yellow, upper_dark_yellow)
+    
+    # 合并掩码
+    combined_mask = cv2.bitwise_or(mask, dark_mask)
+    
+    # 形态学操作以改善掩码
+    kernel = np.ones((5, 5), np.uint8)
+    combined_mask = cv2.dilate(combined_mask, kernel, iterations=1)
+    combined_mask = cv2.erode(combined_mask, np.ones((3, 3), np.uint8), iterations=1)
+    
+    if observe:
+        debug("步骤1: 创建黄色掩码", "处理")
+        cv2.imshow("黄色掩码", combined_mask)
+        cv2.waitKey(delay)
+    
+    # 裁剪底部区域重点关注近处的黄线
+    bottom_roi_height = int(height * 0.6)  # 关注图像底部60%
+    bottom_roi = combined_mask[height-bottom_roi_height:, :]
+    
+    if observe:
+        debug("步骤1.5: 底部区域掩码", "处理")
+        cv2.imshow("底部区域掩码", bottom_roi)
+        cv2.waitKey(delay)
+    
+    # 边缘检测
+    edges = cv2.Canny(combined_mask, 50, 150, apertureSize=3)
+    
+    if observe:
+        debug("步骤2: 边缘检测", "处理")
+        cv2.imshow("边缘检测", edges)
+        cv2.waitKey(delay)
+    
+    # 霍夫变换检测直线
+    lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=25, 
+                           minLineLength=width*0.05, maxLineGap=40)
+    
+    if lines is None or len(lines) == 0:
+        error("未检测到直线", "失败")
+        return None, None, None
+    
+    if observe:
+        debug(f"步骤3: 检测到 {len(lines)} 条直线", "处理")
+        lines_img = img.copy()
+        for line in lines:
+            x1, y1, x2, y2 = line[0]
+            cv2.line(lines_img, (x1, y1), (x2, y2), (0, 255, 0), 2)
+        cv2.imshow("检测到的直线", lines_img)
+        cv2.waitKey(delay)
+    
+    # 筛选近似垂直的线
+    vertical_lines = []
+    for line in lines:
+        x1, y1, x2, y2 = line[0]
+        
+        # 优先选择图像底部的线
+        if y1 < height * 0.4 and y2 < height * 0.4:
+            continue  # 忽略上半部分的线
+        
+        # 计算斜率 (避免除零错误)
+        if abs(x2 - x1) < 5:  # 几乎垂直的线
+            slope = 100  # 设置一个较大的值表示接近垂直
+        else:
+            slope = (y2 - y1) / (x2 - x1)
+        
+        # 筛选接近垂直的线 (斜率较大)
+        if abs(slope) > 0.5:  # 降低斜率阈值以捕获更多候选线
+            line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
+            # 计算线的中点x坐标
+            mid_x = (x1 + x2) / 2
+            # 计算线的中点y坐标
+            mid_y = (y1 + y2) / 2
+            # 保存线段、其坐标、斜率和长度
+            vertical_lines.append((line[0], mid_x, mid_y, slope, line_length))
+    
+    if len(vertical_lines) < 1:
+        error("未检测到足够的垂直线", "失败")
+        return None, None, None
+    
+    if observe:
+        debug(f"步骤4: 找到 {len(vertical_lines)} 条垂直线", "处理")
+        v_lines_img = img.copy()
+        for line_info in vertical_lines:
+            line, _, _, slope, _ = line_info
+            x1, y1, x2, y2 = line
+            cv2.line(v_lines_img, (x1, y1), (x2, y2), (0, 255, 255), 2)
+            # 显示斜率
+            cv2.putText(v_lines_img, f"{slope:.2f}", ((x1+x2)//2, (y1+y2)//2), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
+        cv2.imshow("垂直线", v_lines_img)
+        cv2.waitKey(delay)
+    
+    # 评分函数 - 用于找到最可能的中心线
+    def score_center_line(line_info):
+        _, mid_x, mid_y, slope, length = line_info
+        
+        # 中心接近度 - 线越接近图像中心得分越高
+        center_dist = abs(mid_x - center_x)
+        center_score = max(0, 1.0 - center_dist / (width * 0.25))
+        
+        # 底部接近度 - y越大（越靠近底部）分数越高
+        bottom_ratio = mid_y / height
+        y_score = min(1.0, bottom_ratio * 1.2)
+        
+        # 线段长度评分 - 线越长分数越高
+        length_ratio = length / (height * 0.3)
+        length_score = min(1.0, length_ratio * 1.2)
+        
+        # 斜率评分 - 线应该接近垂直但不完全垂直
+        if abs(slope) > 10:  # 几乎垂直
+            slope_score = 0.7
+        else:
+            # 理想斜率在1-5之间
+            ideal_slope = 2.0
+            slope_diff = abs(abs(slope) - ideal_slope)
+            slope_score = max(0, 1.0 - slope_diff / 3.0)
+        
+        # 综合评分，重点是中心接近度
+        final_score = (
+            center_score * 0.5 +    # 中心接近度权重最高
+            y_score * 0.2 +         # 底部接近度
+            length_score * 0.2 +    # 线段长度
+            slope_score * 0.1       # 斜率合适性
+        )
+        
+        return final_score
+    
+    # 找到可能的中心线
+    center_candidates = sorted(vertical_lines, key=score_center_line, reverse=True)
+    
+    # 如果有足够的候选线，取前3个进行评估
+    if len(center_candidates) >= 3:
+        center_candidates = center_candidates[:3]
+    
+    # 获取左侧和右侧的线
+    left_lines = [line for line in vertical_lines if line[1] < center_x - width * 0.1]  # 确保在中心左侧一定距离
+    right_lines = [line for line in vertical_lines if line[1] > center_x + width * 0.1]  # 确保在中心右侧一定距离
+    
+    # 按照到图像中心的距离排序
+    left_lines.sort(key=lambda x: center_x - x[1])  # 从最靠近中心到最远
+    right_lines.sort(key=lambda x: x[1] - center_x)  # 从最靠近中心到最远
+    
+    # 如果左侧或右侧没有足够的线，可能无法进行检测
+    if not left_lines or not right_lines:
+        warning("左侧或右侧未检测到足够的线段", "检测")
+        # 尝试放宽条件
+        left_lines = [line for line in vertical_lines if line[1] < center_x]
+        right_lines = [line for line in vertical_lines if line[1] > center_x]
+        
+        # 再次检查
+        if not left_lines or not right_lines:
+            error("即使放宽条件，仍无法找到左右两侧的线段", "失败")
+            return None, None, None
+    
+    # 对于每个可能的中心线，尝试找到最佳的左右轨迹线对
+    best_result = None
+    best_score = -1
+    
+    for center_candidate in center_candidates:
+        center_line_coords = center_candidate[0]
+        center_x1, center_y1, center_x2, center_y2 = center_line_coords
+        center_mid_x = center_candidate[1]
+        
+        # 确保中心线从上到下排序
+        if center_y1 > center_y2:
+            center_x1, center_x2 = center_x2, center_x1
+            center_y1, center_y2 = center_y2, center_y1
+        
+        # 扩展中心线到图像底部
+        if abs(center_x2 - center_x1) < 5:  # 几乎垂直
+            center_extended_x2 = center_x2
+            center_slope = 100
+        else:
+            center_slope = (center_y2 - center_y1) / (center_x2 - center_x1)
+            center_extended_x2 = center_x1 + (height - center_y1) / center_slope
+        
+        center_x2, center_y2 = int(center_extended_x2), height
+        
+        # 计算预期的轨道宽度
+        # 根据图像尺寸调整预期轨道宽度
+        if width <= 640:  # 小尺寸图像
+            expected_track_width = width * expected_track_width_ratio
+        else:  # 大尺寸图像
+            expected_track_width = width * expected_track_width_ratio * 1.2  # 大图像可能需要更宽的轨道
+        
+        half_track_width = expected_track_width / 2
+        
+        # 基于中心线位置，预测左右轨道线的位置
+        if abs(center_slope) > 5:  # 几乎垂直中心线
+            expected_left_x = center_mid_x - half_track_width
+            expected_right_x = center_mid_x + half_track_width
+        else:
+            # 考虑中心线的斜率计算预期位置
+            perpendicular_slope = -1 / center_slope
+            len_perpendicular = np.sqrt(1 + perpendicular_slope**2)
+            unit_perp_x = 1 / len_perpendicular
+            
+            expected_left_x = center_mid_x - half_track_width * unit_perp_x
+            expected_right_x = center_mid_x + half_track_width * unit_perp_x
+        
+        # 找到最接近预期位置的左右轨道线
+        # 给定一个预期位置和候选线，计算分数
+        def score_track_line(line_info, expected_x, side):
+            _, mid_x, mid_y, slope, length = line_info
+            
+            # 位置接近度
+            pos_dist = abs(mid_x - expected_x)
+            pos_score = max(0, 1.0 - pos_dist / (width * 0.2))
+            
+            # 底部接近度
+            bottom_ratio = mid_y / height
+            y_score = min(1.0, bottom_ratio * 1.2)
+            
+            # 线段长度
+            length_ratio = length / (height * 0.3)
+            length_score = min(1.0, length_ratio * 1.2)
+            
+            # 斜率评分 - 检查是否与中心线斜率一致
+            # 左侧线应该与中心线斜率相似或稍微向内倾斜
+            # 右侧线应该与中心线斜率相似或稍微向内倾斜
+            if abs(center_slope) > 5:  # 中心线几乎垂直
+                ideal_slope = 100 if abs(slope) > 5 else 5 * (1 if side == 'right' else -1)
+            else:
+                # 中心线不垂直，左右线应与中心线有相似但略有内倾的斜率
+                sign_mult = 1 if side == 'right' else -1
+                ideal_slope = center_slope + sign_mult * 0.2
+            
+            slope_diff = abs(slope - ideal_slope)
+            slope_score = max(0, 1.0 - slope_diff / max(1, abs(ideal_slope)))
+            
+            # 针对左右侧的特殊评分条件
+            if side == 'left':
+                # 左侧线的x坐标应该小于中心线
+                if mid_x >= center_mid_x:
+                    return 0.0
+                # 并且应该在一个合理范围内（不要太远）
+                if mid_x < center_mid_x - width * 0.4:
+                    return 0.0
+            else:  # 右侧
+                # 右侧线的x坐标应该大于中心线
+                if mid_x <= center_mid_x:
+                    return 0.0
+                # 并且应该在一个合理范围内（不要太远）
+                if mid_x > center_mid_x + width * 0.4:
+                    return 0.0
+            
+            # 综合评分，位置接近度最重要
+            final_score = (
+                pos_score * 0.5 +    # 位置接近度
+                y_score * 0.2 +      # 底部接近度
+                length_score * 0.2 + # 线长
+                slope_score * 0.1    # 斜率合适性
+            )
+            
+            return final_score
+        
+        # 为左右轨道线评分
+        left_scores = [(line, score_track_line(line, expected_left_x, 'left')) for line in left_lines]
+        right_scores = [(line, score_track_line(line, expected_right_x, 'right')) for line in right_lines]
+        
+        # 过滤掉评分为0的线
+        left_scores = [item for item in left_scores if item[1] > 0]
+        right_scores = [item for item in right_scores if item[1] > 0]
+        
+        # 如果没有足够的候选线，跳过这个中心线
+        if not left_scores or not right_scores:
+            continue
+        
+        # 按评分排序
+        left_scores.sort(key=lambda x: x[1], reverse=True)
+        right_scores.sort(key=lambda x: x[1], reverse=True)
+        
+        # 取最高分的左右线
+        best_left_line = left_scores[0][0]
+        best_right_line = right_scores[0][0]
+        
+        # 检查左右线之间的距离是否合理
+        left_mid_x = best_left_line[1]
+        right_mid_x = best_right_line[1]
+        track_width = right_mid_x - left_mid_x
+        
+        # 计算轨道宽度评分
+        width_ratio = track_width / expected_track_width
+        if 0.7 <= width_ratio <= 1.3:  # 允许一定范围的偏差
+            width_score = 1.0
+        else:
+            width_score = max(0, 1.0 - abs(1.0 - width_ratio) * 2)
+        
+        # 计算左右线的对称性
+        symmetry_score = 1.0 - abs((center_mid_x - left_mid_x) - (right_mid_x - center_mid_x)) / (track_width / 2)
+        symmetry_score = max(0, symmetry_score)
+        
+        # 总体评分
+        pair_score = (
+            left_scores[0][1] * 0.3 +      # 左线评分
+            right_scores[0][1] * 0.3 +     # 右线评分
+            width_score * 0.3 +            # 轨道宽度合理性
+            symmetry_score * 0.1           # 对称性
+        )
+        
+        if pair_score > best_score:
+            best_score = pair_score
+            best_result = (center_candidate, best_left_line, best_right_line, center_slope)
+    
+    # 如果没有找到合适的结果，返回失败
+    if best_result is None:
+        error("未找到合适的左右轨迹线对", "失败")
+        return None, None, None
+    
+    # 提取最佳结果
+    center_line, left_line, right_line, center_slope = best_result
+    
+    # 获取线段坐标
+    center_coords = center_line[0]
+    left_coords = left_line[0]
+    right_coords = right_line[0]
+    
+    center_x1, center_y1, center_x2, center_y2 = center_coords
+    left_x1, left_y1, left_x2, left_y2 = left_coords
+    right_x1, right_y1, right_x2, right_y2 = right_coords
+    
+    # 确保线段从上到下排序
+    if center_y1 > center_y2:
+        center_x1, center_x2 = center_x2, center_x1
+        center_y1, center_y2 = center_y2, center_y1
+    
+    if left_y1 > left_y2:
+        left_x1, left_x2 = left_x2, left_x1
+        left_y1, left_y2 = left_y2, left_y1
+    
+    if right_y1 > right_y2:
+        right_x1, right_x2 = right_x2, right_x1
+        right_y1, right_y2 = right_y2, right_y1
+    
+    # 计算中心线在图像底部的位置和偏离中心的距离
+    if abs(center_x2 - center_x1) < 5:  # 几乎垂直
+        bottom_center_x = center_x2
+    else:
+        center_slope = (center_y2 - center_y1) / (center_x2 - center_x1)
+        bottom_center_x = center_x1 + (height - center_y1) / center_slope
+    
+    # 确保坐标在图像范围内
+    bottom_center_x = max(0, min(width - 1, bottom_center_x))
+    deviation = bottom_center_x - center_x
+    
+    # 创建结果图像
+    result_img = None
+    if observe or save_log:
+        result_img = img.copy()
+        
+        # 绘制中心线
+        cv2.line(result_img, (center_x1, center_y1), (center_x2, center_y2), (0, 255, 0), 2)
+        
+        # 绘制左轨迹线
+        cv2.line(result_img, (int(left_x1), int(left_y1)), (int(left_x2), int(left_y2)), (255, 0, 0), 2)
+        
+        # 绘制右轨迹线
+        cv2.line(result_img, (int(right_x1), int(right_y1)), (int(right_x2), int(right_y2)), (0, 0, 255), 2)
+        
+        # 绘制图像中心线
+        cv2.line(result_img, (center_x, 0), (center_x, height), (0, 0, 255), 1)
+        
+        # 标记中心点
+        cv2.circle(result_img, (int(bottom_center_x), height), 10, (255, 0, 255), -1)
+        
+        # 显示偏差信息
+        cv2.putText(result_img, f"Deviation: {deviation:.1f}px", (10, 30), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        
+        if observe:
+            cv2.imshow("改进的中心线检测结果", result_img)
+            cv2.waitKey(delay)
+    
+    # 保存日志图像
+    if save_log and result_img is not None:
+        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        log_dir = "logs/image"
+        os.makedirs(log_dir, exist_ok=True)
+        
+        # 保存结果图像
+        result_img_path = os.path.join(log_dir, f"center_based_dual_track_{timestamp}.jpg")
+        cv2.imwrite(result_img_path, result_img)
+        
+        # 保存原图
+        orig_img_path = os.path.join(log_dir, f"center_based_dual_track_orig_{timestamp}.jpg")
+        cv2.imwrite(orig_img_path, img)
+        
+        info(f"保存中心线基础双轨迹线检测结果图像到: {result_img_path}", "日志")
+        info(f"保存原始图像到: {orig_img_path}", "日志")
+        
+        # 保存文本日志信息
+        log_info = {
+            "timestamp": timestamp,
+            "center_point": (int(bottom_center_x), height),
+            "deviation": float(deviation),
+            "left_track_mid_x": float(left_line[1]),
+            "right_track_mid_x": float(right_line[1]),
+            "track_width": float(right_line[1] - left_line[1]),
+            "center_slope": float(center_slope),
+        }
+        info(f"中心线基础双轨迹线检测结果: {log_info}", "日志")
+    
+    # 创建左右轨迹线和中心线信息
+    left_track_info = {
+        "line": (left_x1, left_y1, left_x2, left_y2),
+        "slope": left_line[3],
+        "x_mid": left_line[1]
+    }
+    
+    right_track_info = {
+        "line": (right_x1, right_y1, right_x2, right_y2),
+        "slope": right_line[3],
+        "x_mid": right_line[1]
+    }
+    
+    center_info = {
+        "point": (int(bottom_center_x), height),
+        "deviation": float(deviation),
+        "slope": float(center_slope),
+        "is_vertical": abs(center_slope) > 5.0,
+        "track_width": float(right_line[1] - left_line[1])
+    }
+    
+    return center_info, left_track_info, right_track_info
+
+def auto_detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, max_retries=2, use_center_based=True):
     """
     自动检测双轨迹线，尝试多种模式并采用最佳结果
     
@@ -930,10 +1435,22 @@ def auto_detect_dual_track_lines(image, observe=False, delay=1000, save_log=True
     delay: 展示每个步骤的等待时间(毫秒)
     save_log: 是否保存日志和图像
     max_retries: 最大重试次数，用于处理复杂情况
+    use_center_based: 是否使用基于中心线的检测方法，默认为True
     
     返回:
     tuple: (中心线信息, 左轨迹线信息, 右轨迹线信息)
     """
+    # 如果指定使用中心线基础方法，则优先尝试
+    if use_center_based:
+        info("尝试中心线基础检测方法", "自动检测")
+        center_based_result = detect_center_based_dual_track_lines(image, observe, delay, save_log)
+        
+        if center_based_result[0] is not None:
+            info("中心线基础检测成功", "自动检测")
+            return center_based_result
+        else:
+            warning("中心线基础检测失败，尝试传统方法", "自动检测")
+    
     # 尝试石板路模式
     stone_result = detect_dual_track_lines(image, observe, delay, save_log, stone_path_mode=True)
     
@@ -1000,7 +1517,7 @@ def auto_detect_dual_track_lines(image, observe=False, delay=1000, save_log=True
             enhanced_img = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
             
             # 使用增强后的图像重新尝试
-            return auto_detect_dual_track_lines(enhanced_img, observe, delay, save_log, max_retries-1)
+            return auto_detect_dual_track_lines(enhanced_img, observe, delay, save_log, max_retries-1, use_center_based)
     
     error("所有模式和重试均失败", "自动检测")
     return None, None, None

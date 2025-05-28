@@ -11,6 +11,7 @@ from utils.detect_track import (
     detect_horizontal_track_edge, detect_horizontal_track_edge_v2, detect_horizontal_track_edge_v3,
     detect_left_side_track
 )
+from utils.detect_furthest_intersection import detect_furthest_horizontal_intersection
 from base_move.turn_degree import turn_degree
 from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
@@ -51,6 +52,8 @@ def align_to_horizontal_line(ctrl, msg, observe=False, max_attempts=3, detect_fu
             edge_point, edge_info = detect_horizontal_track_edge_v2(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
         elif detect_func_version == 3:
             edge_point, edge_info = detect_horizontal_track_edge_v3(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
+        elif detect_func_version == 4:
+            edge_point, edge_info = detect_furthest_horizontal_intersection(ctrl.image_processor.get_current_image(), observe=observe, delay=1000 if observe else 0, save_log=True)
         else:
             error("未指定检测版本，请检查参数", "失败")
             return False
@@ -320,7 +323,9 @@ def go_straight_by_hori_line(ctrl, msg, distance=0.5, speed=0.5, observe=False):
     
     go_straight(ctrl, msg, distance=distance, speed=speed, observe=observe)
 
-def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=False):
+def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=False,
+                      detect_func_version=1,
+                      ):
     """
     控制机器人校准并移动到横向线前的指定距离
     
@@ -339,7 +344,7 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=
         aligned = turn_degree(ctrl, msg, absolute_deg, absolute=True)
         aligned = turn_degree(ctrl, msg, absolute_deg, absolute=True)
     else:
-        aligned = align_to_horizontal_line(ctrl, msg, observe=observe)
+        aligned = align_to_horizontal_line(ctrl, msg, observe=observe, detect_func_version=detect_func_version)
     
     if not aligned:
         error("无法校准到横向线水平，停止移动", "停止")
@@ -347,11 +352,19 @@ def move_to_hori_line(ctrl, msg, target_distance=0.5, absolute_deg=200, observe=
     
     # 检测横向线
     image = ctrl.image_processor.get_current_image()
-    edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, save_log=True)
+    if detect_func_version == 1:
+        edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, save_log=True)
+    elif detect_func_version == 2:
+        edge_point, edge_info = detect_horizontal_track_edge_v2(image, observe=observe, save_log=True)
+    elif detect_func_version == 3:
+        edge_point, edge_info = detect_horizontal_track_edge_v3(image, observe=observe, save_log=True)
+    elif detect_func_version == 4:
+        edge_point, edge_info = detect_furthest_horizontal_intersection(image, observe=observe, save_log=True)
     
     if edge_point is None or edge_info is None:
         error("无法检测到横向线，停止移动", "停止")
         return False
+    print(f"edge_info: {edge_info}")
     
     # 获取相机高度
     camera_height = 0.355  # 单位: 米 # INFO from TF-tree

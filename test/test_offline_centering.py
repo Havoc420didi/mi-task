@@ -7,8 +7,11 @@ import numpy as np
 import math
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
+from utils.log_helper import get_logger, section, info, debug, warning, error, success, timing
 from utils.detect_dual_track_lines import detect_dual_track_lines, auto_detect_dual_track_lines
+
+# 全局日志记录器
+logger = get_logger("离线双轨道居中")
 
 def simulate_center_on_dual_tracks(image_path, max_iterations=50, max_deviation=10.0, observe=True, stone_path_mode=None):
     """
@@ -24,7 +27,7 @@ def simulate_center_on_dual_tracks(image_path, max_iterations=50, max_deviation=
     返回:
     bool: 是否成功调整到中心位置
     """
-    section("开始模拟双轨道居中", "离线模拟")
+    section("开始模拟双轨道居中", "启动")
     
     # 确保图像存在
     if not os.path.exists(image_path):
@@ -104,13 +107,13 @@ def simulate_center_on_dual_tracks(image_path, max_iterations=50, max_deviation=
                 filtered_deviation = current_deviation
             
             if observe:
-                debug(f"迭代 {iteration+1}/{max_iterations}: 原始偏差: {current_deviation:.1f}px, 滤波后: {filtered_deviation:.1f}px", "偏差")
+                debug(f"迭代 {iteration+1}/{max_iterations}: 原始偏差: {current_deviation:.1f}px, 滤波后: {filtered_deviation:.1f}px", "检测")
             
             # 判断是否已经居中
             if abs(filtered_deviation) <= max_deviation:
                 stable_count += 1
                 if observe:
-                    info(f"已接近中心，稳定计数: {stable_count}/{required_stable_count}", "居中")
+                    info(f"已接近中心，稳定计数: {stable_count}/{required_stable_count}", "位置")
                 
                 if stable_count >= required_stable_count:
                     # 已经稳定在中心位置
@@ -138,7 +141,7 @@ def simulate_center_on_dual_tracks(image_path, max_iterations=50, max_deviation=
                 current_offset += lateral_move
                 
                 if observe:
-                    debug(f"横向移动: {lateral_move:.1f}px, 当前总偏移: {current_offset:.1f}px", "控制")
+                    debug(f"横向移动: {lateral_move:.1f}px, 当前总偏移: {current_offset:.1f}px", "移动")
         else:
             warning(f"迭代 {iteration+1}/{max_iterations}: 未检测到双轨道线", "警告")
         
@@ -202,9 +205,8 @@ def main():
                         help='强制使用普通路径模式')
     args = parser.parse_args()
     
-    # 初始化日志
-    LogHelper.init('offline_dual_track_centering')
-    section("离线双轨道线居中测试", "开始")
+    # 直接使用全局日志记录器
+    section("离线双轨道线居中测试", "启动")
     
     try:
         # 确定使用哪种模式
@@ -219,7 +221,7 @@ def main():
             info("使用自动检测模式", "模式")
         
         # 执行离线模拟
-        success = simulate_center_on_dual_tracks(
+        success_flag = simulate_center_on_dual_tracks(
             args.image,
             max_iterations=args.iterations,
             observe=True,
@@ -227,7 +229,7 @@ def main():
         )
         
         # 显示结果
-        if success:
+        if success_flag:
             success("测试成功完成", "结果")
         else:
             warning("测试未完全成功", "结果")

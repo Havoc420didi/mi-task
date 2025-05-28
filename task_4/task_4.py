@@ -7,12 +7,13 @@ import numpy as np
 # 添加父目录到路径，以便能够导入utils
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from base_move.turn_degree import turn_degree
+from base_move.turn_degree import turn_degree, turn_degree_v2
 from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
 from base_move.move_base_hori_line import go_straight_until_hori_line
 from base_move.follow_dual_tracks import go_straight_with_visual_track
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 
 from task_4.pass_bar import pass_bar
 
@@ -46,22 +47,26 @@ def run_task_4_back(ctrl, msg):
         msg: 控制消息对象
         image_processor: 可选的图像处理器实例
     """
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
+    center_on_dual_tracks(ctrl, msg, max_time=30, observe=False, stone_path_mode=False)
+
+    return
+
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
-    # go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.30)
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.5)
 
     section('任务4-2：通过栏杆', "移动")
-    # pass_bar(ctrl, msg)
+    pass_bar(ctrl, msg)
 
-    section('任务4-3：跟随左轨道', "移动")
-
+    section('任务4-3：跟随轨道', "移动")
     go_straight(ctrl, msg, distance=1, speed=2)
-    go_straight_with_visual_track(ctrl, msg, distance=4.5, observe=False,
-                       mode=11,
-                       speed=0.35,
-                       gait_id=3,
-                       step_height=[0.21, 0.21],
-                       )
-    # go_straight_with_odo(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21])
+    # go_straight_with_visual_track(ctrl, msg, distance=4.5, observe=False,
+    #                    mode=11,
+    #                    speed=0.35,
+    #                    gait_id=3,
+    #                    step_height=[0.21, 0.21],
+    #                    )
+    go_straight(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21])
 
     section('任务4-3：前进直到遇到黄线 - 石板路', "移动")
     # 使用新创建的函数，直走直到遇到黄线并停在距离黄线0.5米处
@@ -69,8 +74,8 @@ def run_task_4_back(ctrl, msg):
         ctrl, 
         msg, 
         target_distance=1,   # 目标与黄线的距离(米)
-        max_distance=8.0,      # 最大搜索距离(米)
-        speed=0.35,            # 移动速度(米/秒)
+        max_distance=5.0,      # 最大搜索距离(米)
+        speed=0.2,            # 移动速度(米/秒)
         mode=11,               # 运动模式
         gait_id=3,             # 步态ID（快步跑）
         step_height=[0.21, 0.21],  # 摆动腿离地高度

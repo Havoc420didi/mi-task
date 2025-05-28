@@ -18,6 +18,7 @@ def detect_furthest_horizontal_intersection(image, observe=False, delay=1000, sa
         intersection_point: x轴中线与最远横线的交点坐标 (x, y)
         intersection_info: 交点信息字典
     """
+    observe = False
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)
@@ -178,7 +179,17 @@ def detect_furthest_horizontal_intersection(image, observe=False, delay=1000, sa
                         cv2.circle(direct_fit_img, direct_intersection_point, 10, (255, 0, 255), -1)
                         cv2.imshow("从边缘点直接拟合的线", direct_fit_img)
                         cv2.waitKey(delay)
-                    
+
+                    if save_log:
+                        timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+                        direct_fit_path = os.path.join("logs/image", f"direct_fit_{timestamp}.jpg")
+                        direct_fit_img = img.copy()
+                        cv2.line(direct_fit_img, (int(direct_x1), int(direct_y1)), 
+                                (int(direct_x2), int(direct_y2)), (0, 255, 0), 2)
+                        cv2.circle(direct_fit_img, direct_intersection_point, 10, (255, 0, 255), -1)
+                        cv2.imwrite(direct_fit_path, direct_fit_img)
+                        info(f"保存从边缘点直接拟合的线到: {direct_fit_path}", "日志")
+
                     return direct_intersection_point, direct_fitted_info
         except Exception as e:
             if observe:
@@ -527,22 +538,24 @@ def detect_furthest_horizontal_intersection(image, observe=False, delay=1000, sa
         log_dir = "logs/image"
         os.makedirs(log_dir, exist_ok=True)
 
-        if result_img is not None:
-            img_path = os.path.join(log_dir, f"furthest_intersection_{timestamp}.jpg")
-            cv2.imwrite(img_path, result_img)
-            info(f"保存最远交点检测结果图像到: {img_path}", "日志")
-            
-            # 保存文本日志信息
-            log_info = {
-                "timestamp": timestamp,
-                "intersection_point": intersection_point,
-                "distance_to_bottom": distance_to_bottom,
-                "slope": selected_slope,
-                "score": selected_score,
-                "valid": valid_result,
-                "reason": reason if not valid_result else ""
-            }
-            info(f"最远交点检测结果: {log_info}", "日志")
+        # 保存目标横线图像
+        img_path = os.path.join(log_dir, f"target_line_{timestamp}.jpg")
+        cv2.imwrite(img_path, result_img)
+        info(f"保存目标横线检测结果图像到: {img_path}", "日志")
+        
+        # 保存文本日志信息
+        log_info = {
+            "timestamp": timestamp,
+            "intersection_point": intersection_point,
+            "distance_to_bottom": distance_to_bottom,
+            "slope": selected_slope,
+            "score": selected_score,
+            "valid": valid_result,
+            "reason": reason if not valid_result else ""
+        }
+        info(f"最远交点检测结果: {log_info}", "日志")
+    else:
+        info("未保存日志图像", "日志")
     
     # 即使结果无效也返回，方便调试
     # 创建交点信息字典
@@ -569,7 +582,8 @@ if __name__ == "__main__":
     else:
         image_path = "res/path/task-5/origin_horizontal_edge_20250528_100447_858352.jpg"  # 默认测试图像
     
-    intersection_point, intersection_info = detect_furthest_horizontal_intersection(image_path, observe=True, delay=800)
+    intersection_point, intersection_info = detect_furthest_horizontal_intersection(
+        image_path, observe=True, delay=800)
     
     if intersection_point is not None:
         print(f"检测到的最远交点: {intersection_point}")
