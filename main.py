@@ -34,6 +34,7 @@ from task_5.task_5 import run_task_5
 
 
 from base_move.turn_degree import turn_degree, turn_degree_v2
+from base_move.go_to_xy import go_to_y_v2
 
 pass_marker = True
 
@@ -57,6 +58,7 @@ def main():
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
         turn_degree_v2(Ctrl, msg, degree=-90, absolute=True)
+
         arrow_direction = 'right' # TEST
 
         # if arrow_direction == 'left':

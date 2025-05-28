@@ -10,7 +10,11 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 # 创建本模块特定的日志记录器
 logger = get_logger("直线移动")
 
-def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
+def go_straight(ctrl, msg, distance, speed=0.5, observe=False,
+                mode=11,
+                gait_id=26,
+                step_height=[0.06, 0.06],
+                ):
     """
     控制机器人沿直线行走指定距离
     
@@ -51,8 +55,8 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
                             'green', observe=True)
     
     # 设置移动命令
-    msg.mode = 11  # Locomotion模式
-    msg.gait_id = 26  # 自变频步态
+    msg.mode = mode  # Locomotion模式
+    msg.gait_id = gait_id  # 自变频步态
     
     # 根据需要移动的距离动态调整移动速度
     if abs_distance > 1.0:
@@ -67,7 +71,7 @@ def go_straight(ctrl, msg, distance, speed=0.5, observe=False):
     # 设置移动速度和方向
     msg.vel_des = [actual_speed, 0, 0]  # [前进速度, 侧向速度, 角速度]
     msg.duration = 0  # wait next cmd
-    msg.step_height = [0.06, 0.06]  # 抬腿高度
+    msg.step_height = step_height  # 抬腿高度
     msg.life_count += 1
     
     # 发送命令
@@ -417,6 +421,7 @@ def go_straight_with_qrcode(ctrl, msg, distance, speed=0.5, observe=False):
     res['qr_result'] = qr_result
     
     return go_success, res
+
 
 # 用法示例
 if __name__ == "__main__":

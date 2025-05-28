@@ -12,6 +12,7 @@ from base_move.go_straight import go_straight
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
 from base_move.move_base_hori_line import go_straight_until_hori_line
+from base_move.follow_dual_tracks import follow_dual_tracks
 
 from task_4.pass_bar import pass_bar
 
@@ -46,23 +47,28 @@ def run_task_4_back(ctrl, msg):
         image_processor: 可选的图像处理器实例
     """
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
-    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.30)
+    # go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.30)
 
     section('任务4-2：通过栏杆', "移动")
-    pass_bar(ctrl, msg)
-    
-    go_straight(ctrl, msg, distance=0.5, speed=0.35)
-    time.sleep(5)
-    ctrl.base_msg.stand_up()
+    # pass_bar(ctrl, msg)
 
-    return
+    section('任务4-3：跟随左轨道', "移动")
+
+    go_straight(ctrl, msg, distance=1, speed=2)
+    follow_dual_tracks(ctrl, msg, target_distance=4.5, observe=False,
+                       mode=11,
+                       speed=0.35,
+                       gait_id=3,
+                       step_height=[0.21, 0.21],
+                       )
+    # go_straight_with_odo(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21])
 
     section('任务4-3：前进直到遇到黄线 - 石板路', "移动")
     # 使用新创建的函数，直走直到遇到黄线并停在距离黄线0.5米处
     go_straight_until_hori_line(
         ctrl, 
         msg, 
-        target_distance=0.5,   # 目标与黄线的距离(米)
+        target_distance=1,   # 目标与黄线的距离(米)
         max_distance=8.0,      # 最大搜索距离(米)
         speed=0.35,            # 移动速度(米/秒)
         mode=11,               # 运动模式
