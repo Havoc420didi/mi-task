@@ -27,13 +27,13 @@ robot_cmd = {
     'value':0,  'duration':0
 }
 
-def main():
+def task_3_main(file_dir=""):
     lcm_cmd = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
     lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
     usergait_msg = file_send_lcmt()
     cmd_msg = robot_control_cmd_lcmt()
     try:
-        steps = toml.load("Gait_Params_up.toml")
+        steps = toml.load(f"{file_dir}/Gait_Params_up.toml")
         full_steps = {'step':[robot_cmd]}
         k =0
         for i in steps['step']:
@@ -60,13 +60,13 @@ def main():
             else:
                 full_steps['step'].append(cmd)
             k=k+1
-        f = open("Gait_Params_up_full.toml", 'w')
+        f = open(f"{file_dir}/Gait_Params_up_full.toml", 'w')
         f.write("# Gait Params\n")
         f.writelines(toml.dumps(full_steps))
         f.close()
 
-        file_obj_gait_def = open("Gait_Def_up.toml",'r')
-        file_obj_gait_params = open("Gait_Params_up_full.toml",'r')
+        file_obj_gait_def = open(f"{file_dir}/Gait_Def_up.toml",'r')
+        file_obj_gait_params = open(f"{file_dir}/Gait_Params_up_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
         lcm_usergait.publish("user_gait_file",usergait_msg.encode())
         time.sleep(0.5)
@@ -76,7 +76,7 @@ def main():
         file_obj_gait_def.close()
         file_obj_gait_params.close()
 
-        user_gait_list = open("Usergait_List.toml",'r')
+        user_gait_list = open(f"{file_dir}/Usergait_List.toml",'r')
         steps = toml.load(user_gait_list)
         for step in steps['step']:
             cmd_msg.mode = step['mode']
@@ -110,4 +110,4 @@ def main():
     sys.exit()
 
 if __name__ == '__main__':
-    main()
+    task_3_main()
