@@ -391,7 +391,7 @@ def turn_degree_v2(ctrl, msg, degree=90, absolute=False, precision=True):
             # 每0.5秒打印一次进度
             elapsed = time.time() - start_time
             if int(elapsed * 2) % 2 == 0:
-                info(f"旋转进度: {elapsed:.1f}s/{wait_time:.1f}s, 剩余角度: {math.degrees(current_error):.2f}°", "进度")
+                debug(f"旋转进度: {elapsed:.1f}s/{wait_time:.1f}s, 剩余角度: {math.degrees(current_error):.2f}°", "进度")
         
         # 切换到站立姿态
         debug("旋转停止，切换到站立姿态", "姿态")

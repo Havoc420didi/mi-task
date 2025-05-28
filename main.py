@@ -51,31 +51,29 @@ def main():
         # time.sleep(100) # TEST,
         # run_task_1(Ctrl, msg)
 
-        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
 
-        print(f"arrow_direction: {arrow_direction}")
-        run_task_2_5(Ctrl, msg, direction=arrow_direction)
+        # print(f"arrow_direction: {arrow_direction}")
+        # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        # 执行任务3
-        run_task_3(Ctrl, msg)
+        # arrow_direction = 'right' # TEST
 
-        # run_task_test(Ctrl, msg)
-
-        # time.sleep(100)
-
-        if arrow_direction == 'left':
-            run_task_4(Ctrl, msg)
-        else:
-            # run_task_3(Ctrl, msg)
-            pass
+        # if arrow_direction == 'left':
+        #     run_task_4(Ctrl, msg)
+        # else:
+        #     run_task_3(Ctrl, msg)
 
         run_task_5(Ctrl, msg)
+
+        return
 
         if arrow_direction == 'left':
             # run_task_3_back(Ctrl, msg)
             pass
         else:
             run_task_4_back(Ctrl, msg)
+
+        run_task_5(Ctrl, msg)
 
         run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 

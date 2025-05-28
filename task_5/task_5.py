@@ -9,7 +9,7 @@ import math
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from base_move.turn_degree import turn_degree
-from base_move.go_straight import go_straight
+from base_move.go_straight import go_straight, go_straight_with_qrcode
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
 from base_move.move_base_hori_line import detect_horizontal_track_edge, detect_horizontal_track_edge_v2, detect_horizontal_track_edge_v3, calculate_distance_to_line
@@ -201,39 +201,27 @@ def go_straight_to_horizontal_line_with_qr(ctrl, msg, target_distance=0.5, speed
     return res['success'], qr_result, res
 
 
-def run_task_5(ctrl, msg):
+def run_task_5(ctrl, msg, observe=False):
     """
     走向卸货
     """
     section('任务5-1：直线移动并扫描二维码', "移动")
     
-    # 目标与横线的距离为0.5米
-    target_distance = 0.5
-    # 前进速度为0.5米/秒
-    speed = 0.5
     # 最大移动距离为8米
-    max_distance = 8
-    # 启用观察模式
-    observe = True
+    max_distance = 2
     
     # 开始移动并扫描二维码
-    success, qr_result, move_info = go_straight_to_horizontal_line_with_qr(
-        ctrl, msg, 
-        target_distance=target_distance,
-        speed=speed,
-        max_distance=max_distance,
-        observe=observe
-    )
+    go_success, res = go_straight_with_qrcode(ctrl, msg, distance=max_distance, speed=1, observe=observe)
     
     # 输出结果
-    if success:
+    if go_success:
         success("成功到达横线前指定距离", "完成")
-        if qr_result:
-            info(f"扫描到二维码: {qr_result}", "二维码")
+        if res['qr_result']:
+            info(f"扫描到二维码: {res['qr_result']}", "二维码")
         else:
             warning("未扫描到二维码", "二维码")
     else:
         error("未能成功到达横线前指定距离", "失败")
     
     # 返回移动和扫描结果
-    return success, qr_result, move_info
+    return go_success, res['qr_result']
