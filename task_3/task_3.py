@@ -12,7 +12,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
-from base_move.turn_degree import turn_degree
+from base_move.turn_degree import turn_degree, turn_degree_v2
 from base_move.go_straight import go_straight
 from file_send_lcmt import file_send_lcmt
 
@@ -37,8 +37,7 @@ def run_task_3(ctrl, msg):
     section('任务3：步态切换', "启动")
     info('开始执行任务3...', "启动")
 
-    turn_degree(ctrl, msg, 90, absolute=True)
-    turn_degree(ctrl, msg, 90, absolute=True)
+    turn_degree_v2(ctrl, msg, 90, absolute=True)
 
     usergait_msg = file_send_lcmt()
     lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
@@ -156,7 +155,6 @@ def run_task_3(ctrl, msg):
         pass
 
     section('任务3-2：直线行走', "开始")
-    # go_straight(ctrl, msg, distance=1)
     msg.mode = 11  # Locomotion模式
     msg.gait_id = 26  # 自变频步态
     msg.duration = 0  # wait next cmd
@@ -165,6 +163,8 @@ def run_task_3(ctrl, msg):
     msg.life_count += 1
     ctrl.Send_cmd(msg)
     time.sleep(0.3)
+
+    return
 
     section('任务3-3：down', "完成")
     try:

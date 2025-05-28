@@ -44,9 +44,9 @@ def main():
         # run_task_2_5(Ctrl, msg)
 
         # 执行任务3
-        # run_task_3(Ctrl, msg)
+        run_task_3(Ctrl, msg)
 
-        run_task_test(Ctrl, msg)
+        # run_task_test(Ctrl, msg)
 
         # time.sleep(100)
 
