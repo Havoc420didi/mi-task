@@ -362,7 +362,7 @@ def detect_horizontal_track_edge_v2(image, observe=False, delay=1000, save_log=T
         edge_point: 赛道前方边缘点的坐标 (x, y)
         edge_info: 边缘信息字典
     """
-    observe = False  # TEST
+    # observe = False  # TEST
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)
@@ -817,7 +817,6 @@ def detect_horizontal_track_edge_v3(image, observe=False, delay=1000, save_log=T
         edge_point: 赛道前方边缘点的坐标 (x, y)
         edge_info: 边缘信息字典
     """
-    observe = False  # TEST
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)
@@ -1088,7 +1087,7 @@ def detect_horizontal_track_edge_v3(image, observe=False, delay=1000, save_log=T
             continue
             
         slope = (y2 - y1) / (x2 - x1)
-
+        
         # 筛选接近水平的线 (斜率接近0)，但容许更大的倾斜度
         if abs(slope) < max_slope:
             # 确保线在搜索区域内
@@ -1325,9 +1324,6 @@ def detect_horizontal_track_edge_v3(image, observe=False, delay=1000, save_log=T
         cv2.line(slope_img, intersection_point, (intersection_x, height), (255, 255, 0), 2)
         # 画出上下分界线
         cv2.line(slope_img, (0, int(lower_upper_boundary)), (width, int(lower_upper_boundary)), (255, 0, 255), 1)
-        # 画出有效高度范围
-        cv2.line(slope_img, (0, int(valid_y_range[0])), (width, int(valid_y_range[0])), (255, 255, 0), 1)
-        cv2.line(slope_img, (0, int(valid_y_range[1])), (width, int(valid_y_range[1])), (255, 255, 0), 1)
         
         cv2.putText(slope_img, f"Slope: {selected_slope:.4f}", (10, 30), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, line_color, 2)
@@ -1352,7 +1348,7 @@ def detect_horizontal_track_edge_v3(image, observe=False, delay=1000, save_log=T
         result_img = slope_img
     
     # 保存日志图像
-    if save_log:
+    if save_log and result_img is not None:
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         log_dir = "logs/image"
         os.makedirs(log_dir, exist_ok=True)
