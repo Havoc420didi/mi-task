@@ -17,7 +17,7 @@ def process_image(image_path, save_dir=None, show_steps=False):
     
     # 检测赛道并估算距离
     start_time = time.time()
-    edge_point, edge_info = detect_horizontal_track_edge_v2(image_path, observe=show_steps, save_log=True, delay=800)
+    edge_point, edge_info = detect_horizontal_track_edge(image_path, observe=show_steps, save_log=True, delay=800)
     processing_time = time.time() - start_time
     
     # 输出结果
@@ -44,7 +44,7 @@ def process_image(image_path, save_dir=None, show_steps=False):
 
 def main():
     parser = argparse.ArgumentParser(description='黄色赛道检测演示程序')
-    parser.add_argument('--input', type=str, default='res/path/test-1.jpg', help='输入图像或视频的路径')
+    parser.add_argument('--input', type=str, default='res/path/image_20250513_162556.png', help='输入图像或视频的路径')
     parser.add_argument('--output', type=str, default='res/path/test-v2/2-end.jpg', help='输出结果的保存路径')
     parser.add_argument('--type', type=str, choices=['image', 'video'], help='输入类型，不指定会自动检测')
     parser.add_argument('--show', default=True, action='store_true', help='显示处理步骤')

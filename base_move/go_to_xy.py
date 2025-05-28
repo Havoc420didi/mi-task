@@ -637,3 +637,16 @@ def go_to_y_v2(ctrl, msg, target_y, speed=0.5, precision=True, observe=False):
     """
     target_x = ctrl.odo_msg.xyz[0]
     return go_to_xy_v2(ctrl, msg, target_x, target_y, speed, precision, observe)
+
+def go_to_x_v2(ctrl, msg, target_x, speed=0.5, precision=True, observe=False):
+    """
+    控制机器人移动到指定的x坐标位置，使用直接x速度控制
+    
+    参数:
+    ctrl: Robot_Ctrl 对象，包含里程计信息
+    msg: robot_control_cmd_lcmt 对象，用于发送命令
+    target_y: 目标Y坐标(米)
+    speed: 行走速度(米/秒)，范围0.1~1.0，默认为0.5
+    """
+    target_y = ctrl.odo_msg.xyz[1]
+    return go_to_xy_v2(ctrl, msg, target_x, target_y, speed, precision, observe)
