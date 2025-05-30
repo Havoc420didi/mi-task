@@ -11,10 +11,8 @@ from base_move.turn_degree import turn_degree, turn_degree_v2
 from base_move.go_straight import go_straight, go_lateral
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
-from base_move.move_base_hori_line import go_straight_until_hori_line
-from base_move.follow_dual_tracks import go_straight_with_visual_track
-from base_move.center_on_dual_tracks import center_on_dual_tracks
-
+from utils.detect_track import detect_horizontal_track_edge
+from base_move.move_base_hori_line import calculate_distance_to_line
 from task_4.pass_bar import pass_bar
 
 # 创建本模块特定的日志记录器
@@ -52,7 +50,7 @@ def run_task_4_back(ctrl, msg):
 
     # 向右移动0.5秒
     section('任务4-回程：向右移动', "移动")
-    go_lateral(ctrl, msg, distance=-0.3, speed=0.1, observe=True)
+    go_lateral(ctrl, msg, distance=-0.3, speed=0.1, observe=True)  # DEBUG
 
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
     go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.5)
@@ -62,29 +60,16 @@ def run_task_4_back(ctrl, msg):
 
     section('任务4-3：stone', "移动")
     go_straight(ctrl, msg, distance=1, speed=2)
-    # go_straight_with_visual_track(ctrl, msg, distance=4.5, observe=False,
-    #                    mode=11,
-    #                    speed=0.35,
-    #                    gait_id=3,
-    #                    step_height=[0.21, 0.21],
-    #                    )
+
     go_straight(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21])
 
     section('任务4-3：前进直到遇到黄线 - 石板路', "移动")
     # 使用新创建的函数，直走直到遇到黄线并停在距离黄线0.5米处
-    go_straight_until_hori_line(
-        ctrl, 
-        msg, 
-        target_distance=1,   # 目标与黄线的距离(米)
-        max_distance=6.0,      # 最大搜索距离(米)
-        speed=0.2,            # 移动速度(米/秒)
-        mode=11,               # 运动模式
-        gait_id=3,             # 步态ID（快步跑）
-        step_height=[0.21, 0.21],  # 摆动腿离地高度
-        observe=True           # 显示调试信息
-    )
-
-    go_straight(ctrl, msg, distance=0.8, speed=0.2, observe=True, mode=11, gait_id=3, step_height=[0.21, 0.21])
+    # 获取相机高度
+    camera_height = 0.355  # 单位: 米 # INFO from TF-tree
+    edge_point, edge_info = detect_horizontal_track_edge(ctrl.image_processor.get_current_image(), observe=True, save_log=True)
+    current_distance = calculate_distance_to_line(edge_info, camera_height, observe=True)
+    go_straight(ctrl, msg, distance=current_distance, speed=0.20, mode=11, gait_id=3, step_height=[0.21, 0.21])
 
 
 def go_straight_until_sky_ratio_below(ctrl, msg,

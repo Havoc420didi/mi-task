@@ -16,8 +16,9 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from base_move.turn_degree import turn_degree, turn_degree_v2
-from base_move.go_straight import go_straight
+from base_move.go_straight import go_straight, go_lateral
 from base_move.go_to_xy import go_to_x_v2
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 from file_send_lcmt import file_send_lcmt
 from utils.yellow_area_analyzer import analyze_yellow_area_ratio
 
@@ -41,7 +42,7 @@ robot_cmd = {
 
 def pass_up_down(ctrl, msg):
     usergait_msg = file_send_lcmt()
-    lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
+    # lcm_usergait = lcm.LCM("udpm://239.255.76.67:7671?ttl=255")
     
     try:
         steps = toml.load("./task_3/Gait_Params_up.toml")
@@ -80,10 +81,10 @@ def pass_up_down(ctrl, msg):
         file_obj_gait_def = open("./task_3/Gait_Def_up.toml",'r')
         file_obj_gait_params = open("./task_3/Gait_Params_up_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.5)
         usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.1)
         file_obj_gait_def.close()
         file_obj_gait_params.close()
@@ -100,8 +101,8 @@ def pass_up_down(ctrl, msg):
         stable_threshold = 8  # 连续15次检测z轴不再增加则认为已经停止
         z_speed_threshold = 0.01  # z轴速度阈值，小于这个值认为已经停止爬升
         climb_speed_threshold = 0.05  # 检测到开始爬坡的速度阈值
-        max_iterations = 250  # 最大循环次数，作为安全保障
-        min_iterations = 150  # 最小循环次数，作为安全保障
+        max_iterations = 320  # 最大循环次数，作为安全保障
+        min_iterations = 250  # 最小循环次数，作为安全保障
 
         # 姿态判断参数
         pitch_threshold = 0.05  # 俯仰角阈值（弧度）
@@ -139,7 +140,7 @@ def pass_up_down(ctrl, msg):
             
             # 每10次迭代打印一次当前信息
             if i % 10 == 0:
-                info(f"当前Z轴速度={vz:.3f}, 当前高度={current_height:.3f}, 俯仰角={current_pitch:.3f}, 角速度={pitch_rate:.3f}", "监测")
+                info(f"Step:{i} 当前Z轴速度={vz:.3f}, 当前高度={current_height:.3f}, 俯仰角={current_pitch:.3f}, 角速度={pitch_rate:.3f}", "监测")
             
             # 检测是否开始爬坡阶段
             if not climbing_detected and vz > climb_speed_threshold:
@@ -189,6 +190,8 @@ def pass_up_down(ctrl, msg):
     # msg.vel_des = [0, 0.2, 0]  # [前进速度, 侧向速度, 角速度]
     # msg.life_count += 1
     # ctrl.Send_cmd(msg)
+    turn_degree_v2(ctrl, msg, 90, absolute=True)
+    go_straight(ctrl, msg, distance=0.5, speed=0.5, observe=True)
     time.sleep(1)
     # go_to_x_v2(ctrl, msg, 2, speed=0.5, precision=True, observe=True)
 
@@ -230,10 +233,10 @@ def pass_up_down(ctrl, msg):
         file_obj_gait_def = open("./task_3/Gait_Def_up.toml",'r')
         file_obj_gait_params = open("./task_3/Gait_Params_down_full.toml",'r')
         usergait_msg.data = file_obj_gait_def.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.5)
         usergait_msg.data = file_obj_gait_params.read()
-        lcm_usergait.publish("user_gait_file",usergait_msg.encode())
+        ctrl.lc_s.publish("user_gait_file", usergait_msg.encode())
         time.sleep(0.1)
         file_obj_gait_def.close()
         file_obj_gait_params.close()
@@ -250,8 +253,8 @@ def pass_up_down(ctrl, msg):
         stable_threshold = 10  # 连续10次检测z轴速度接近零则认为已经到达平地
         z_speed_threshold = 0.005  # z轴速度阈值，小于这个值认为已经停止下降
         descent_speed_threshold = -0.05  # 检测到开始下坡的速度阈值（负值表示下降）
-        max_iterations = 250  # 最大循环次数，作为安全保障
-        min_iterations = 150  # 最小循环次数，确保有足够的时间开始动作
+        max_iterations = 120  # 最大循环次数，作为安全保障
+        min_iterations = 80  # 最小循环次数，确保有足够的时间开始动作
         start_height = ctrl.odo_msg.xyz[2]  # 记录起始高度
         
         # 姿态判断参数
@@ -289,7 +292,7 @@ def pass_up_down(ctrl, msg):
             
             # 每10次迭代打印一次当前信息
             if observe and i % 10 == 0:
-                info(f"当前Z轴速度={vz:.3f}, 当前高度={current_height:.3f}, 俯仰角={current_pitch:.3f}, 角速度={pitch_rate:.3f}", "监测")
+                info(f"Step:{i} 当前Z轴速度={vz:.3f}, 当前高度={current_height:.3f}, 俯仰角={current_pitch:.3f}, 角速度={pitch_rate:.3f}", "监测")
             
             # 检测是否开始下坡阶段
             if not descending_detected and vz < descent_speed_threshold:
@@ -495,13 +498,18 @@ def go_until_yellow_area(ctrl, msg, yellow_ratio_threshold=0.15, speed=0.3, max_
 
 
 def run_task_3(ctrl, msg):
-    section('任务3：步态切换', "启动")
+    section('任务3：上下坡', "启动")
     info('开始执行任务3...', "启动")
 
     turn_degree_v2(ctrl, msg, 90, absolute=True)
+    go_lateral(ctrl, msg, distance=0.2, speed=0.1, observe=True)
 
-    # section('任务3-1：up', "开始")
-    # pass_up_down(ctrl, msg)
+    section('任务3-1：up', "开始")
+    pass_up_down(ctrl, msg)
+
+    section('任务3-2：center on dual tracks', "开始")
+    turn_degree_v2(ctrl, msg, 90, absolute=True)
+    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, stone_path_mode=False)
 
     section('任务3-2：yellow stop', "开始")
     go_until_yellow_area(ctrl, msg, yellow_ratio_threshold=0.15, speed=0.3)

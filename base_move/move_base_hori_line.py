@@ -1179,9 +1179,10 @@ def go_straight_until_hori_line(ctrl, msg, target_distance=0.5, max_distance=5.0
                 edge_point, edge_info = detect_horizontal_track_edge_v2(image, observe=observe, save_log=True)
             elif detect_func_version == 3:
                 edge_point, edge_info = detect_horizontal_track_edge_v3(image, observe=observe, save_log=True)
+            elif detect_func_version == 4:
+                edge_point, edge_info = detect_furthest_horizontal_intersection(image, observe=observe, save_log=True)
             else:
                 error("未指定检测版本，请检查参数", "失败")
-                edge_point, edge_info = detect_horizontal_track_edge(image, observe=observe, save_log=True)
             
             if edge_point is not None and edge_info is not None:
                 line_detected = True
@@ -1197,7 +1198,7 @@ def go_straight_until_hori_line(ctrl, msg, target_distance=0.5, max_distance=5.0
                     info(f"检测到横向线，当前距离: {current_distance:.3f}米, 目标距离: {target_distance:.3f}米", "距离")
                 
                 # 判断是否达到目标距离
-                if current_distance <= target_distance + 0.1:  # 允许0.1米的误差
+                if current_distance <= target_distance + 0.1:  # additional_distance 额外距离
                     success(f"已达到目标距离，当前距离: {current_distance:.3f}米", "完成")
                     break
                 
@@ -1270,6 +1271,10 @@ def go_straight_until_hori_line(ctrl, msg, target_distance=0.5, max_distance=5.0
             edge_point, edge_info = detect_horizontal_track_edge_v2(image, observe=observe, save_log=True)
         elif detect_func_version == 3:
             edge_point, edge_info = detect_horizontal_track_edge_v3(image, observe=observe, save_log=True)
+        elif detect_func_version == 4:  
+            edge_point, edge_info = detect_furthest_horizontal_intersection(image, observe=observe, save_log=True)
+        else:
+            error("未指定检测版本，请检查参数", "失败")
         
         if edge_point is not None and edge_info is not None:
             final_distance = calculate_distance_to_line(edge_info, camera_height, observe=observe)

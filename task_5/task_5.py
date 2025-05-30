@@ -16,6 +16,7 @@ from base_move.move_base_hori_line import (
     detect_horizontal_track_edge, detect_horizontal_track_edge_v2, detect_horizontal_track_edge_v3, 
     calculate_distance_to_line, move_to_hori_line, arc_turn_around_hori_line
 )
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 # from base_move.follow_dual_tracks import follow_dual_tracks
 
 
@@ -209,6 +210,8 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
     """
     走向卸货
     """
+
+    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, stone_path_mode=False)
     section('任务5-1：直线移动并扫描二维码', "移动")
     
     # 最大移动距离为8米
@@ -228,6 +231,7 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
         error("未能成功到达横线前指定距离", "失败")
 
     section('任务5-2：移动到卸货点', "移动")
+    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, stone_path_mode=False)
     if direction == 'right' and res['qr_result'] == 'B-2' or direction == 'left' and res['qr_result'] == 'B-1':
         # 直走
         move_to_hori_line(ctrl, msg, target_distance=1.4, observe=observe, detect_func_version=4)
