@@ -8,7 +8,7 @@ import numpy as np
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from base_move.turn_degree import turn_degree, turn_degree_v2
-from base_move.go_straight import go_straight
+from base_move.go_straight import go_straight, go_lateral
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.gray_sky_analyzer import analyze_gray_sky_ratio
 from base_move.move_base_hori_line import go_straight_until_hori_line
@@ -48,9 +48,11 @@ def run_task_4_back(ctrl, msg):
         image_processor: 可选的图像处理器实例
     """
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=30, observe=False, stone_path_mode=False)
+    # center_on_dual_tracks(ctrl, msg, max_time=30, observe=False, stone_path_mode=False)
 
-    return
+    # 向右移动0.5秒
+    section('任务4-回程：向右移动', "移动")
+    go_lateral(ctrl, msg, distance=-0.3, speed=0.1, observe=True)
 
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
     go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.5)
@@ -58,7 +60,7 @@ def run_task_4_back(ctrl, msg):
     section('任务4-2：通过栏杆', "移动")
     pass_bar(ctrl, msg)
 
-    section('任务4-3：跟随轨道', "移动")
+    section('任务4-3：stone', "移动")
     go_straight(ctrl, msg, distance=1, speed=2)
     # go_straight_with_visual_track(ctrl, msg, distance=4.5, observe=False,
     #                    mode=11,
@@ -74,13 +76,15 @@ def run_task_4_back(ctrl, msg):
         ctrl, 
         msg, 
         target_distance=1,   # 目标与黄线的距离(米)
-        max_distance=5.0,      # 最大搜索距离(米)
+        max_distance=6.0,      # 最大搜索距离(米)
         speed=0.2,            # 移动速度(米/秒)
         mode=11,               # 运动模式
         gait_id=3,             # 步态ID（快步跑）
         step_height=[0.21, 0.21],  # 摆动腿离地高度
         observe=True           # 显示调试信息
     )
+
+    go_straight(ctrl, msg, distance=0.8, speed=0.2, observe=True, mode=11, gait_id=3, step_height=[0.21, 0.21])
 
 
 def go_straight_until_sky_ratio_below(ctrl, msg,

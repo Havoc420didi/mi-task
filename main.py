@@ -57,7 +57,6 @@ def main():
         # print(f"arrow_direction: {arrow_direction}")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-
         arrow_direction = 'right' # TEST
 
         # if arrow_direction == 'left':
