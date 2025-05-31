@@ -362,7 +362,7 @@ def detect_horizontal_track_edge_v2(image, observe=False, delay=1000, save_log=T
         edge_point: 赛道前方边缘点的坐标 (x, y)
         edge_info: 边缘信息字典
     """
-    # observe = False  # TEST
+    observe = False  # TEST
     # 如果输入是字符串（文件路径），则加载图像
     if isinstance(image, str):
         img = cv2.imread(image)

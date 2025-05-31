@@ -13,6 +13,8 @@ from base_move.move_base_hori_line import (
 )
 from base_move.go_straight import go_straight
 from base_move.turn_degree import turn_degree, turn_degree_twice, turn_degree_v2
+from base_move.center_on_dual_tracks import center_on_dual_tracks
+from base_move.go_to_xy import go_to_xy
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 
 # 创建本模块特定的日志记录器
@@ -134,11 +136,11 @@ def run_task_1(ctrl, msg):
 
 def run_task_1_back(ctrl, msg):
     section('任务1-11: 返回', "移动")
-
+    go_straight(ctrl, msg, distance=0.2, observe=observe)
     turn_degree_v2(ctrl, msg, -90, absolute=True)
 
     section('任务1-11: 直线移动', "移动")
-    move_to_hori_line(ctrl, msg, target_distance=0.4, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=0.2, observe=observe)
 
     section('任务1-12: 90度旋转', "旋转")
     turn_success, res = arc_turn_around_hori_line(
@@ -150,13 +152,14 @@ def run_task_1_back(ctrl, msg):
         max_radius=0.4,
         pass_align=True,
         observe=observe,
+        no_end_reset=True,
     )
 
-    return
+    turn_degree_v2(ctrl, msg, degree=90, absolute=True)
 
     section('任务1-13: 直线移动', "移动")
-    move_distance = 0.35
-    go_straight_by_hori_line(ctrl, msg, distance=move_distance, observe=observe)
+    move_distance = 0.5
+    go_straight(ctrl, msg, distance=move_distance, observe=observe)
 
     section('任务1-14: 模拟装货', "停止")
     info('机器人躺下，模拟装货过程', "信息")
@@ -169,27 +172,26 @@ def run_task_1_back(ctrl, msg):
     ctrl.base_msg.stand_up()
 
     section('任务1-16: 返回', "移动")
-    go_straight(ctrl, msg, distance=-(move_distance + res['radius'] + 0.3), observe=observe)
+    go_straight(ctrl, msg, distance=-(move_distance + res['radius']), observe=observe)
+
+    turn_degree_v2(ctrl, msg, degree=179, absolute=True)
 
     section('任务1-17: 90度转弯', "旋转")
     turn_success, res = arc_turn_around_hori_line(
         ctrl=ctrl,
         msg=msg,
-        angle_deg=90,
-        radius=0.4,
+        angle_deg=-85,
+        radius=res['radius'] * 2,
         pass_align=True,
         observe=observe,
     )
 
     section('任务1-18: 直线移动', "移动")
-    move_to_hori_line(ctrl, msg, target_distance=0.35, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=0.4, observe=observe)
 
     section('任务1-19: 90度旋转', "旋转")
-    turn_success, res = arc_turn_around_hori_line(
-        ctrl=ctrl,
-        msg=msg,
-        angle_deg=90,
-        radius=0.4,
-    )
+    turn_degree_v2(ctrl, msg, degree=0, absolute=True)
+
+    go_to_xy(ctrl, msg, target_x=-0.2, target_y=0, observe=observe)
 
     success("任务1-back完成", "完成")

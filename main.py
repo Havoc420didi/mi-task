@@ -22,7 +22,7 @@ from utils.base_msg import BaseMsg
 
 from task_1.task_1 import run_task_1
 from task_2_5.task_2_5 import run_task_2_5
-from task_3.task_3 import run_task_3
+from task_3.task_3 import run_task_3, run_task_3_back
 from task_1.task_1 import run_task_1, run_task_1_back
 from task_2.task_2 import run_task_2, run_task_2_back
 from task_2_5.task_2_5 import run_task_2_5, run_task_2_5_back
@@ -43,37 +43,33 @@ def main():
     msg = robot_control_cmd_lcmt()
 
     try:
-        print("Recovery stand")
+        info("Recovery stand", "info")
         Ctrl.base_msg.stand_up()
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST,
-        run_task_1(Ctrl, msg)
+        # run_task_1(Ctrl, msg)
 
-        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
         # arrow_direction = 'right' # TEST
 
-        info(f"识别到箭头方向: {arrow_direction}", "info")
-        run_task_2_5(Ctrl, msg, direction=arrow_direction)
+        # info(f"识别到箭头方向: {arrow_direction}", "info")
+        # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        if arrow_direction == 'left':
-            run_task_4(Ctrl, msg)
-        else:
-            run_task_3(Ctrl, msg)
+        # if arrow_direction == 'left':
+        #     run_task_4(Ctrl, msg)
+        # else:
+        #     run_task_3(Ctrl, msg)
 
-        turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-        run_task_5(Ctrl, msg, direction=arrow_direction)
+        # turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
+        # run_task_5(Ctrl, msg, direction=arrow_direction)
 
-        if arrow_direction == 'left':
-            run_task_3_back(Ctrl, msg)
-        else:
-            run_task_4_back(Ctrl, msg)
+        # if arrow_direction == 'left':
+        #     run_task_3_back(Ctrl, msg)
+        # else:
+        #     run_task_4_back(Ctrl, msg)
 
-        return
-
-        run_task_5(Ctrl, msg)
-
-        run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
+        # run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 
         run_task_2_back(Ctrl, msg)
 
