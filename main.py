@@ -31,6 +31,7 @@ from task_test.task_left_line import run_task_test
 from task_5.task_5 import run_task_5
 
 from base_move.turn_degree import turn_degree, turn_degree_v2
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 
 from utils.log_helper import info
 
@@ -52,7 +53,7 @@ def main():
         run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
 
         # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
-        # arrow_direction = 'right' # TEST
+        arrow_direction = 'right' # TEST
 
         # info(f"识别到箭头方向: {arrow_direction}", "info")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
@@ -72,7 +73,7 @@ def main():
 
         # run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 
-        run_task_2_back(Ctrl, msg)
+        # run_task_2_back(Ctrl, msg)
 
         run_task_1_back(Ctrl, msg, time_sleep=TIME_SLEEP)
         

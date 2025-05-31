@@ -19,6 +19,8 @@ from base_move.move_base_hori_line import (
 from base_move.center_on_dual_tracks import center_on_dual_tracks
 # from base_move.follow_dual_tracks import follow_dual_tracks
 
+SLEEP_TIME = 3000
+
 
 def go_straight_to_horizontal_line_with_qr(ctrl, msg, target_distance=0.5, speed=0.5, 
                                            max_distance=10, detect_func_version=2,
@@ -210,13 +212,10 @@ def run_task_5(ctrl, msg, direction='left', observe=False, time_sleep=5000):
     """
     走向卸货
     """
-
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
     section('任务5-1：直线移动并扫描二维码', "移动")
     
     # 最大移动距离为8米
     max_distance = 2
-    
     # 开始移动并扫描二维码
     go_success, res = go_straight_with_qrcode(ctrl, msg, distance=max_distance, speed=1, observe=observe)
     
@@ -231,7 +230,7 @@ def run_task_5(ctrl, msg, direction='left', observe=False, time_sleep=5000):
         error("未能成功到达横线前指定距离", "失败")
 
     section('任务5-2：移动到卸货点', "移动")
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
     if direction == 'right' and res['qr_result'] == 'B-2' or direction == 'left' and res['qr_result'] == 'B-1':
         # 直走
         move_to_hori_line(ctrl, msg, target_distance=1.4, observe=observe, detect_func_version=4)
@@ -242,16 +241,23 @@ def run_task_5(ctrl, msg, direction='left', observe=False, time_sleep=5000):
     ctrl.base_msg.lie_down(wait_time=time_sleep)
     ctrl.base_msg.stand_up()
 
-    # section('任务5-4：返回', "移动")
+    section('任务5-4：返回', "移动")
     go_straight(ctrl, msg, distance=-1, speed=0.5, observe=observe)
-    move_to_hori_line(ctrl, msg, target_distance=1.3, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=1.35, observe=observe)
 
     section('任务5-5：转弯', "转弯")
     turn_degree_v2(ctrl, msg, degree=90)
-    go_straight(ctrl, msg, distance=1.2, speed=0.5, observe=observe)
+    go_straight(ctrl, msg, distance=1.2, speed=0.6, observe=observe)
 
     section('任务5-6：转弯', "转弯")
-    arc_turn_around_hori_line(ctrl, msg, angle_deg=90, target_distance=0.3, observe=observe)
+    arc_turn_around_hori_line(ctrl, msg, angle_deg=-85, target_distance=0.3, observe=observe, no_end_reset=True)
+
+    section('任务5-5：上货', "卸货")
+    ctrl.base_msg.lie_down(wait_time=SLEEP_TIME)
+    ctrl.base_msg.stand_up()
+
+    section('任务5-7：返回', "移动")
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
 
     # 返回移动和扫描结果
     return go_success, res['qr_result']

@@ -16,6 +16,7 @@ from utils.detect_track import detect_horizontal_track_edge
 from utils.detect_dual_track_lines import detect_dual_track_lines
 from base_move.move_base_hori_line import calculate_distance_to_line
 from task_4.pass_bar import pass_bar
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 
 # 创建本模块特定的日志记录器
 logger = get_logger("任务4")
@@ -48,21 +49,29 @@ def run_task_4_back(ctrl, msg):
         image_processor: 可选的图像处理器实例
     """
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
-    # center_on_dual_tracks(ctrl, msg, max_time=30, observe=False, stone_path_mode=False)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
+
+    go_straight(ctrl, msg, distance=2, speed=1, observe=True)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
 
     # 向右移动0.5秒
     section('任务4-回程：向右移动', "移动")
-    # go_lateral(ctrl, msg, distance=-0.3, speed=0.1, observe=True)  # DEBUG
+    go_lateral(ctrl, msg, distance=-0.1, speed=0.15, observe=True)  # DEBUG
+
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
 
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
-    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.5)
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.2)
 
     section('任务4-2：通过栏杆', "移动")
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
     pass_bar(ctrl, msg)
 
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True) 
     section('任务4-3：stone', "移动")
     go_straight(ctrl, msg, distance=1, speed=2)
+
+    turn_degree_v2(ctrl, msg, degree=-92, absolute=True) 
 
     # Use enhanced calibration for better Y-axis correction on stone path
     go_straight(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21], observe=True)
@@ -81,7 +90,7 @@ def run_task_4_back(ctrl, msg):
 def go_straight_until_sky_ratio_below(ctrl, msg,
                                       sky_ratio_threshold=0.2,
                                       step_distance=0.5,
-                                      max_distance=2,
+                                      max_distance=5,
                                       speed=0.3
                                       ):
     """
