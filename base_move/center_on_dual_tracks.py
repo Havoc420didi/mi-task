@@ -5,10 +5,11 @@ import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
-from utils.detect_dual_track_lines import detect_dual_track_lines, auto_detect_dual_track_lines
+from utils.detect_dual_track_lines import detect_dual_track_lines
 
 def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=False,
-                         mode=11, gait_id=26, step_height=[0.06, 0.06]):
+                         mode=11, gait_id=26, step_height=[0.06, 0.06], 
+                         estimated_track_distance=1.0):
     """
     控制机器狗仅使用Y轴移动调整到双轨道线的中间位置
     
@@ -21,6 +22,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     mode: 控制模式，默认为11
     gait_id: 步态ID，默认为26
     step_height: 抬腿高度，默认为[0.06, 0.06]
+    estimated_track_distance: 估计的机器人到轨道的距离(米)，用于计算实际偏差，默认为1.0米
     
     返回:
     bool: 是否成功调整到中心位置
@@ -44,12 +46,14 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
         if hasattr(ctrl, 'place_marker'):
             ctrl.place_marker(start_position[0], start_position[1], start_position[2] if len(start_position) > 2 else 0.0, 'green', observe=True)
     
-    # PID控制参数 - 增加比例系数提高响应速度
-    kp = 0.005  # 比例系数增加
+    # 根据RGB相机参数，计算像素偏差到实际距离的转换
+    # 相机水平视场角FOV = 1.46608弧度（约84度）
+    # 图像宽度 = 1920像素
+    camera_hfov = 1.46608  # 水平视场角（弧度）
+    image_width = 1920     # 图像宽度（像素）
     
-    # 帧间滤波参数 - 减少滤波长度以提高响应性
-    filter_size = 3  # 滤波队列大小
-    deviation_queue = []  # 偏差值队列
+    # 计算像素到角度的转换比例
+    pixels_per_radian = image_width / camera_hfov
     
     # 统计变量
     detection_success_count = 0
@@ -57,7 +61,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     
     # 稳定计数器 - 连续几次在中心位置才认为稳定
     stable_count = 0
-    required_stable_count = 2  # 降低稳定条件，更快响应
+    required_stable_count = 2
     
     # 变量记录最后有效的偏差，用于处理检测失败的情况
     last_valid_deviation = 0
@@ -67,7 +71,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
         # 获取当前图像
         image = ctrl.image_processor.get_current_image()
         
-        # 检测双轨道线，尝试使用自动检测方法，可能更稳定
+        # 检测双轨道线
         detection_total_count += 1
         
         center_info, left_info, right_info = detect_dual_track_lines(image, observe=observe, save_log=True)
@@ -79,68 +83,51 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
             current_deviation = center_info["deviation"]
             last_valid_deviation = current_deviation  # 记录有效偏差
             
-            # 添加到队列
-            deviation_queue.append(current_deviation)
-            if len(deviation_queue) > filter_size:
-                deviation_queue.pop(0)
-            
-            # 计算滤波后的偏差值 (去除最大和最小值后的平均)
-            if len(deviation_queue) >= 3:
-                filtered_deviations = sorted(deviation_queue)[1:-1] if len(deviation_queue) > 2 else deviation_queue
-                filtered_deviation = sum(filtered_deviations) / len(filtered_deviations)
-            else:
-                filtered_deviation = current_deviation
+            # 转换像素偏差到实际距离偏差
+            # 1. 像素偏差转换为弧度
+            deviation_rad = current_deviation / pixels_per_radian
+            # 2. 根据估计距离计算实际偏差（单位：米）
+            actual_deviation = math.tan(deviation_rad) * estimated_track_distance
             
             if observe:
-                debug(f"原始偏差: {current_deviation:.1f}px, 滤波后: {filtered_deviation:.1f}px", "偏差")
+                debug(f"偏差: {current_deviation:.1f}px", "偏差")
+                debug(f"实际距离偏差: {actual_deviation:.3f}m (距离估计: {estimated_track_distance:.1f}m)", "实际偏差")
             
             # 判断是否已经居中
-            if abs(filtered_deviation) <= max_deviation:
+            if abs(current_deviation) <= max_deviation:
                 stable_count += 1
                 if observe:
                     info(f"已接近中心，稳定计数: {stable_count}/{required_stable_count}", "居中")
+                    info(f"距离偏差: {actual_deviation:.3f}m", "居中")
                 
                 # 即使在稳定过程中，也要保持小幅调整以保持居中
                 if stable_count < required_stable_count:
-                    # 使用非常小的调整速度
-                    lateral_velocity = kp * filtered_deviation * 0.5
-                    max_lateral_velocity = 0.1  # 减小稳定阶段的最大速度
-                    lateral_velocity = max(-max_lateral_velocity, min(max_lateral_velocity, lateral_velocity))
-                    
-                    msg.vel_des = [0, lateral_velocity, 0]
+                    # 直接根据实际偏差移动
+                    msg.vel_des = [0, actual_deviation, 0]
                     msg.life_count += 1
                     ctrl.Send_cmd(msg)
                 
                 if stable_count >= required_stable_count:
                     # 已经稳定在中心位置
                     if observe:
-                        success(f"成功居中，最终偏差: {filtered_deviation:.1f}px", "完成")
+                        success(f"成功居中，最终偏差: {current_deviation:.1f}px ({actual_deviation:.3f}m)", "完成")
                     break
             else:
                 # 不在中心，重置稳定计数
                 stable_count = 0
                 
-                # 计算横向移动速度 (只使用y轴移动)
-                # 注意：偏差为正表示需要向左移动（y轴正方向），偏差为负表示需要向右移动（y轴负方向）
-                
-                # 使用动态kp：偏差越大，移动越快；偏差越小，移动越慢
-                dynamic_kp = kp
-                if abs(filtered_deviation) > 50:
-                    dynamic_kp = kp * 1.5  # 大偏差时增加响应
-                elif abs(filtered_deviation) < 20:
-                    dynamic_kp = kp * 0.8  # 小偏差时减小响应，避免过冲
-                
-                lateral_velocity = dynamic_kp * filtered_deviation
-                
-                # 限制横向移动速度
-                max_lateral_velocity = 0.35  # 增加最大横向速度 (米/秒)
-                lateral_velocity = max(-max_lateral_velocity, min(max_lateral_velocity, lateral_velocity))
+                # 直接根据计算出的实际偏差距离进行移动
+                # 为了避免移动过猛，可以限制最大移动距离
+                max_move_distance = 0.35  # 最大移动距离（米）
+                move_distance = actual_deviation
+                if abs(move_distance) > max_move_distance:
+                    move_distance = max_move_distance * (1 if move_distance > 0 else -1)
                 
                 if observe:
-                    debug(f"横向移动速度: {lateral_velocity:.3f}m/s", "控制")
+                    debug(f"横向移动距离: {move_distance:.3f}m", "控制")
                 
                 # 设置速度命令 - 只使用y轴移动，不前进和转向
-                msg.vel_des = [0, lateral_velocity, 0]  # [前进速度, 侧向速度, 角速度]
+                msg.vel_des = [0, move_distance, 0]  # [前进速度, 侧向速度, 角速度]
                 
                 # 发送命令
                 msg.life_count += 1
@@ -149,27 +136,30 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
             warning("未检测到双轨道线", "警告")
             
             # 如果已经有了一些有效的检测，使用最后一次有效的偏差继续移动
-            if len(deviation_queue) > 0:
-                # 使用衰减的最后偏差值继续移动
-                lateral_velocity = kp * last_valid_deviation * 0.7  # 衰减系数，降低未检测到时的移动速度
-                max_lateral_velocity = 0.2  # 降低未检测情况下的移动速度
-                lateral_velocity = max(-max_lateral_velocity, min(max_lateral_velocity, lateral_velocity))
+            if detection_success_count > 0:
+                # 使用最后一次有效偏差值计算移动距离
+                deviation_rad = last_valid_deviation / pixels_per_radian
+                move_distance = math.tan(deviation_rad) * estimated_track_distance * 0.5  # 缩小系数，避免过度移动
                 
-                msg.vel_des = [0, lateral_velocity, 0]
+                # 限制最大移动距离
+                max_move_distance = 0.15
+                move_distance = max(-max_move_distance, min(max_move_distance, move_distance))
+                
+                msg.vel_des = [0, move_distance, 0]
                 msg.life_count += 1
                 ctrl.Send_cmd(msg)
                 
                 if observe:
-                    warning(f"使用最后偏差值继续移动: {lateral_velocity:.3f}m/s", "暂停")
+                    warning(f"使用最后偏差值继续移动: {move_distance:.3f}m", "暂停")
             else:
                 # 如果一开始就没有检测到，可以尝试小范围搜索
                 if detection_total_count < 10:
                     if detection_total_count % 2 == 0:
-                        # 向右搜索，增加搜索速度
-                        msg.vel_des = [0, -0.15, 0]
+                        # 向右搜索
+                        msg.vel_des = [0, -0.08, 0]
                     else:
-                        # 向左搜索，增加搜索速度
-                        msg.vel_des = [0, 0.15, 0]
+                        # 向左搜索
+                        msg.vel_des = [0, 0.08, 0]
                     
                     msg.life_count += 1
                     ctrl.Send_cmd(msg)
@@ -220,9 +210,8 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
             success = True
     
     return success
-
 def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_time=15, observe=False,
-                                mode=11, gait_id=26, step_height=[0.06, 0.06]):
+                                mode=11, gait_id=26, step_height=[0.06, 0.06], estimated_track_distance=1.0):
     """
     先居中到双轨道线中间，然后沿轨道线行走指定距离
     
@@ -236,6 +225,7 @@ def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_
     mode: 控制模式，默认为11
     gait_id: 步态ID，默认为26
     step_height: 抬腿高度，默认为[0.06, 0.06]
+    estimated_track_distance: 估计的机器人到轨道的距离(米)，用于计算实际偏差，默认为1.0米
     
     返回:
     bool: 是否成功完成居中和轨道跟随
@@ -253,6 +243,7 @@ def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_
         mode=mode, 
         gait_id=gait_id, 
         step_height=step_height,
+        estimated_track_distance=estimated_track_distance
     )
     
     if not centering_success:
