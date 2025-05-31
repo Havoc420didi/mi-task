@@ -183,18 +183,10 @@ def pass_up_down(ctrl, msg):
         pass
 
     section('任务3-2：x = 2', "开始")
-    # msg.mode = 11  # Locomotion模式 # DEBUG
-    # msg.gait_id = 26  # 自变频步态
-    # msg.duration = 0  # wait next cmd
-    # msg.step_height = [0.06, 0.06]  # 抬腿高度
-    # msg.vel_des = [0, 0.2, 0]  # [前进速度, 侧向速度, 角速度]
-    # msg.life_count += 1
-    # ctrl.Send_cmd(msg)
     turn_degree_v2(ctrl, msg, 90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
+    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, detect_height=0.3)
     go_straight(ctrl, msg, distance=0.5, speed=0.5, observe=True)
     time.sleep(1)
-    # go_to_x_v2(ctrl, msg, 2, speed=0.5, precision=True, observe=True)
 
     section('任务3-3：down', "完成")
     try:
@@ -254,7 +246,7 @@ def pass_up_down(ctrl, msg):
         stable_threshold = 10  # 连续10次检测z轴速度接近零则认为已经到达平地
         z_speed_threshold = 0.005  # z轴速度阈值，小于这个值认为已经停止下降
         descent_speed_threshold = -0.05  # 检测到开始下坡的速度阈值（负值表示下降）
-        max_iterations = 100  # 最大循环次数，作为安全保障
+        max_iterations = 110  # 最大循环次数，作为安全保障
         min_iterations = 80  # 最小循环次数，确保有足够的时间开始动作
         start_height = ctrl.odo_msg.xyz[2]  # 记录起始高度
         

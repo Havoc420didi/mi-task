@@ -193,6 +193,7 @@ class Robot_Ctrl(object):
         self.send_lock.acquire()
         self.delay_cnt = 50
         self.cmd_msg = msg
+        self.cmd_msg.life_count %= 127
         self.send_lock.release()
 
     def place_marker(self, x, y, z, color, observe=False):
