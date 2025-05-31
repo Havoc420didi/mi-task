@@ -14,7 +14,7 @@ observe = True
 
 def run_task_2_5(Ctrl, msg, direction='left'):
     section('任务2.5：预备进入任务3', "启动")
-    go_straight(Ctrl, msg, distance=-0.1, speed=0.5, observe=observe)
+    go_straight(Ctrl, msg, distance=-0.2, speed=0.5, observe=observe)
 
     # TEST
     turn_degree_v2(Ctrl, msg, 90, absolute=observe)
@@ -24,14 +24,16 @@ def run_task_2_5(Ctrl, msg, direction='left'):
     turn_success, res = arc_turn_around_hori_line(
         Ctrl,
         msg,
-        angle_deg=90 if direction == 'left' else -90,
+        angle_deg=85 if direction == 'left' else -85,
         target_distance=0.2,
         detect_func_version=3,
+        pass_align=True,
+        radius=0.55,
         observe=observe,
         no_end_reset=True,
     )
 
-    go_straight(Ctrl, msg, distance=0.2, speed=0.5, observe=observe)
+    go_straight(Ctrl, msg, distance=0.4, speed=0.5, observe=observe)
     section('任务2.5-2：第二次旋转', "移动")
 
 def run_task_2_5_back(Ctrl, msg, direction='left'):
