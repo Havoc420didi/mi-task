@@ -22,7 +22,7 @@ logger = get_logger("任务1")
 
 observe = True
 
-def run_task_1(ctrl, msg):
+def run_task_1(ctrl, msg, time_sleep=5000):
     section('任务1：寻找横线并绕行', "启动")
     info('开始执行任务1...', "启动")
  
@@ -90,7 +90,7 @@ def run_task_1(ctrl, msg):
     section('任务1-5：模拟装货', "停止")
     info('机器人躺下，模拟装货过程', "信息")
     start_time = time.time()
-    ctrl.base_msg.lie_down(wait_time=3000)  # TODO 比赛时改成 5s
+    ctrl.base_msg.lie_down(wait_time=time_sleep)  # TODO 比赛时改成 5s
     elapsed = time.time() - start_time
     timing("装货过程", elapsed)
 
@@ -134,7 +134,7 @@ def run_task_1(ctrl, msg):
     success("任务1完成", "完成")
 
 
-def run_task_1_back(ctrl, msg):
+def run_task_1_back(ctrl, msg, time_sleep=5000):
     section('任务1-11: 返回', "移动")
     go_straight(ctrl, msg, distance=0.2, observe=observe)
     turn_degree_v2(ctrl, msg, -90, absolute=True)
@@ -164,7 +164,7 @@ def run_task_1_back(ctrl, msg):
     section('任务1-14: 模拟装货', "停止")
     info('机器人躺下，模拟装货过程', "信息")
     start_time = time.time()
-    ctrl.base_msg.lie_down(wait_time=3000)  # TODO 比赛时改成 5s
+    ctrl.base_msg.lie_down(wait_time=time_sleep)
     elapsed = time.time() - start_time
     timing("装货过程", elapsed)
 

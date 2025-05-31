@@ -35,6 +35,7 @@ from base_move.turn_degree import turn_degree, turn_degree_v2
 from utils.log_helper import info
 
 pass_marker = True
+TIME_SLEEP = 3000
 
 def main():
     rclpy.init()  # 新增：在主程序中统一初始化 ROS 2 上下文
@@ -48,7 +49,7 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST,
-        # run_task_1(Ctrl, msg)
+        run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
 
         # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
         # arrow_direction = 'right' # TEST
@@ -59,12 +60,12 @@ def main():
         # if arrow_direction == 'left':
         #     run_task_4(Ctrl, msg)
         # else:
-        #     run_task_3(Ctrl, msg)
+            # run_task_3(Ctrl, msg, time_sleep=TIME_SLEEP)
 
         # turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-        # run_task_5(Ctrl, msg, direction=arrow_direction)
+        # run_task_5(Ctrl, msg, direction=arrow_direction, time_sleep=TIME_SLEEP)
 
-        # if arrow_direction == 'left':
+        # if arrow_direction == 'left': 
         #     run_task_3_back(Ctrl, msg)
         # else:
         #     run_task_4_back(Ctrl, msg)
@@ -73,7 +74,7 @@ def main():
 
         run_task_2_back(Ctrl, msg)
 
-        run_task_1_back(Ctrl, msg)
+        run_task_1_back(Ctrl, msg, time_sleep=TIME_SLEEP)
         
     except KeyboardInterrupt:
         print("\n程序被用户中断")

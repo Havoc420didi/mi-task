@@ -206,7 +206,7 @@ def go_straight_to_horizontal_line_with_qr(ctrl, msg, target_distance=0.5, speed
     return res['success'], qr_result, res
 
 
-def run_task_5(ctrl, msg, direction='left', observe=False):
+def run_task_5(ctrl, msg, direction='left', observe=False, time_sleep=5000):
     """
     走向卸货
     """
@@ -239,7 +239,7 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
         move_to_hori_line(ctrl, msg, target_distance=2, observe=observe, detect_func_version=4)
 
     section('任务5-3：卸货', "卸货")
-    ctrl.base_msg.lie_down(wait_time=3000)
+    ctrl.base_msg.lie_down(wait_time=time_sleep)
     ctrl.base_msg.stand_up()
 
     # section('任务5-4：返回', "移动")

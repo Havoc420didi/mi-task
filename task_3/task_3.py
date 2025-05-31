@@ -490,7 +490,7 @@ def go_until_yellow_area(ctrl, msg, yellow_ratio_threshold=0.15, speed=0.3, max_
         return False
 
 
-def run_task_3(ctrl, msg):
+def run_task_3(ctrl, msg, time_sleep=5000):
     section('任务3：上下坡', "启动")
     info('开始执行任务3...', "启动")
 
@@ -517,7 +517,7 @@ def run_task_3(ctrl, msg):
     ctrl.Send_cmd(msg)
     
     info("开始原地站立3秒", "站立")
-    time.sleep(3)
+    time.sleep(time_sleep / 1000)
     info("完成原地站立", "站立")
     
 
