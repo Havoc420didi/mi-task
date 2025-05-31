@@ -10,7 +10,7 @@ from utils.detect_dual_track_lines import detect_dual_track_lines, auto_detect_d
 
 # 图片路径
 # image_path = "res/path/image_20250514_024347.png"
-image_path = "logs/res/1/dual_track_orig_20250531_012429_159526.jpg"
+image_path = "logs/res/1/dual_track_orig_20250531_012429_250427.jpg"
 
 # 确保图片存在
 if not os.path.exists(image_path):

@@ -7,8 +7,7 @@ from utils.base_line_handler import _merge_collinear_lines_iterative
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 
 def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
-                            max_slope_threshold=2,
-                            min_slope_threshold=0.5,
+                            min_slope_threshold=0.4,
                             min_line_length=0.05,
                             max_line_gap=40):
     """
@@ -20,7 +19,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
     delay: 展示每个步骤的等待时间(毫秒)
     save_log: 是否保存日志和图像
 
-    max_slope_threshold: 最大斜率阈值
     min_slope_threshold: 最小斜率阈值
     min_line_length: 最小线段长度
     max_line_gap: 最大线段间距
@@ -131,7 +129,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
             slope = (y2 - y1) / (x2 - x1)
         
         # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
-        if max_slope_threshold > abs(slope) > min_slope_threshold:
+        if abs(slope) > min_slope_threshold:
             vertical_only_lines.append(line[0])
 
     if observe:
@@ -147,10 +145,10 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
 
     if observe:
         vertical_only_lines_tmp = vertical_only_lines.copy()
-        
+
     vertical_only_lines = _merge_collinear_lines_iterative(vertical_only_lines,
                                                        min_initial_len=5.0, # 最小初始线段长度
-                                                       max_angle_diff_deg=10.0, # 最大允许角度差（度）
+                                                       max_angle_diff_deg=4.0, # 最大允许角度差（度）
                                                        max_ep_gap_abs=max_line_gap, # 端点间最大绝对距离
                                                        max_ep_gap_factor=1, # 端点间最大相对距离因子
                                                        max_p_dist_abs=max_line_gap, # 点到线段最大绝对距离
@@ -217,7 +215,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
             slope = (y2 - y1) / (x2 - x1)
         
         # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
-        if max_slope_threshold > abs(slope) > min_slope_threshold:
+        if abs(slope) > min_slope_threshold:
             line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
             # 计算线的中点x坐标
             mid_x = (x1 + x2) / 2
@@ -245,9 +243,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
         cv2.imshow("垂直线", v_lines_img)
         cv2.waitKey(delay)
-    
-    # 优先选择更接近图像底部的线 - 根据y坐标均值排序
-    vertical_lines.sort(key=lambda x: x[2], reverse=True)  # 按mid_y从大到小排序
     
     # 按x坐标将线分为左右两组
     left_lines = [line for line in vertical_lines if line[1] < center_x]
@@ -318,84 +313,57 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         y_score = min(1.0, bottom_ratio * 1.2)  # 适当提高底部线段的权重
         
         # 线段长度评分 - 线越长分数越高
-        # 调整长度评分，更倾向于较长的线段
         length_ratio = length / (height * 0.3)
-        length_score = min(1.0, length_ratio * 1.2)  # 适当提高长线段的权重
+        length_score = min(1.0, length_ratio * 1.2)
         
-        # 位置评分 - 线段位于预期位置得分高
+        # 计算到图像中心的距离得分 - 更重视靠近垂直中线的线
         center_x = width / 2
-        expected_track_width = width * 0.4  # 普通轨道宽度估计，更窄以接近中心
-            
-        # 计算预期的线位置（基于图像中心和轨道宽度）
-        expected_x = center_x - expected_track_width * 0.5 if is_left else center_x + expected_track_width * 0.5
-        
-        # 计算中点与预期位置的偏差
-        x_distance = abs(mid_x - expected_x)
-        x_score = max(0, 1.0 - x_distance / (width * 0.25))
-        
-        # 计算到图像中心的距离得分 - 默认模式下更重视靠近中心的线
         distance_to_center = abs(mid_x - center_x)
-        center_proximity_score = max(0, 1.0 - distance_to_center / (width * 0.4))
+        # 使用更陡峭的衰减函数，使得距离中心越近的线得分越高
+        center_proximity_score = max(0, 1.0 - (distance_to_center / (width * 0.25)) ** 2)
         
-        # 计算底部点与预期位置的偏差
-        # 估计线延伸到底部的x坐标
+        # 计算底部点与中心的偏差
         bottom_x = x1
         if abs(y2 - y1) > 1:  # 非水平线
             t = (height - y1) / (y2 - y1)
             if t >= 0:  # 确保是向下延伸
                 bottom_x = x1 + t * (x2 - x1)
         
-        bottom_x_distance = abs(bottom_x - expected_x)
-        bottom_x_score = max(0, 1.0 - bottom_x_distance / (width * 0.25))
+        bottom_x_distance = abs(bottom_x - center_x)
+        bottom_x_score = max(0, 1.0 - (bottom_x_distance / (width * 0.25)) ** 2)
         
         # 斜率评分 - 轨道线应该有一定的倾斜度
-        # 判断是否几乎垂直
         if abs(slope) > 5:
-            # 几乎垂直的线，不太可能是轨道线
-            slope_score = 0.3  # 给予低分但不完全排除
+            slope_score = 0.3
         else:
-            # 期望的斜率 - 左右轨道线应该稍有内倾
-            # 左侧期望负斜率，右侧期望正斜率
-            ideal_slope_magnitude = 0.8  # 适当倾斜
+            ideal_slope_magnitude = 0.8
             ideal_slope = -ideal_slope_magnitude if is_left else ideal_slope_magnitude
             
-            # 检查斜率符号是否正确
             if (is_left and slope > 0) or (not is_left and slope < 0):
-                # 斜率符号不对，大幅降低评分
                 slope_sign_score = 0.3
             else:
                 slope_sign_score = 1.0
             
-            # 计算与理想斜率的接近度
             slope_diff = abs(slope - ideal_slope)
             slope_magnitude_score = max(0, 1.0 - slope_diff / 2.0)
-            
-            # 综合斜率符号和幅度得分
             slope_score = slope_sign_score * slope_magnitude_score
         
-        # 线段直线度评分 - 使用端点拟合的直线与原始线段的接近度
-        # 在这里我们已经假设线段是直线，所以直线度是100%
-        
-        # 线段在图像中的位置评分 - 轨道线应该大致垂直并且从底部延伸
         # 检查线段是否从底部区域开始
-        bottom_region_threshold = height * 0.7  # 底部30%区域
+        bottom_region_threshold = height * 0.7
         reaches_bottom = max(y1, y2) > bottom_region_threshold
         bottom_reach_score = 1.0 if reaches_bottom else 0.5
         
-        # 综合评分 - 调整权重
-        # 普通轨道模式下更关注中心接近性
+        # 综合评分 - 大幅提高中心接近性的权重
         final_score = (
-            y_score * 0.15 +                # 底部接近度
+            y_score * 0.1 +                 # 底部接近度
             length_score * 0.05 +           # 线段长度
-            x_score * 0.15 +                # 中点位置
-            center_proximity_score * 0.3 +  # 与中心的接近度 (新增)
+            center_proximity_score * 0.6 +  # 与中心的接近度 (权重提高)
             bottom_x_score * 0.15 +         # 底部点位置
-            slope_score * 0.1 +             # 斜率合适性
-            bottom_reach_score * 0.1        # 是否到达底部
+            slope_score * 0.05 +            # 斜率合适性
+            bottom_reach_score * 0.05       # 是否到达底部
         )
         
         return final_score
-    
     # 如果有多条线，评估左右线对是否平行
     if len(left_lines) > 0 and len(right_lines) > 0:
         # 计算最佳的左右线对
@@ -406,124 +374,40 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         # 先对左右线按照评分排序，只考虑评分较高的候选线（减少计算量）
         left_lines = sorted(left_lines, key=lambda line: score_line(line, True), reverse=True)
         right_lines = sorted(right_lines, key=lambda line: score_line(line, False), reverse=True)
-        
-        # 只考虑前几名的线段
-        max_candidates = min(5, len(left_lines), len(right_lines))
-        left_candidates = left_lines[:max_candidates]
-        right_candidates = right_lines[:max_candidates]
-        
-        for left_line in left_candidates:
-            left_score = score_line(left_line, True)
-            left_slope = left_line[3]
+        left_line = left_lines[0] if left_lines else None
+        right_line = right_lines[0] if right_lines else None
+        if observe:
+            debug(f"选择最佳线对，评分: {best_pair_score:.2f}", "线对")
             
-            for right_line in right_candidates:
-                right_score = score_line(right_line, False)
-                right_slope = right_line[3]
-                
-                # 计算两条线的斜率差异 - 平行线斜率应该相近但符号相反
-                # 对于接近垂直的线，使用符号相反但绝对值相近作为判断依据
-                if abs(left_slope) > 5 and abs(right_slope) > 5:
-                    # 几乎垂直的线，判断它们是否都几乎垂直
-                    slope_diff = abs(abs(left_slope) - abs(right_slope)) / max(abs(left_slope), abs(right_slope))
-                    parallel_score = max(0, 1.0 - slope_diff * 3.0)
-                else:
-                    # 非垂直线，检查它们是否平行且方向相反(一个正斜率，一个负斜率)
-                    if left_slope * right_slope < 0:  # 一正一负
-                        slope_diff = abs(abs(left_slope) - abs(right_slope)) / max(0.1, max(abs(left_slope), abs(right_slope)))
-                        parallel_score = max(0, 1.0 - slope_diff * 2.0)
-                    else:
-                        # 斜率符号相同，不太可能是轨道线对
-                        parallel_score = 0.0
-                
-                # 计算两条线的宽度是否合理
-                left_x = left_line[1]
-                right_x = right_line[1]
-                track_width = right_x - left_x
-                
-                # 检查宽度是否正常
-                if track_width <= 0:
-                    # 宽度为负，不合理
-                    width_score = 0.0
-                else:
-                    # 轨道宽度应该在合理范围内 - 调整范围更加精确
-                    expected_width = width * 0.4  # 普通轨道相对窄一些，更靠近中心
-                    allowed_deviation = width * 0.2  # 允许的偏差范围，更精确
-                    
-                    width_diff = abs(track_width - expected_width)
-                    width_score = max(0, 1.0 - width_diff / allowed_deviation)
-                
-                # 计算线段的垂直对称性 - 理想的轨道线应该大致以图像中心为对称轴
-                center_x = width / 2
-                left_dist_to_center = abs(center_x - left_x)
-                right_dist_to_center = abs(right_x - center_x)
-                
-                # 计算对称性得分，如果左右距离中心的距离相近，得分高
-                symmetry_diff = abs(left_dist_to_center - right_dist_to_center) / max(left_dist_to_center, right_dist_to_center)
-                symmetry_score = max(0, 1.0 - symmetry_diff)
-                
-                # 底部点距离评分 - 确保两条线底部的点在合理距离内
-                # 估计左右线段延伸到图像底部时的x坐标
-                left_x1, left_y1, left_x2, left_y2 = left_line[0]
-                right_x1, right_y1, right_x2, right_y2 = right_line[0]
-                
-                left_bottom_x = left_x1
-                if abs(left_y2 - left_y1) > 1:
-                    t = (height - left_y1) / (left_y2 - left_y1)
-                    left_bottom_x = left_x1 + t * (left_x2 - left_x1)
-                
-                right_bottom_x = right_x1
-                if abs(right_y2 - right_y1) > 1:
-                    t = (height - right_y1) / (right_y2 - right_y1)
-                    right_bottom_x = right_x1 + t * (right_x2 - right_x1)
-                
-                bottom_width = right_bottom_x - left_bottom_x
-                
-                if bottom_width <= 0:
-                    bottom_width_score = 0.0
-                else:
-                    bottom_width_diff = abs(bottom_width - expected_width)
-                    bottom_width_score = max(0, 1.0 - bottom_width_diff / allowed_deviation)
-                
-                # 综合评分 - 调整权重
-                # 更重视平行性和底部宽度
-                # 默认模式下，增加对中心接近性的权重
-                # 计算左右线到中心的距离
-                left_to_center = abs(left_x - center_x)
-                right_to_center = abs(right_x - center_x)
-                
-                # 标准化距离（与图像宽度相关）
-                left_center_ratio = left_to_center / (width * 0.5)
-                right_center_ratio = right_to_center / (width * 0.5)
-                
-                # 接近度得分 - 越接近中心分数越高
-                left_center_score = max(0, 1.0 - left_center_ratio)
-                right_center_score = max(0, 1.0 - right_center_ratio)
-                center_proximity_score = (left_center_score + right_center_score) / 2
-                
-                # 给予中心接近性更高的权重
-                pair_score = (left_score + right_score) * 0.25 + parallel_score * 0.2 + width_score * 0.15 + symmetry_score * 0.1 + bottom_width_score * 0.1 + center_proximity_score * 0.2
-                
-                if pair_score > best_pair_score:
-                    best_pair_score = pair_score
-                    best_left_line = left_line
-                    best_right_line = right_line
-        
-        # 如果找到了最佳对，则使用它们
-        if best_left_line is not None and best_right_line is not None and best_pair_score > 0.4:  # 要求最低评分
-            left_line = best_left_line
-            right_line = best_right_line
+            # 创建评分可视化图像
+            score_img = img.copy()
+            cv2.putText(score_img, "Line Scores Visualization", (10, 20), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
             
-            if observe:
-                debug(f"选择最佳线对，评分: {best_pair_score:.2f}", "线对")
-        else:
-            # 如果未找到合适的线对，则使用各自评分最高的线
-            left_lines = sorted(left_lines, key=lambda line: score_line(line, True), reverse=True)
-            right_lines = sorted(right_lines, key=lambda line: score_line(line, False), reverse=True)
-            left_line = left_lines[0]
-            right_line = right_lines[0]
+            # 显示左侧线的评分
+            for i, line_info in enumerate(left_lines):
+                line = line_info[0]
+                x1, y1, x2, y2 = line
+                score = score_line(line_info, True)
+                cv2.line(score_img, (x1, y1), (x2, y2), (255, 0, 0), 2)
+                mid_x = (x1 + x2) // 2
+                mid_y = (y1 + y2) // 2
+                cv2.putText(score_img, f"L{i+1}:{score:.2f}", (mid_x, mid_y), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
             
-            if observe:
-                debug("未找到合适的线对，使用各自评分最高的线", "线对")
+            # 显示右侧线的评分
+            for i, line_info in enumerate(right_lines):
+                line = line_info[0]
+                x1, y1, x2, y2 = line
+                score = score_line(line_info, False)
+                cv2.line(score_img, (x1, y1), (x2, y2), (0, 0, 255), 2)
+                mid_x = (x1 + x2) // 2
+                mid_y = (y1 + y2) // 2
+                cv2.putText(score_img, f"R{i+1}:{score:.2f}", (mid_x, mid_y), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1)
+            
+            cv2.imshow("线评分可视化", score_img)
+            cv2.waitKey(delay)
     else:
         # 如果只有单侧有线，使用评分最高的线
         left_lines = sorted(left_lines, key=lambda line: score_line(line, True), reverse=True)
