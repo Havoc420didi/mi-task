@@ -22,9 +22,8 @@ print("正在使用普通模式检测...")
 center_info, left_track_info, right_track_info = detect_dual_track_lines(
     image_path, 
     observe=True,  # 设置为True以查看处理过程和结果
-    delay=2000,    # 增加显示时间以便观察
+    delay=1000,    # 增加显示时间以便观察
     save_log=True,
-    stone_path_mode=False
 )
 
 if center_info:

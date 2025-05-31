@@ -3,9 +3,14 @@ import numpy as np
 import os
 import datetime
 
+from utils.base_line_handler import _merge_collinear_lines_iterative
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 
-def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, stone_path_mode=False):
+def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
+                            max_slope_threshold=2,
+                            min_slope_threshold=0.5,
+                            min_line_length=0.05,
+                            max_line_gap=40):
     """
     检测左右两条平行的黄色轨道线，优化后能够更准确处理各种路况
     
@@ -14,7 +19,11 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     observe: 是否输出中间状态信息和可视化结果，默认为False
     delay: 展示每个步骤的等待时间(毫秒)
     save_log: 是否保存日志和图像
-    stone_path_mode: 石板路模式，针对石板路上的黄线进行特殊处理
+
+    max_slope_threshold: 最大斜率阈值
+    min_slope_threshold: 最小斜率阈值
+    min_line_length: 最小线段长度
+    max_line_gap: 最大线段间距
     
     返回:
     tuple: (中心线信息, 左轨迹线信息, 右轨迹线信息)
@@ -44,57 +53,24 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     # 转换到HSV颜色空间以便更容易提取黄色
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     
-    # 根据是否为石板路模式选择不同的参数
-    if stone_path_mode:
-        # 石板路上的黄线通常对比度更低，需要更宽松的颜色范围
-        lower_yellow = np.array([8, 50, 50])  # 更宽松的黄色下限
-        upper_yellow = np.array([45, 255, 255])  # 更宽松的黄色上限
-    else:
-        # 标准黄色的HSV范围
-        lower_yellow = np.array([15, 80, 80])
-        upper_yellow = np.array([35, 255, 255])
+    # 标准黄色的HSV范围
+    lower_yellow = np.array([15, 80, 80])
+    upper_yellow = np.array([35, 255, 255])
     
     # 创建黄色的掩码
     mask = cv2.inRange(hsv, lower_yellow, upper_yellow)
     
-    # 应用对比度增强
-    if stone_path_mode:
-        # 在处理掩码前先对原图像进行预处理
-        # 对原图进行自适应直方图均衡化增强对比度
-        lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
-        l, a, b = cv2.split(lab)
-        clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
-        l = clahe.apply(l)
-        lab = cv2.merge((l, a, b))
-        enhanced_img = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
-        
-        # 用增强后的图像重新检测黄色
-        enhanced_hsv = cv2.cvtColor(enhanced_img, cv2.COLOR_BGR2HSV)
-        enhanced_mask = cv2.inRange(enhanced_hsv, lower_yellow, upper_yellow)
-        
-        # 组合原始掩码和增强掩码
-        mask = cv2.bitwise_or(mask, enhanced_mask)
-        
-        if observe:
-            debug("增强对比度和颜色检测", "处理")
-            cv2.imshow("增强对比度", enhanced_img)
-            cv2.imshow("增强后的黄色掩码", enhanced_mask)
-            cv2.waitKey(delay)
-    
-    # 形态学操作以改善掩码
-    if stone_path_mode:
-        # 石板路上的线条可能更细更断续，使用更大的膨胀核和更多的迭代次数
-        kernel = np.ones((7, 7), np.uint8)
-        mask = cv2.dilate(mask, kernel, iterations=2)
-        mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)
-    else:
-        kernel = np.ones((5, 5), np.uint8)
-        mask = cv2.dilate(mask, kernel, iterations=1)
-        mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)
+    kernel = np.ones((5, 5), np.uint8)
+    mask = cv2.dilate(mask, kernel, iterations=1)
+    mask = cv2.erode(mask, np.ones((3, 3), np.uint8), iterations=1)
     
     if observe:
         debug("步骤1: 创建黄色掩码", "处理")
-        cv2.imshow("黄色掩码", mask)
+        mask_display = cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)
+        cv2.putText(mask_display, "Step 1: Yellow Mask", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(mask_display, f"Lower: {lower_yellow}", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.putText(mask_display, f"Upper: {upper_yellow}", (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("黄色掩码", mask_display)
         cv2.waitKey(delay)
     
     # 裁剪底部区域重点关注近处的黄线
@@ -103,28 +79,26 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     
     if observe:
         debug("步骤1.5: 底部区域掩码", "处理")
-        cv2.imshow("底部区域掩码", bottom_roi)
+        bottom_roi_display = cv2.cvtColor(bottom_roi, cv2.COLOR_GRAY2BGR)
+        cv2.putText(bottom_roi_display, "Step 1.5: Bottom ROI", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(bottom_roi_display, f"ROI Height: {bottom_roi_height}px ({bottom_roi_height/height*100:.0f}%)", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("底部区域掩码", bottom_roi_display)
         cv2.waitKey(delay)
     
-    # 边缘检测 - 针对石板路调整参数
-    if stone_path_mode:
-        edges = cv2.Canny(mask, 20, 100, apertureSize=3)  # 进一步降低阈值以捕捉更弱的边缘
-    else:
-        edges = cv2.Canny(mask, 50, 150, apertureSize=3)
+    # INFO 边缘检测
+    edges = cv2.Canny(mask, 50, 150, apertureSize=3)
     
     if observe:
         debug("步骤2: 边缘检测", "处理")
-        cv2.imshow("边缘检测", edges)
+        edges_display = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        cv2.putText(edges_display, "Step 2: Edge Detection (Canny)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(edges_display, "Thresholds: (50, 150)", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("边缘检测", edges_display)
         cv2.waitKey(delay)
     
-    # 霍夫变换检测直线 - 根据是否为石板路调整参数
-    if stone_path_mode:
-        # 石板路上的线段可能更短更断续，使用更宽松的参数
-        lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=15, 
-                               minLineLength=width*0.02, maxLineGap=60)
-    else:
-        lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=25, 
-                               minLineLength=width*0.05, maxLineGap=40)
+    # INFO 霍夫变换检测直线
+    lines = cv2.HoughLinesP(edges, 1, np.pi/180, threshold=25, 
+                               minLineLength=width*min_line_length, maxLineGap=max_line_gap)
     
     if lines is None or len(lines) == 0:
         error("未检测到直线", "失败")
@@ -133,6 +107,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     if observe:
         debug(f"步骤3: 检测到 {len(lines)} 条直线", "处理")
         lines_img = img.copy()
+        cv2.putText(lines_img, "Step 3: Hough Lines", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        cv2.putText(lines_img, f"Th:25, MinLen:{width*0.05:.1f}, MaxGap:{max_line_gap}", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 0, 255), 1)
         for line in lines:
             x1, y1, x2, y2 = line[0]
             cv2.line(lines_img, (x1, y1), (x2, y2), (0, 255, 0), 2)
@@ -154,11 +130,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         else:
             slope = (y2 - y1) / (x2 - x1)
         
-        # 根据是否为石板路调整斜率阈值
-        min_slope_threshold = 0.4 if stone_path_mode else 0.75
-        
         # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
-        if abs(slope) > min_slope_threshold:
+        if max_slope_threshold > abs(slope) > min_slope_threshold:
             line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
             # 计算线的中点x坐标
             mid_x = (x1 + x2) / 2
@@ -167,30 +140,15 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
             # 保存线段、其坐标、斜率和长度
             vertical_lines.append((line[0], mid_x, mid_y, slope, line_length))
     
+    # vertical_lines = _merge_collinear_lines_iterative(vertical_lines,
+    #                                                    min_initial_len=5.0,
+    #                                                    max_angle_diff_deg=10.0,
+    #                                                    max_ep_gap_abs=max_line_gap / 2.0,
+    #                                                    max_ep_gap_factor=0.25,
+    #                                                    max_p_dist_abs=max_line_gap / 4.0,
+    #                                                    max_p_dist_factor=0.1)
+
     if len(vertical_lines) < 2:
-        # 石板路模式下，尝试放宽斜率条件重新筛选线段
-        if stone_path_mode:
-            vertical_lines = []
-            for line in lines:
-                x1, y1, x2, y2 = line[0]
-                
-                # 仍然优先选择图像底部的线
-                if y1 < height * 0.6 and y2 < height * 0.6:
-                    continue  # 忽略上部分的线
-                
-                # 计算斜率 (避免除零错误)
-                if abs(x2 - x1) < 5:  # 几乎垂直的线
-                    slope = 100
-                else:
-                    slope = (y2 - y1) / (x2 - x1)
-                
-                # 使用更宽松的斜率阈值
-                if abs(slope) > 0.2:  # 进一步放宽斜率阈值
-                    line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
-                    mid_x = (x1 + x2) / 2
-                    mid_y = (y1 + y2) / 2
-                    vertical_lines.append((line[0], mid_x, mid_y, slope, line_length))
-                    
         if len(vertical_lines) < 2:
             error("未检测到足够的垂直线", "失败")
             return None, None, None
@@ -198,6 +156,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     if observe:
         debug(f"步骤4: 找到 {len(vertical_lines)} 条垂直线", "处理")
         v_lines_img = img.copy()
+        cv2.putText(v_lines_img, "Step 4: Vertical Lines Filtered", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        cv2.putText(v_lines_img, f"Min Slope Abs: {min_slope_threshold:.2f}", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 0, 255), 1)
         for line_info in vertical_lines:
             line, _, _, slope, _ = line_info
             x1, y1, x2, y2 = line
@@ -210,76 +170,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     
     # 优先选择更接近图像底部的线 - 根据y坐标均值排序
     vertical_lines.sort(key=lambda x: x[2], reverse=True)  # 按mid_y从大到小排序
-    
-    # 石板路模式下，可能需要处理断续的线段或合并相近的线段
-    if stone_path_mode and len(vertical_lines) >= 3:
-        # 尝试合并相近的线段
-        merged_lines = []
-        processed = [False] * len(vertical_lines)
-        
-        for i in range(len(vertical_lines)):
-            if processed[i]:
-                continue
-                
-            current_line = vertical_lines[i]
-            _, current_mid_x, current_mid_y, current_slope, current_length = current_line
-            
-            # 查找相近的线段
-            similar_lines = [current_line]
-            processed[i] = True
-            
-            for j in range(i+1, len(vertical_lines)):
-                if processed[j]:
-                    continue
-                    
-                candidate_line = vertical_lines[j]
-                _, candidate_mid_x, candidate_mid_y, candidate_slope, candidate_length = candidate_line
-                
-                # 如果x坐标接近且斜率相似，认为是同一条线的不同部分
-                x_diff = abs(current_mid_x - candidate_mid_x)
-                slope_diff = abs(current_slope - candidate_slope)
-                y_diff = abs(current_mid_y - candidate_mid_y)
-                
-                # 放宽相似线段的判断条件
-                if ((x_diff < width * 0.08 and slope_diff < 0.4) or   # 更宽松的x差异和斜率差异
-                   (x_diff < width * 0.05 and y_diff < height * 0.2)):  # 或者x和y都比较接近
-                    similar_lines.append(candidate_line)
-                    processed[j] = True
-            
-            # 如果找到多条相近的线，合并它们
-            if len(similar_lines) > 1:
-                # 按线长度加权合并
-                total_weight = sum(line[4] for line in similar_lines)
-                merged_x1 = sum(line[0][0] * line[4] for line in similar_lines) / total_weight
-                merged_y1 = sum(line[0][1] * line[4] for line in similar_lines) / total_weight
-                merged_x2 = sum(line[0][2] * line[4] for line in similar_lines) / total_weight
-                merged_y2 = sum(line[0][3] * line[4] for line in similar_lines) / total_weight
-                
-                merged_line = (np.array([int(merged_x1), int(merged_y1), 
-                                        int(merged_x2), int(merged_y2)]), 
-                              (merged_x1 + merged_x2) / 2, 
-                              (merged_y1 + merged_y2) / 2,
-                              (merged_y2 - merged_y1) / (merged_x2 - merged_x1 + 1e-6),
-                              np.sqrt((merged_x2-merged_x1)**2 + (merged_y2-merged_y1)**2))
-                
-                merged_lines.append(merged_line)
-            else:
-                merged_lines.append(current_line)
-        
-        vertical_lines = merged_lines
-        
-        if observe:
-            debug(f"步骤4.5: 合并后找到 {len(vertical_lines)} 条垂直线", "处理")
-            merged_img = img.copy()
-            for line_info in vertical_lines:
-                line, _, _, slope, _ = line_info
-                x1, y1, x2, y2 = line
-                cv2.line(merged_img, (int(x1), int(y1)), (int(x2), int(y2)), (255, 0, 255), 2)
-                # 显示斜率
-                cv2.putText(merged_img, f"{slope:.2f}", (int((x1+x2)//2), int((y1+y2)//2)), 
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
-            cv2.imshow("合并后的垂直线", merged_img)
-            cv2.waitKey(delay)
     
     # 按x坐标将线分为左右两组
     left_lines = [line for line in vertical_lines if line[1] < center_x]
@@ -301,10 +191,40 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     if observe:
         debug(f"左侧候选线数量: {len(left_lines)}, 右侧候选线数量: {len(right_lines)}", "线候选")
         
+        # 创建左右线可视化图像
+        left_right_img = img.copy()
+        cv2.putText(left_right_img, "Left and Right Candidate Lines", (10, 20), 
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        
+        # 绘制左侧候选线（蓝色）
+        for line_info in left_lines:
+            line = line_info[0]
+            x1, y1, x2, y2 = line
+            cv2.line(left_right_img, (x1, y1), (x2, y2), (255, 0, 0), 2)
+            # 显示斜率
+            mid_x = (x1 + x2) // 2
+            mid_y = (y1 + y2) // 2
+            cv2.putText(left_right_img, f"L:{line_info[3]:.2f}", (mid_x, mid_y), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
+        
+        # 绘制右侧候选线（红色）
+        for line_info in right_lines:
+            line = line_info[0]
+            x1, y1, x2, y2 = line
+            cv2.line(left_right_img, (x1, y1), (x2, y2), (0, 0, 255), 2)
+            # 显示斜率
+            mid_x = (x1 + x2) // 2
+            mid_y = (y1 + y2) // 2
+            cv2.putText(left_right_img, f"R:{line_info[3]:.2f}", (mid_x, mid_y), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 1)
+        
+        cv2.imshow("左右候选线", left_right_img)
+        cv2.waitKey(delay)
+        
     # 优化说明：在默认模式下，评分函数和线对选择都优先考虑更靠近图像中心的线段
     # 这有助于减少对图像边缘可能出现的干扰线的选择，提高轨道线检测的准确性
     
-    # 改进的评分函数 - 同时考虑斜率、位置、长度和在图像中的位置
+    # INFO 改进的评分函数 - 同时考虑斜率、位置、长度和在图像中的位置
     def score_line(line_info, is_left):
         _, mid_x, mid_y, slope, length = line_info
         line_points = line_info[0]  # 获取线段的端点坐标
@@ -325,14 +245,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         length_score = min(1.0, length_ratio * 1.2)  # 适当提高长线段的权重
         
         # 位置评分 - 线段位于预期位置得分高
-        # 根据是否为石板路模式调整预期位置
         center_x = width / 2
-        if stone_path_mode:
-            # 石板路上的轨道宽度可能不同
-            expected_track_width = width * 0.5  # 石板路轨道宽度估计
-        else:
-            # 普通轨道的期望位置 - 默认模式下更靠近中心
-            expected_track_width = width * 0.4  # 普通轨道宽度估计，更窄以接近中心
+        expected_track_width = width * 0.4  # 普通轨道宽度估计，更窄以接近中心
             
         # 计算预期的线位置（基于图像中心和轨道宽度）
         expected_x = center_x - expected_track_width * 0.5 if is_left else center_x + expected_track_width * 0.5
@@ -391,27 +305,16 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         bottom_reach_score = 1.0 if reaches_bottom else 0.5
         
         # 综合评分 - 调整权重
-        if stone_path_mode:
-            # 石板路模式下更关注位置和底部接近程度
-            final_score = (
-                y_score * 0.25 +                # 底部接近度
-                length_score * 0.15 +           # 线段长度
-                x_score * 0.15 +                # 中点位置
-                bottom_x_score * 0.2 +          # 底部点位置
-                slope_score * 0.15 +            # 斜率合适性
-                bottom_reach_score * 0.1        # 是否到达底部
-            )
-        else:
-            # 普通轨道模式下更关注中心接近性
-            final_score = (
-                y_score * 0.15 +                # 底部接近度
-                length_score * 0.15 +           # 线段长度
-                x_score * 0.15 +                # 中点位置
-                center_proximity_score * 0.2 +  # 与中心的接近度 (新增)
-                bottom_x_score * 0.15 +         # 底部点位置
-                slope_score * 0.1 +             # 斜率合适性
-                bottom_reach_score * 0.1        # 是否到达底部
-            )
+        # 普通轨道模式下更关注中心接近性
+        final_score = (
+            y_score * 0.15 +                # 底部接近度
+            length_score * 0.05 +           # 线段长度
+            x_score * 0.15 +                # 中点位置
+            center_proximity_score * 0.3 +  # 与中心的接近度 (新增)
+            bottom_x_score * 0.15 +         # 底部点位置
+            slope_score * 0.1 +             # 斜率合适性
+            bottom_reach_score * 0.1        # 是否到达底部
+        )
         
         return final_score
     
@@ -465,12 +368,8 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
                     width_score = 0.0
                 else:
                     # 轨道宽度应该在合理范围内 - 调整范围更加精确
-                    if stone_path_mode:
-                        expected_width = width * 0.5  # 石板路可能更宽一些
-                        allowed_deviation = width * 0.3  # 允许的偏差范围
-                    else:
-                        expected_width = width * 0.4  # 普通轨道相对窄一些，更靠近中心
-                        allowed_deviation = width * 0.2  # 允许的偏差范围，更精确
+                    expected_width = width * 0.4  # 普通轨道相对窄一些，更靠近中心
+                    allowed_deviation = width * 0.2  # 允许的偏差范围，更精确
                     
                     width_diff = abs(track_width - expected_width)
                     width_score = max(0, 1.0 - width_diff / allowed_deviation)
@@ -509,25 +408,22 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
                 
                 # 综合评分 - 调整权重
                 # 更重视平行性和底部宽度
-                if stone_path_mode:
-                    pair_score = (left_score + right_score) * 0.3 + parallel_score * 0.25 + width_score * 0.2 + symmetry_score * 0.1 + bottom_width_score * 0.15
-                else:
-                    # 默认模式下，增加对中心接近性的权重
-                    # 计算左右线到中心的距离
-                    left_to_center = abs(left_x - center_x)
-                    right_to_center = abs(right_x - center_x)
-                    
-                    # 标准化距离（与图像宽度相关）
-                    left_center_ratio = left_to_center / (width * 0.5)
-                    right_center_ratio = right_to_center / (width * 0.5)
-                    
-                    # 接近度得分 - 越接近中心分数越高
-                    left_center_score = max(0, 1.0 - left_center_ratio)
-                    right_center_score = max(0, 1.0 - right_center_ratio)
-                    center_proximity_score = (left_center_score + right_center_score) / 2
-                    
-                    # 给予中心接近性更高的权重
-                    pair_score = (left_score + right_score) * 0.25 + parallel_score * 0.2 + width_score * 0.15 + symmetry_score * 0.1 + bottom_width_score * 0.1 + center_proximity_score * 0.2
+                # 默认模式下，增加对中心接近性的权重
+                # 计算左右线到中心的距离
+                left_to_center = abs(left_x - center_x)
+                right_to_center = abs(right_x - center_x)
+                
+                # 标准化距离（与图像宽度相关）
+                left_center_ratio = left_to_center / (width * 0.5)
+                right_center_ratio = right_to_center / (width * 0.5)
+                
+                # 接近度得分 - 越接近中心分数越高
+                left_center_score = max(0, 1.0 - left_center_ratio)
+                right_center_score = max(0, 1.0 - right_center_ratio)
+                center_proximity_score = (left_center_score + right_center_score) / 2
+                
+                # 给予中心接近性更高的权重
+                pair_score = (left_score + right_score) * 0.25 + parallel_score * 0.2 + width_score * 0.15 + symmetry_score * 0.1 + bottom_width_score * 0.1 + center_proximity_score * 0.2
                 
                 if pair_score > best_pair_score:
                     best_pair_score = pair_score
@@ -574,6 +470,26 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
     if right_y1 > right_y2:
         right_x1, right_x2 = right_x2, right_x1
         right_y1, right_y2 = right_y2, right_y1
+    
+    
+    # 尝试延长线段到图像底部，处理被石板路部分遮挡的情况
+    left_extended_y2 = height
+    if abs(left_x2 - left_x1) < 5:  # 几乎垂直
+        left_extended_x2 = left_x2
+    else:
+        left_slope = (left_y2 - left_y1) / (left_x2 - left_x1)
+        left_extended_x2 = left_x1 + (left_extended_y2 - left_y1) / left_slope
+    
+    right_extended_y2 = height
+    if abs(right_x2 - right_x1) < 5:  # 几乎垂直
+        right_extended_x2 = right_x2
+    else:
+        right_slope = (right_y2 - right_y1) / (right_x2 - right_x1)
+        right_extended_x2 = right_x1 + (right_extended_y2 - right_y1) / right_slope
+    
+    # 更新线段端点为延长后的坐标
+    left_x2, left_y2 = int(left_extended_x2), left_extended_y2
+    right_x2, right_y2 = int(right_extended_x2), right_extended_y2
     
     # 尝试延长线段到图像底部，处理被石板路部分遮挡的情况
     left_extended_y2 = height
@@ -893,11 +809,16 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         # 显示偏差信息
         cv2.putText(result_img, f"Deviation: {deviation:.1f}px", (10, 30), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.putText(result_img, "Final Result", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+        if 'best_pair_score' in locals() and best_pair_score != -1:
+            cv2.putText(result_img, f"Pair Score: {best_pair_score:.2f}", (10, 85), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+            current_y_offset = 105
+        else:
+            current_y_offset = 85
         
-        # 显示是否为石板路模式
-        if stone_path_mode:
-            cv2.putText(result_img, "Stone Path Mode", (10, 60), 
-                        cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+        cv2.putText(result_img, f"L-Slope: {left_line[3]:.2f}, R-Slope: {right_line[3]:.2f}", (10, current_y_offset), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+        current_y_offset += 20
+        cv2.putText(result_img, f"Track Width: {right_line[1] - left_line[1]:.1f}px", (10, current_y_offset), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
         
         if observe:
             cv2.imshow("轨迹线检测结果", result_img)
@@ -929,7 +850,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
             "right_track_mid_x": float(right_line[1]),
             "track_width": float(right_line[1] - left_line[1]),
             "center_slope": float(center_slope),
-            "stone_path_mode": stone_path_mode
         }
         info(f"双轨迹线检测结果: {log_info}", "日志")
     
@@ -952,7 +872,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True, sto
         "slope": float(center_slope),
         "is_vertical": abs(center_slope) > 5.0,  # 判断是否接近垂直
         "track_width": float(right_line[1] - left_line[1]),  # 两轨迹线之间的距离
-        "stone_path_mode": stone_path_mode  # 记录是否使用了石板路模式
     }
     
     return center_info, left_track_info, right_track_info
@@ -1013,7 +932,11 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     
     if observe:
         debug("步骤1: 创建黄色掩码", "处理")
-        cv2.imshow("黄色掩码", combined_mask)
+        mask_display = cv2.cvtColor(combined_mask, cv2.COLOR_GRAY2BGR)
+        cv2.putText(mask_display, "Step 1: Yellow Mask (Center Based)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(mask_display, f"Lower: {lower_yellow} + Darker Var.", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.putText(mask_display, f"Upper: {upper_yellow} + Darker Var.", (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("黄色掩码", mask_display)
         cv2.waitKey(delay)
     
     # 裁剪底部区域重点关注近处的黄线
@@ -1022,7 +945,10 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     
     if observe:
         debug("步骤1.5: 底部区域掩码", "处理")
-        cv2.imshow("底部区域掩码", bottom_roi)
+        bottom_roi_display = cv2.cvtColor(bottom_roi, cv2.COLOR_GRAY2BGR)
+        cv2.putText(bottom_roi_display, "Step 1.5: Bottom ROI (Center Based)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(bottom_roi_display, f"ROI Height: {bottom_roi_height}px ({bottom_roi_height/height*100:.0f}%)", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("底部区域掩码", bottom_roi_display)
         cv2.waitKey(delay)
     
     # 边缘检测
@@ -1030,7 +956,10 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     
     if observe:
         debug("步骤2: 边缘检测", "处理")
-        cv2.imshow("边缘检测", edges)
+        edges_display = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        cv2.putText(edges_display, "Step 2: Edge Detection (Canny - Center Based)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(edges_display, "Thresholds: (50, 150)", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1)
+        cv2.imshow("边缘检测", edges_display)
         cv2.waitKey(delay)
     
     # 霍夫变换检测直线
@@ -1038,18 +967,9 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
                            minLineLength=width*0.05, maxLineGap=40)
     
     if lines is None or len(lines) == 0:
-        error("未检测到直线", "失败")
+        error("未检测到直线 (或合并后无直线 - Center Based)", "失败")
         return None, None, None
-    
-    if observe:
-        debug(f"步骤3: 检测到 {len(lines)} 条直线", "处理")
-        lines_img = img.copy()
-        for line in lines:
-            x1, y1, x2, y2 = line[0]
-            cv2.line(lines_img, (x1, y1), (x2, y2), (0, 255, 0), 2)
-        cv2.imshow("检测到的直线", lines_img)
-        cv2.waitKey(delay)
-    
+
     # 筛选近似垂直的线
     vertical_lines = []
     for line in lines:
@@ -1065,7 +985,7 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
         else:
             slope = (y2 - y1) / (x2 - x1)
         
-        # 筛选接近垂直的线 (斜率较大)
+        # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
         if abs(slope) > 0.5:  # 降低斜率阈值以捕获更多候选线
             line_length = np.sqrt((x2-x1)**2 + (y2-y1)**2)
             # 计算线的中点x坐标
@@ -1081,18 +1001,41 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     
     if observe:
         debug(f"步骤4: 找到 {len(vertical_lines)} 条垂直线", "处理")
-        v_lines_img = img.copy()
+        v_lines_img_display = img.copy()
+        cv2.putText(v_lines_img_display, "Step 4: Vertical Lines Filtered (Center Based)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        cv2.putText(v_lines_img_display, "Min Slope Abs: 0.50", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 0, 255), 1) # Slope threshold is 0.5 here
         for line_info in vertical_lines:
             line, _, _, slope, _ = line_info
             x1, y1, x2, y2 = line
-            cv2.line(v_lines_img, (x1, y1), (x2, y2), (0, 255, 255), 2)
+            cv2.line(v_lines_img_display, (x1, y1), (x2, y2), (0, 255, 255), 2)
             # 显示斜率
-            cv2.putText(v_lines_img, f"{slope:.2f}", ((x1+x2)//2, (y1+y2)//2), 
+            cv2.putText(v_lines_img_display, f"{slope:.2f}", ((x1+x2)//2, (y1+y2)//2), 
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
-        cv2.imshow("垂直线", v_lines_img)
+        cv2.imshow("垂直线", v_lines_img_display)
         cv2.waitKey(delay)
     
-    # 评分函数 - 用于找到最可能的中心线
+    debug(f"步骤2.5 (Center Based): 初始检测到 {len(vertical_lines)} 条垂直线，尝试合并", "处理")
+        
+    # 合并参数设置 (可以根据需要调整，这里使用与 detect_dual_track_lines 类似的设置)
+    # 注意：这里的 max_line_gap 是 HoughLinesP 本身的参数，不是函数参数
+    # 如果需要独立于 detect_dual_track_lines 中的 max_line_gap，需要单独定义或传递
+    current_max_line_gap = 40 # 来自 HoughLinesP
+    min_len_for_merge_cb = 5.0
+    angle_thresh_deg_cb = 10.0
+    ep_gap_abs_cb = current_max_line_gap / 2.0 
+    ep_gap_factor_cb = 0.25
+    p_dist_abs_cb = current_max_line_gap / 4.0
+    p_dist_factor_cb = 0.1
+
+    # vertical_lines = _merge_collinear_lines_iterative(vertical_lines,
+    #                                             min_initial_len=min_len_for_merge_cb,
+    #                                             max_angle_diff_deg=angle_thresh_deg_cb,
+    #                                             max_ep_gap_abs=ep_gap_abs_cb, 
+    #                                             max_ep_gap_factor=ep_gap_factor_cb,
+    #                                             max_p_dist_abs=p_dist_abs_cb,
+    #                                             max_p_dist_factor=p_dist_factor_cb)
+
+    # INFO 评分函数 - 用于找到最可能的中心线
     def score_center_line(line_info):
         _, mid_x, mid_y, slope, length = line_info
         
@@ -1129,6 +1072,20 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     
     # 找到可能的中心线
     center_candidates = sorted(vertical_lines, key=score_center_line, reverse=True)
+
+    if observe:
+        debug(f"步骤3.5: 找到 {len(center_candidates)} 条可能的中心线", "处理")
+        center_candidates_img_display = img.copy()
+        cv2.putText(center_candidates_img_display, "Step 3: Center Candidates (Center Based)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+        for line_info in center_candidates:
+            line, _, _, slope, _ = line_info
+            x1, y1, x2, y2 = line
+            cv2.line(center_candidates_img_display, (x1, y1), (x2, y2), (0, 255, 255), 2)
+            # 显示斜率
+            cv2.putText(center_candidates_img_display, f"{slope:.2f}", ((x1+x2)//2, (y1+y2)//2), 
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 1)
+        cv2.imshow("可能的中心线", center_candidates_img_display)
+        cv2.waitKey(delay)
     
     # 如果有足够的候选线，取前3个进行评估
     if len(center_candidates) >= 3:
@@ -1345,7 +1302,7 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
     bottom_center_x = max(0, min(width - 1, bottom_center_x))
     deviation = bottom_center_x - center_x
     
-    # 创建结果图像
+    # INFO 创建结果图像
     result_img = None
     if observe or save_log:
         result_img = img.copy()
@@ -1368,6 +1325,18 @@ def detect_center_based_dual_track_lines(image, observe=False, delay=1000, save_
         # 显示偏差信息
         cv2.putText(result_img, f"Deviation: {deviation:.1f}px", (10, 30), 
                     cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.putText(result_img, "Final Result (Center Based)", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+        if 'best_score' in locals() and best_score != -1:
+             cv2.putText(result_img, f"Pair Score: {best_score:.2f}", (10, 85), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+             current_y_offset = 105
+        else:
+            current_y_offset = 85
+
+        cv2.putText(result_img, f"Center Slope: {center_slope:.2f}", (10, current_y_offset), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+        current_y_offset += 20
+        cv2.putText(result_img, f"L-Slope: {left_line[3]:.2f}, R-Slope: {right_line[3]:.2f}", (10, current_y_offset), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
+        current_y_offset += 20
+        cv2.putText(result_img, f"Track Width: {right_line[1] - left_line[1]:.1f}px", (10, current_y_offset), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
         
         if observe:
             cv2.imshow("改进的中心线检测结果", result_img)
@@ -1446,7 +1415,7 @@ def auto_detect_dual_track_lines(image, observe=False, delay=1000, save_log=True
         result = detect_center_based_dual_track_lines(image, observe, delay, save_log)
     else:
         info("使用传统检测方法", "检测")
-        result = detect_dual_track_lines(image, observe, delay, save_log, stone_path_mode=False)
+        result = detect_dual_track_lines(image, observe, delay, save_log)
     
     # 检查结果是否成功
     if result[0] is not None:
