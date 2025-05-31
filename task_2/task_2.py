@@ -118,7 +118,7 @@ class AsyncArrowDetector:
 def run_task_2(ctrl, msg, xy_flag=False):
     # 微调 xy 和角度
     go_to_xy_v2(ctrl, msg, 0.9, 0.25, speed=0.5, observe=True)
-    turn_degree(ctrl, msg, 0.8, absolute=True)
+    turn_degree_v2(ctrl, msg, 0.8, absolute=True)
 
     print('角度为',ctrl.odo_msg.rpy[2])
     #获取微调角度

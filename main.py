@@ -50,14 +50,14 @@ def main():
         Ctrl.base_msg.stand_up()
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
 
-        # # time.sleep(100) # TEST,
-        run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
+        # time.sleep(100) # TEST,
+        # run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
 
-        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
-        # arrow_direction = 'right' # TEST
+        # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        arrow_direction = 'right' # TEST
 
-        info(f"识别到箭头方向: {arrow_direction}", "info")
-        run_task_2_5(Ctrl, msg, direction=arrow_direction)
+        # info(f"识别到箭头方向: {arrow_direction}", "info")
+        # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':
             run_task_4(Ctrl, msg)
