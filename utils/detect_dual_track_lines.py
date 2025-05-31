@@ -72,7 +72,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         cv2.waitKey(delay)
     
     # 裁剪底部区域重点关注近处的黄线
-    bottom_roi_height = int(height * 0.6)  # 增加关注区域到图像底部60%
+    bottom_roi_height = int(height * 0.4)  # 增加关注区域到图像底部60%
     bottom_roi = mask[height-bottom_roi_height:, :]
     
     if observe:

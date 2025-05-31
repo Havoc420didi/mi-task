@@ -508,7 +508,7 @@ def run_task_3(ctrl, msg):
     # pass_up_down(ctrl, msg)
 
     turn_degree_v2(ctrl, msg, 90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, stone_path_mode=False)
+    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
 
     return
 
