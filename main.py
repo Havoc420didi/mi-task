@@ -71,7 +71,7 @@ def main():
         else:
             run_task_4_back(Ctrl, msg)
 
-        run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
+        # run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 
         # run_task_2_back(Ctrl, msg)
 
