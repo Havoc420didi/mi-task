@@ -14,11 +14,10 @@ observe = True
 
 def run_task_2_5(Ctrl, msg, direction='left'):
     section('任务2.5：预备进入任务3', "启动")
-
     go_straight(Ctrl, msg, distance=-0.1, speed=0.5, observe=observe)
 
     # TEST
-    turn_degree(Ctrl, msg, 90, absolute=observe)
+    turn_degree_v2(Ctrl, msg, 90, absolute=observe)
 
     section('任务2.5-1：第一次旋转', "移动")
 
@@ -29,6 +28,7 @@ def run_task_2_5(Ctrl, msg, direction='left'):
         target_distance=0.2,
         detect_func_version=3,
         observe=observe,
+        no_end_reset=True,
     )
 
     go_straight(Ctrl, msg, distance=0.2, speed=0.5, observe=observe)
