@@ -49,14 +49,19 @@ def run_task_4_back(ctrl, msg):
         image_processor: 可选的图像处理器实例
     """
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=30, observe=False)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
+
+    go_straight(ctrl, msg, distance=2, speed=1, observe=True)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
 
     # 向右移动0.5秒
     section('任务4-回程：向右移动', "移动")
-    # go_lateral(ctrl, msg, distance=-0.3, speed=0.1, observe=True)  # DEBUG
+    go_lateral(ctrl, msg, distance=-0.1, speed=0.1, observe=True)  # DEBUG
+
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
 
     section('任务4-1：移动直到灰色天空比例低于阈值', "天空检测")
-    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.5)
+    go_straight_until_sky_ratio_below(ctrl, msg, sky_ratio_threshold=0.35, speed=0.2)
 
     section('任务4-2：通过栏杆', "移动")
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)

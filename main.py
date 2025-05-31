@@ -31,6 +31,7 @@ from task_test.task_left_line import run_task_test
 from task_5.task_5 import run_task_5
 
 from base_move.turn_degree import turn_degree, turn_degree_v2
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 
 from utils.log_helper import info
 
@@ -47,7 +48,7 @@ def main():
         Ctrl.base_msg.stand_up()
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
-        # time.sleep(100) # TEST,
+        # time.sleep(100) # TEST
         # run_task_1(Ctrl, msg)
 
         # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
@@ -56,12 +57,13 @@ def main():
         # info(f"识别到箭头方向: {arrow_direction}", "info")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        if arrow_direction == 'left':
-            run_task_4(Ctrl, msg)
-        else:
-            run_task_3(Ctrl, msg)
+        # if arrow_direction == 'left':
+        #     run_task_4(Ctrl, msg)
+        # else:
+        #     run_task_3(Ctrl, msg)
 
         turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
+        center_on_dual_tracks(Ctrl, msg, max_deviation=10.0, observe=False)
         run_task_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':

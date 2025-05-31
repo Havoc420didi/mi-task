@@ -216,7 +216,6 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
     
     # 最大移动距离为8米
     max_distance = 2
-    
     # 开始移动并扫描二维码
     go_success, res = go_straight_with_qrcode(ctrl, msg, distance=max_distance, speed=1, observe=observe)
     
@@ -231,7 +230,7 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
         error("未能成功到达横线前指定距离", "失败")
 
     section('任务5-2：移动到卸货点', "移动")
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
     if direction == 'right' and res['qr_result'] == 'B-2' or direction == 'left' and res['qr_result'] == 'B-1':
         # 直走
         move_to_hori_line(ctrl, msg, target_distance=1.4, observe=observe, detect_func_version=4)

@@ -184,7 +184,7 @@ def pass_up_down(ctrl, msg):
 
     section('任务3-2：x = 2', "开始")
     turn_degree_v2(ctrl, msg, 90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False, detect_height=0.3)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False, detect_height=0.3)
     go_straight(ctrl, msg, distance=0.5, speed=0.5, observe=True)
     time.sleep(1)
 
@@ -501,7 +501,7 @@ def run_task_3(ctrl, msg):
     pass_up_down(ctrl, msg)
 
     turn_degree_v2(ctrl, msg, 90, absolute=True)
-    center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
+    center_on_dual_tracks(ctrl, msg, max_deviation=10.0, observe=False)
 
     section('任务3-2：yellow stop', "开始")
     go_until_yellow_area(ctrl, msg, yellow_ratio_threshold=0.15, speed=0.3)
