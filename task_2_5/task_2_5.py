@@ -32,13 +32,7 @@ def run_task_2_5(Ctrl, msg, direction='left'):
     )
 
     go_straight(Ctrl, msg, distance=0.1, speed=0.5, observe=observe)
-
     section('任务2.5-2：第二次旋转', "移动")
-
-    turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-
-    go_straight(Ctrl, msg, distance=0.1, speed=0.5, observe=observe)
-
 
 def run_task_2_5_back(Ctrl, msg, direction='left'):
     section('任务2.5-back：预备进入任务3', "启动")
