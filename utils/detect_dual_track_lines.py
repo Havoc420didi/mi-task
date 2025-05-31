@@ -145,23 +145,18 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         cv2.imshow("合并前的垂直候选线", pre_merge_lines_img)
         cv2.waitKey(delay)
 
-    # 合并共线线段，参数说明：
-    # min_initial_len: 最小初始线段长度
-    # max_angle_diff_deg: 最大允许角度差（度）
-    # max_ep_gap_abs: 端点间最大绝对距离
-    # max_ep_gap_factor: 端点间最大相对距离因子
-    # max_p_dist_abs: 点到线段最大绝对距离
-    # max_p_dist_factor: 点到线段最大相对距离因子
-    vertical_only_lines_tmp = vertical_only_lines.copy()
-    vertical_only_lines = _merge_collinear_lines_iterative(vertical_only_lines,
-                                                       min_initial_len=5.0,
-                                                       max_angle_diff_deg=10.0,
-                                                       max_ep_gap_abs=max_line_gap / 2.0,
-                                                       max_ep_gap_factor=0.25,
-                                                       max_p_dist_abs=max_line_gap / 4.0,
-                                                       max_p_dist_factor=1)
     if observe:
-        print(f"合并前: {len(lines)} 条线, 合并后: {len(vertical_only_lines)} 条线")
+        vertical_only_lines_tmp = vertical_only_lines.copy()
+        
+    vertical_only_lines = _merge_collinear_lines_iterative(vertical_only_lines,
+                                                       min_initial_len=5.0, # 最小初始线段长度
+                                                       max_angle_diff_deg=10.0, # 最大允许角度差（度）
+                                                       max_ep_gap_abs=max_line_gap, # 端点间最大绝对距离
+                                                       max_ep_gap_factor=1, # 端点间最大相对距离因子
+                                                       max_p_dist_abs=max_line_gap, # 点到线段最大绝对距离
+                                                       max_p_dist_factor=1) # 点到线段最大相对距离因子
+    if observe:
+        print(f"合并前: {len(vertical_only_lines_tmp)} 条线, 合并后: {len(vertical_only_lines)} 条线")
         debug(f"步骤3.5: 合并筛选出 {len(vertical_only_lines)} 条垂直候选线 (合并后)", "可视化")
         
         # 创建两个图像用于对比显示

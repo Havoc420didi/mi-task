@@ -129,7 +129,6 @@ def _merge_collinear_lines_iterative(lines,
 
     # 过滤掉初始太短的线
     current_lines = [line for line in lines if np.linalg.norm(np.array(line[:2]) - np.array(line[2:])) >= min_initial_len]
-    print(f"合并前: {len(lines)} 条线, 过滤后: {len(current_lines)} 条线")
 
     if not current_lines or len(current_lines) < 2:
         return np.array([[line] for line in current_lines]) if current_lines else np.array([])
