@@ -1,9 +1,16 @@
 import cv2
 import os
+import sys
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(current_dir)
+sys.path.append(project_root)
+
 from utils.detect_dual_track_lines import detect_dual_track_lines, auto_detect_dual_track_lines
 
 # 图片路径
-image_path = "res/path/image_20250514_024347.png"
+# image_path = "res/path/image_20250514_024347.png"
+image_path = "logs/res/1/dual_track_orig_20250531_012429_159526.jpg"
 
 # 确保图片存在
 if not os.path.exists(image_path):
@@ -28,6 +35,10 @@ if center_info:
     print(f"轨道宽度: {center_info['track_width']:.2f}")
 else:
     print("普通模式检测失败")
+
+
+exit(0)
+
 
 # 再尝试石板路模式
 print("\n正在使用石板路模式检测...")
