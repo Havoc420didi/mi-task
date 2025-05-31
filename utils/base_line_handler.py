@@ -122,6 +122,8 @@ def _merge_collinear_lines_iterative(lines_from_hough,
                                      max_angle_diff_deg, 
                                      max_ep_gap_abs, max_ep_gap_factor, 
                                      max_p_dist_abs, max_p_dist_factor):
+    """
+    """
     if lines_from_hough is None:
         return None
     

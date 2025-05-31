@@ -116,8 +116,79 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         cv2.waitKey(delay)
     
     # 筛选近似垂直的线
-    vertical_lines = []
+    vertical_only_lines = []
     for line in lines:
+        x1, y1, x2, y2 = line[0]
+        
+        # 优先选择图像底部的线
+        if y1 < height * 0.4 and y2 < height * 0.4:
+            continue  # 忽略上半部分的线
+        
+        # 计算斜率 (避免除零错误)
+        if abs(x2 - x1) < 5:  # 几乎垂直的线
+            slope = 100  # 设置一个较大的值表示接近垂直
+        else:
+            slope = (y2 - y1) / (x2 - x1)
+        
+        # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
+        if max_slope_threshold > abs(slope) > min_slope_threshold:
+            vertical_only_lines.append(line)
+
+    if observe:
+        debug(f"步骤3.2: 筛选出 {len(vertical_only_lines)} 条垂直候选线 (合并前)", "可视化")
+        pre_merge_lines_img = img.copy()
+        cv2.putText(pre_merge_lines_img, "Step 3.2: Vertical Candidates (Pre-Merge)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        colors = [(0, 0, 255), (0, 255, 0), (0, 255, 255), (255, 0, 0), (255, 0, 255), (255, 255, 0)]
+        for i, line in enumerate(vertical_only_lines):
+            x1, y1, x2, y2 = line[0]
+            cv2.line(pre_merge_lines_img, (x1, y1), (x2, y2), colors[i % len(colors)], 2)  # 使用红色显示合并前的线
+        cv2.imshow("合并前的垂直候选线", pre_merge_lines_img)
+        cv2.waitKey(delay)
+
+    # 合并共线线段，参数说明：
+    # min_initial_len: 最小初始线段长度
+    # max_angle_diff_deg: 最大允许角度差（度）
+    # max_ep_gap_abs: 端点间最大绝对距离
+    # max_ep_gap_factor: 端点间最大相对距离因子
+    # max_p_dist_abs: 点到线段最大绝对距离
+    # max_p_dist_factor: 点到线段最大相对距离因子
+    vertical_only_lines = _merge_collinear_lines_iterative(vertical_only_lines,
+                                                       min_initial_len=5.0,
+                                                       max_angle_diff_deg=10.0,
+                                                       max_ep_gap_abs=max_line_gap / 2.0,
+                                                       max_ep_gap_factor=0.25,
+                                                       max_p_dist_abs=max_line_gap / 4.0,
+                                                       max_p_dist_factor=0.1)
+    if observe:
+        debug(f"步骤3.5: 合并筛选出 {len(vertical_only_lines)} 条垂直候选线 (合并后)", "可视化")
+        vertical_only_lines_img = img.copy()
+        cv2.putText(vertical_only_lines_img, "Step 3.5: Vertical Candidates (Post-Merge)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        
+        # 为每条线分配不同的颜色
+        colors = [
+            (255, 0, 0),    # 蓝色
+            (0, 255, 0),    # 绿色
+            (0, 0, 255),    # 红色
+            (255, 255, 0),  # 青色
+            (255, 0, 255),  # 品红
+            (0, 255, 255),  # 黄色
+        ]
+        
+        for i, line in enumerate(vertical_only_lines):
+            x1, y1, x2, y2 = line[0]
+            color = colors[i % len(colors)]  # 循环使用颜色
+            cv2.line(vertical_only_lines_img, (x1, y1), (x2, y2), color, 2)
+            
+            # 在线的中点显示序号
+            mid_x = (x1 + x2) // 2
+            mid_y = (y1 + y2) // 2
+            cv2.putText(vertical_only_lines_img, str(i+1), (mid_x, mid_y), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1)
+            
+        cv2.imshow("合并后的垂直候选线", vertical_only_lines_img)
+        cv2.waitKey(delay)
+    vertical_lines = []
+    for line in vertical_only_lines:
         x1, y1, x2, y2 = line[0]
         
         # 优先选择图像底部的线
@@ -139,14 +210,6 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
             mid_y = (y1 + y2) / 2
             # 保存线段、其坐标、斜率和长度
             vertical_lines.append((line[0], mid_x, mid_y, slope, line_length))
-    
-    # vertical_lines = _merge_collinear_lines_iterative(vertical_lines,
-    #                                                    min_initial_len=5.0,
-    #                                                    max_angle_diff_deg=10.0,
-    #                                                    max_ep_gap_abs=max_line_gap / 2.0,
-    #                                                    max_ep_gap_factor=0.25,
-    #                                                    max_p_dist_abs=max_line_gap / 4.0,
-    #                                                    max_p_dist_factor=0.1)
 
     if len(vertical_lines) < 2:
         if len(vertical_lines) < 2:
