@@ -67,11 +67,11 @@ def run_task_4_back(ctrl, msg):
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
     pass_bar(ctrl, msg)
 
-    turn_degree_v2(ctrl, msg, degree=90, absolute=True) 
+    turn_degree_v2(ctrl, msg, degree=-90, absolute=True) 
     section('任务4-3：stone', "移动")
     go_straight(ctrl, msg, distance=1, speed=2)
 
-    turn_degree_v2(ctrl, msg, degree=90, absolute=True) 
+    turn_degree_v2(ctrl, msg, degree=-92, absolute=True) 
 
     # Use enhanced calibration for better Y-axis correction on stone path
     go_straight(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21], observe=True)

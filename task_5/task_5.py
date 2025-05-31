@@ -246,11 +246,11 @@ def run_task_5(ctrl, msg, direction='left', observe=False):
     move_to_hori_line(ctrl, msg, target_distance=1.35, observe=observe)
 
     section('任务5-5：转弯', "转弯")
-    turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
+    turn_degree_v2(ctrl, msg, degree=90)
     go_straight(ctrl, msg, distance=1.2, speed=0.6, observe=observe)
 
     section('任务5-6：转弯', "转弯")
-    arc_turn_around_hori_line(ctrl, msg, angle_deg=-85, target_distance=0.3, observe=observe)
+    arc_turn_around_hori_line(ctrl, msg, angle_deg=-85, target_distance=0.3, observe=observe, no_end_reset=True)
 
     section('任务5-5：上货', "卸货")
     ctrl.base_msg.lie_down(wait_time=SLEEP_TIME)
