@@ -290,7 +290,7 @@ def run_task_2(ctrl, msg, xy_flag=False):
     return arrow_direction
 
 def run_task_2_back(ctrl, msg):
-    # go_to_xy(ctrl, msg, 0.7, 5, speed=0.5, observe=True)
+    go_to_xy(ctrl, msg, 0.7, 5, speed=0.5, observe=True)
     turn_degree_v2(ctrl, msg, -106.5, absolute=True)
 
     print('角度为',ctrl.odo_msg.rpy[2])

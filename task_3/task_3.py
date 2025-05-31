@@ -101,8 +101,8 @@ def pass_up_down(ctrl, msg):
         stable_threshold = 8  # 连续15次检测z轴不再增加则认为已经停止
         z_speed_threshold = 0.01  # z轴速度阈值，小于这个值认为已经停止爬升
         climb_speed_threshold = 0.05  # 检测到开始爬坡的速度阈值
-        max_iterations = 210  # 最大循环次数，作为安全保障
-        min_iterations = 180  # 最小循环次数，作为安全保障
+        max_iterations = 180  # 最大循环次数，作为安全保障
+        min_iterations = 170  # 最小循环次数，作为安全保障
 
         # 姿态判断参数
         pitch_threshold = 0.05  # 俯仰角阈值（弧度）

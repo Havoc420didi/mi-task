@@ -39,5 +39,5 @@ def run_task_2_5(Ctrl, msg, direction='left'):
 def run_task_2_5_back(Ctrl, msg, direction='left'):
     section('任务2.5-back：预备进入任务3', "启动")
     turn_degree_v2(Ctrl, msg, degree=0, absolute=True)
-    go_to_x_v2(Ctrl, msg, target_x=0.7, observe=observe)
-    go_to_y_v2(Ctrl, msg, target_y=5, speed=0.5, observe=True)
+    go_to_x_v2(Ctrl, msg, target_x=1, observe=observe)
+    go_to_y_v2(Ctrl, msg, target_y=5.5, speed=0.5, observe=True)
