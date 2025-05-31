@@ -17,9 +17,8 @@ from utils.robot_control_cmd_lcmt import robot_control_cmd_lcmt
 from utils.robot_control_response_lcmt import robot_control_response_lcmt
 from utils.localization_lcmt import localization_lcmt
 from utils.image_raw import ImageProcessor
-# from utils.marker_client import MarkerRunner
-# from utils.marker_client import MarkerRunner
 from utils.base_msg import BaseMsg
+# from utils.marker_client import MarkerRunner
 
 from task_1.task_1 import run_task_1
 from task_2_5.task_2_5 import run_task_2_5
@@ -30,11 +29,10 @@ from task_2_5.task_2_5 import run_task_2_5, run_task_2_5_back
 from task_4.task_4 import run_task_4, run_task_4_back
 from task_test.task_left_line import run_task_test
 from task_5.task_5 import run_task_5
-# from task_test.go_to_xy_example import run_go_to_xy_example
-
 
 from base_move.turn_degree import turn_degree, turn_degree_v2
-from base_move.go_to_xy import go_to_y_v2
+
+from utils.log_helper import info
 
 pass_marker = True
 
@@ -50,14 +48,13 @@ def main():
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
         
         # time.sleep(100) # TEST,
-        # run_task_1(Ctrl, msg)
+        run_task_1(Ctrl, msg)
 
-        # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        # arrow_direction = 'right' # TEST
 
-        # print(f"arrow_direction: {arrow_direction}")
-        # run_task_2_5(Ctrl, msg, direction=arrow_direction)
-
-        arrow_direction = 'right' # TEST
+        info(f"识别到箭头方向: {arrow_direction}", "info")
+        run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':
             run_task_4(Ctrl, msg)
@@ -68,8 +65,7 @@ def main():
         run_task_5(Ctrl, msg, direction=arrow_direction)
 
         if arrow_direction == 'left':
-            # run_task_3_back(Ctrl, msg)
-            pass
+            run_task_3_back(Ctrl, msg)
         else:
             run_task_4_back(Ctrl, msg)
 

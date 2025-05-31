@@ -495,7 +495,7 @@ def run_task_3(ctrl, msg):
     info('开始执行任务3...', "启动")
 
     turn_degree_v2(ctrl, msg, 90, absolute=True)
-    go_lateral(ctrl, msg, distance=0.2, speed=0.1, observe=True)
+    # go_lateral(ctrl, msg, distance=0.2, speed=0.1, observe=True)
 
     section('任务3-1：up', "开始")
     pass_up_down(ctrl, msg)
@@ -520,3 +520,6 @@ def run_task_3(ctrl, msg):
     time.sleep(3)
     info("完成原地站立", "站立")
     
+
+def run_task_3_back(ctrl, msg):
+    return
