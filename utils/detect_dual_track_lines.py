@@ -132,7 +132,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         
         # 筛选接近垂直的线 (斜率较大)，但允许更多倾斜度
         if max_slope_threshold > abs(slope) > min_slope_threshold:
-            vertical_only_lines.append(line)
+            vertical_only_lines.append(line[0])
 
     if observe:
         debug(f"步骤3.2: 筛选出 {len(vertical_only_lines)} 条垂直候选线 (合并前)", "可视化")
@@ -140,7 +140,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         cv2.putText(pre_merge_lines_img, "Step 3.2: Vertical Candidates (Pre-Merge)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
         colors = [(0, 0, 255), (0, 255, 0), (0, 255, 255), (255, 0, 0), (255, 0, 255), (255, 255, 0)]
         for i, line in enumerate(vertical_only_lines):
-            x1, y1, x2, y2 = line[0]
+            x1, y1, x2, y2 = line
             cv2.line(pre_merge_lines_img, (x1, y1), (x2, y2), colors[i % len(colors)], 2)  # 使用红色显示合并前的线
         cv2.imshow("合并前的垂直候选线", pre_merge_lines_img)
         cv2.waitKey(delay)
@@ -152,17 +152,25 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
     # max_ep_gap_factor: 端点间最大相对距离因子
     # max_p_dist_abs: 点到线段最大绝对距离
     # max_p_dist_factor: 点到线段最大相对距离因子
+    vertical_only_lines_tmp = vertical_only_lines.copy()
     vertical_only_lines = _merge_collinear_lines_iterative(vertical_only_lines,
                                                        min_initial_len=5.0,
                                                        max_angle_diff_deg=10.0,
                                                        max_ep_gap_abs=max_line_gap / 2.0,
                                                        max_ep_gap_factor=0.25,
                                                        max_p_dist_abs=max_line_gap / 4.0,
-                                                       max_p_dist_factor=0.1)
+                                                       max_p_dist_factor=1)
     if observe:
+        print(f"合并前: {len(lines)} 条线, 合并后: {len(vertical_only_lines)} 条线")
         debug(f"步骤3.5: 合并筛选出 {len(vertical_only_lines)} 条垂直候选线 (合并后)", "可视化")
-        vertical_only_lines_img = img.copy()
-        cv2.putText(vertical_only_lines_img, "Step 3.5: Vertical Candidates (Post-Merge)", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        
+        # 创建两个图像用于对比显示
+        pre_merge_img = img.copy()
+        post_merge_img = img.copy()
+        
+        # 在两张图上添加标题
+        cv2.putText(pre_merge_img, "合并前的垂直候选线", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.putText(post_merge_img, "合并后的垂直候选线", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
         
         # 为每条线分配不同的颜色
         colors = [
@@ -174,19 +182,31 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
             (0, 255, 255),  # 黄色
         ]
         
-        for i, line in enumerate(vertical_only_lines):
-            x1, y1, x2, y2 = line[0]
-            color = colors[i % len(colors)]  # 循环使用颜色
-            cv2.line(vertical_only_lines_img, (x1, y1), (x2, y2), color, 2)
-            
-            # 在线的中点显示序号
+        # 绘制合并前的线
+        for i, line in enumerate(vertical_only_lines_tmp):
+            x1, y1, x2, y2 = line
+            color = colors[i % len(colors)]
+            cv2.line(pre_merge_img, (x1, y1), (x2, y2), color, 2)
             mid_x = (x1 + x2) // 2
             mid_y = (y1 + y2) // 2
-            cv2.putText(vertical_only_lines_img, str(i+1), (mid_x, mid_y), 
+            cv2.putText(pre_merge_img, str(i+1), (mid_x, mid_y), 
                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1)
-            
-        cv2.imshow("合并后的垂直候选线", vertical_only_lines_img)
+        
+        # 绘制合并后的线
+        for i, line in enumerate(vertical_only_lines):
+            x1, y1, x2, y2 = line[0]
+            color = colors[i % len(colors)]
+            cv2.line(post_merge_img, (x1, y1), (x2, y2), color, 2)
+            mid_x = (x1 + x2) // 2
+            mid_y = (y1 + y2) // 2
+            cv2.putText(post_merge_img, str(i+1), (mid_x, mid_y), 
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1)
+        
+        # 水平拼接两张图片
+        combined_img = np.hstack((pre_merge_img, post_merge_img))
+        cv2.imshow("合并前后的垂直候选线对比", combined_img)
         cv2.waitKey(delay)
+
     vertical_lines = []
     for line in vertical_only_lines:
         x1, y1, x2, y2 = line[0]

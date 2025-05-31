@@ -117,21 +117,19 @@ def _merge_two_lines(line1_pts, line2_pts):
     return [int(round(p_start[0])), int(round(p_start[1])), 
             int(round(p_end[0])), int(round(p_end[1]))]
 
-def _merge_collinear_lines_iterative(lines_from_hough, 
+def _merge_collinear_lines_iterative(lines, 
                                      min_initial_len,
                                      max_angle_diff_deg, 
                                      max_ep_gap_abs, max_ep_gap_factor, 
                                      max_p_dist_abs, max_p_dist_factor):
     """
     """
-    if lines_from_hough is None:
+    if lines is None:
         return None
-    
-    # 将HoughLinesP的输出转换为Python列表 [[x1,y1,x2,y2], ...]
-    py_lines = [list(line[0]) for line in lines_from_hough]
 
     # 过滤掉初始太短的线
-    current_lines = [line for line in py_lines if np.linalg.norm(np.array(line[:2]) - np.array(line[2:])) >= min_initial_len]
+    current_lines = [line for line in lines if np.linalg.norm(np.array(line[:2]) - np.array(line[2:])) >= min_initial_len]
+    print(f"合并前: {len(lines)} 条线, 过滤后: {len(current_lines)} 条线")
 
     if not current_lines or len(current_lines) < 2:
         return np.array([[line] for line in current_lines]) if current_lines else np.array([])

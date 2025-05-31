@@ -484,3 +484,88 @@
 2025-05-31 12:47:40 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_124740_814452.jpg
 2025-05-31 12:47:40 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_124740_814452.jpg
 2025-05-31 12:47:40 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_124740_814452', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
+2025-05-31 12:50:20 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:50:21 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:50:22 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:50:23 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:50:24 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:50:25 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:50:26 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 12:50:27 | DEBUG    | utils.log_helper - 🐞 左侧候选线数量: 4, 右侧候选线数量: 3
+2025-05-31 12:50:28 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.95
+2025-05-31 12:50:29 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_125029_866953.jpg
+2025-05-31 12:50:29 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_125029_866953.jpg
+2025-05-31 12:50:29 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_125029_866953', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
+2025-05-31 12:52:07 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:52:08 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:52:09 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:52:10 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:52:11 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:52:12 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:52:13 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 12:52:14 | DEBUG    | utils.log_helper - 🐞 左侧候选线数量: 4, 右侧候选线数量: 3
+2025-05-31 12:52:15 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.95
+2025-05-31 12:52:16 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_125216_879014.jpg
+2025-05-31 12:52:16 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_125216_879014.jpg
+2025-05-31 12:52:16 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_125216_879014', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
+2025-05-31 12:52:58 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:52:58 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 左侧候选线数量: 4, 右侧候选线数量: 3
+2025-05-31 12:52:59 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.95
+2025-05-31 12:52:59 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_125259_481164.jpg
+2025-05-31 12:52:59 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_125259_481164.jpg
+2025-05-31 12:52:59 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_125259_481164', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
+2025-05-31 12:54:35 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:54:35 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:54:36 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:54:37 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:54:38 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:54:39 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:54:40 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 12:54:41 | DEBUG    | utils.log_helper - 🐞 左侧候选线数量: 4, 右侧候选线数量: 3
+2025-05-31 12:54:42 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.95
+2025-05-31 12:54:43 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_125443_597935.jpg
+2025-05-31 12:54:43 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_125443_597935.jpg
+2025-05-31 12:54:43 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_125443_597935', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
+2025-05-31 12:57:32 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:57:33 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:57:34 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:57:35 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:57:36 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:57:37 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:58:55 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:58:56 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:58:57 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:58:58 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:58:59 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:59:00 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 12:59:46 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 12:59:47 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 12:59:48 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 12:59:49 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 12:59:50 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 12:59:51 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 13:00:08 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 13:00:10 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 13:00:11 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 13:00:12 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 13:00:13 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 13:00:14 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 13:00:15 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 13:00:19 | DEBUG    | utils.log_helper - 🐞 步骤1: 创建黄色掩码
+2025-05-31 13:00:20 | DEBUG    | utils.log_helper - 🐞 步骤1.5: 底部区域掩码
+2025-05-31 13:00:21 | DEBUG    | utils.log_helper - 🐞 步骤2: 边缘检测
+2025-05-31 13:00:22 | DEBUG    | utils.log_helper - 🐞 步骤3: 检测到 54 条直线
+2025-05-31 13:00:23 | DEBUG    | utils.log_helper - 🐞 步骤3.2: 筛选出 11 条垂直候选线 (合并前)
+2025-05-31 13:00:24 | DEBUG    | utils.log_helper - 🐞 步骤3.5: 合并筛选出 7 条垂直候选线 (合并后)
+2025-05-31 13:00:25 | DEBUG    | utils.log_helper - 🐞 步骤4: 找到 7 条垂直线
+2025-05-31 13:00:26 | DEBUG    | utils.log_helper - 🐞 左侧候选线数量: 4, 右侧候选线数量: 3
+2025-05-31 13:00:27 | DEBUG    | utils.log_helper - 🐞 选择最佳线对，评分: 0.95
+2025-05-31 13:00:28 | INFO     | utils.log_helper - ℹ️ 保存双轨迹线检测结果图像到: logs/image/dual_track_20250531_130028_867883.jpg
+2025-05-31 13:00:28 | INFO     | utils.log_helper - ℹ️ 保存原始图像到: logs/image/dual_track_orig_20250531_130028_867883.jpg
+2025-05-31 13:00:28 | INFO     | utils.log_helper - ℹ️ 双轨迹线检测结果: {'timestamp': '20250531_130028_867883', 'center_point': (945, 1080), 'deviation': 3.410605131648481e-13, 'left_track_mid_x': 608.5, 'right_track_mid_x': 1219.0, 'track_width': 610.5, 'center_slope': 0.02351973684210257}
