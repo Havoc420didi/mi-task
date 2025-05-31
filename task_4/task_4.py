@@ -16,6 +16,7 @@ from utils.detect_track import detect_horizontal_track_edge
 from utils.detect_dual_track_lines import detect_dual_track_lines
 from base_move.move_base_hori_line import calculate_distance_to_line
 from task_4.pass_bar import pass_bar
+from base_move.center_on_dual_tracks import center_on_dual_tracks
 
 # 创建本模块特定的日志记录器
 logger = get_logger("任务4")
@@ -48,7 +49,7 @@ def run_task_4_back(ctrl, msg):
         image_processor: 可选的图像处理器实例
     """
     turn_degree_v2(ctrl, msg, degree=-90, absolute=True)
-    # center_on_dual_tracks(ctrl, msg, max_time=30, observe=False, stone_path_mode=False)
+    center_on_dual_tracks(ctrl, msg, max_time=30, observe=False)
 
     # 向右移动0.5秒
     section('任务4-回程：向右移动', "移动")
