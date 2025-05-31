@@ -1,1 +1,0 @@
-/usr/bin/c++  -O3   CMakeFiles/Example_MotorCtrl.dir/src/Example_MotorCtrl.cpp.o  -o Example_MotorCtrl  -Wl,-rpath,/home/cyberdog_sim/src/loco_hl_example/cyberdog_motor_sdk-main/build:/usr/local/lib libcyber_dog_motor_sdk.so -lpthread /usr/local/lib/liblcm.so.1.5.0 
