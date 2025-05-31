@@ -243,10 +243,10 @@ def run_task_5(ctrl, msg, direction='left', observe=False, time_sleep=5000):
 
     section('任务5-4：返回', "移动")
     go_straight(ctrl, msg, distance=-1, speed=0.5, observe=observe)
-    move_to_hori_line(ctrl, msg, target_distance=1.35, observe=observe)
+    move_to_hori_line(ctrl, msg, target_distance=1.30, observe=observe)
 
     section('任务5-5：转弯', "转弯")
-    turn_degree_v2(ctrl, msg, degree=90)
+    turn_degree_v2(ctrl, msg, degree=179, absolute=True)
     go_straight(ctrl, msg, distance=1.2, speed=0.6, observe=observe)
 
     section('任务5-6：转弯', "转弯")

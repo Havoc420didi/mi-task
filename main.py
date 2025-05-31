@@ -50,27 +50,30 @@ def main():
         Ctrl.base_msg.stand_up()
         Ctrl.base_msg.stop()  # BUG 垃圾指令 for eat
 
-        # time.sleep(100) # TEST,
-        run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
+        # # time.sleep(100) # TEST,
+        # run_task_1(Ctrl, msg, time_sleep=TIME_SLEEP)
 
-        arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
-        # arrow_direction = 'right' # TEST
+        # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
+        arrow_direction = 'right' # TEST
 
-        info(f"识别到箭头方向: {arrow_direction}", "info")
-        run_task_2_5(Ctrl, msg, direction=arrow_direction)
+        # info(f"识别到箭头方向: {arrow_direction}", "info")
+        # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        if arrow_direction == 'left':
-            run_task_4(Ctrl, msg)
-        else:
-            run_task_3(Ctrl, msg, time_sleep=TIME_SLEEP)
+        # if arrow_direction == 'left':
+        #     run_task_4(Ctrl, msg)
+        # else:
+        #     run_task_3(Ctrl, msg, time_sleep=TIME_SLEEP)
 
-        turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-        run_task_5(Ctrl, msg, direction=arrow_direction, time_sleep=TIME_SLEEP)
+        # turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
+        # run_task_5(Ctrl, msg, direction=arrow_direction, time_sleep=TIME_SLEEP)
 
-        if arrow_direction == 'left': 
-            run_task_3_back(Ctrl, msg)
-        else:
-            run_task_4_back(Ctrl, msg)
+        # if arrow_direction == 'left': 
+        #     run_task_3_back(Ctrl, msg)
+        # else:
+        #     run_task_4_back(Ctrl, msg)
+
+        go_to_y_v2(Ctrl, msg, target_y=5.5, speed=0.5, observe=True)
+        # turn_degree_v2(Ctrl, msg, degree=-90, absolute=True)
 
         run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 
@@ -103,7 +106,6 @@ class Robot_Ctrl(object):
         self.odo_msg = localization_lcmt()
         self.image_processor = ImageProcessor()
         # DEBUG
-        # self.marker_runner = MarkerRunner(pass_flag=pass_marker)
         # self.marker_runner = MarkerRunner(pass_flag=pass_marker)
         self.send_lock = Lock()
         self.delay_cnt = 0
