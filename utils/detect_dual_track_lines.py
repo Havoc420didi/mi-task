@@ -544,11 +544,11 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
                     
                     # 计算拟合误差
                     predicted_xs = poly_func(center_ys)
-                    error = np.mean(np.abs(predicted_xs - center_xs))
+                    err = np.mean(np.abs(predicted_xs - center_xs))
                     
                     # 如果误差更小，更新最佳拟合
-                    if error < best_error:
-                        best_error = error
+                    if err < best_error:
+                        best_error = err
                         best_poly_coeffs = poly_coeffs
                 except:
                     continue

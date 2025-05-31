@@ -64,8 +64,6 @@ def main():
         else:
             run_task_3(Ctrl, msg)
 
-        return
-
         turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
         run_task_5(Ctrl, msg, direction=arrow_direction)
 
