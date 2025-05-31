@@ -64,8 +64,6 @@ def main():
         else:
             run_task_3(Ctrl, msg)
 
-        return
-
         turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
         run_task_5(Ctrl, msg, direction=arrow_direction)
 
@@ -195,6 +193,7 @@ class Robot_Ctrl(object):
         self.send_lock.acquire()
         self.delay_cnt = 50
         self.cmd_msg = msg
+        self.cmd_msg.life_count %= 127
         self.send_lock.release()
 
     def place_marker(self, x, y, z, color, observe=False):

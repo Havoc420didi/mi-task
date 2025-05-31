@@ -9,7 +9,9 @@ from utils.detect_dual_track_lines import detect_dual_track_lines
 
 def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=False,
                          mode=11, gait_id=26, step_height=[0.06, 0.06], 
-                         estimated_track_distance=1.0):
+                         estimated_track_distance=1.0,
+                         detect_height=0.4,
+                         detection_interval=0.2):
     """
     控制机器狗仅使用Y轴移动调整到双轨道线的中间位置
     
@@ -23,6 +25,8 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     gait_id: 步态ID，默认为26
     step_height: 抬腿高度，默认为[0.06, 0.06]
     estimated_track_distance: 估计的机器人到轨道的距离(米)，用于计算实际偏差，默认为1.0米
+    detect_height: 检测高度，默认为0.4
+    detection_interval: 检测间隔时间(秒)，默认为0.2秒
     
     返回:
     bool: 是否成功调整到中心位置
@@ -37,6 +41,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     
     # 记录起始时间
     start_time = time.time()
+    last_detection_time = 0  # 记录上次检测时间
     
     # 记录起始位置
     start_position = list(ctrl.odo_msg.xyz)
@@ -73,7 +78,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
         
         # 检测双轨道线
         detection_total_count += 1
-        
+            
         center_info, left_info, right_info = detect_dual_track_lines(image, observe=observe, save_log=True)
         
         if center_info is not None:
@@ -104,7 +109,6 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
                 if stable_count < required_stable_count:
                     # 直接根据实际偏差移动
                     msg.vel_des = [0, actual_deviation, 0]
-                    msg.life_count += 1
                     ctrl.Send_cmd(msg)
                 
                 if stable_count >= required_stable_count:
@@ -211,7 +215,8 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     
     return success
 def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_time=15, observe=False,
-                                mode=11, gait_id=26, step_height=[0.06, 0.06], estimated_track_distance=1.0):
+                                mode=11, gait_id=26, step_height=[0.06, 0.06], estimated_track_distance=1.0,
+                                detection_interval=0.2):
     """
     先居中到双轨道线中间，然后沿轨道线行走指定距离
     
@@ -226,6 +231,7 @@ def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_
     gait_id: 步态ID，默认为26
     step_height: 抬腿高度，默认为[0.06, 0.06]
     estimated_track_distance: 估计的机器人到轨道的距离(米)，用于计算实际偏差，默认为1.0米
+    detection_interval: 检测间隔时间(秒)，默认为0.2秒
     
     返回:
     bool: 是否成功完成居中和轨道跟随
@@ -243,7 +249,8 @@ def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_
         mode=mode, 
         gait_id=gait_id, 
         step_height=step_height,
-        estimated_track_distance=estimated_track_distance
+        estimated_track_distance=estimated_track_distance,
+        detection_interval=detection_interval
     )
     
     if not centering_success:

@@ -65,8 +65,9 @@ def run_task_4_back(ctrl, msg):
     go_straight(ctrl, msg, distance=1, speed=2)
 
     # Use enhanced calibration for better Y-axis correction on stone path
-    go_straight_with_enhanced_calibration(ctrl, msg, distance=4.5, speed=0.35, 
-                                         mode=11, gait_id=3, step_height=[0.21, 0.21], observe=True)
+    go_straight(ctrl, msg, distance=4.5, speed=0.35, mode=11, gait_id=3, step_height=[0.21, 0.21], observe=True)
+    # go_straight_with_enhanced_calibration(ctrl, msg, distance=4.5, speed=0.35, 
+    #                                      mode=11, gait_id=3, step_height=[0.21, 0.21], observe=True)
 
     section('任务4-3：前进直到遇到黄线 - 石板路', "移动")
     # 使用新创建的函数，直走直到遇到黄线并停在距离黄线0.5米处
@@ -366,7 +367,7 @@ def go_straight_with_enhanced_calibration(ctrl, msg, distance, speed=0.5, observ
                 if frame is not None:
                     # 检测轨道线 - 使用特定的石板路模式
                     center_info, _, _ = detect_dual_track_lines(
-                        frame, observe=False, save_log=False, stone_path_mode=True)
+                        frame, observe=False, save_log=False)
                     
                     # 如果成功检测到轨道线，使用它进行修正
                     if center_info is not None:

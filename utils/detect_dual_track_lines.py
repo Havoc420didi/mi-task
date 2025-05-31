@@ -9,7 +9,8 @@ from utils.log_helper import LogHelper, get_logger, section, info, debug, warnin
 def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
                             min_slope_threshold=0.4,
                             min_line_length=0.05,
-                            max_line_gap=40):
+                            max_line_gap=40,
+                            detect_height=0.4):
     """
     检测左右两条平行的黄色轨道线，优化后能够更准确处理各种路况
     
@@ -72,7 +73,7 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
         cv2.waitKey(delay)
     
     # 裁剪底部区域重点关注近处的黄线
-    bottom_roi_height = int(height * 0.4)  # 增加关注区域到图像底部60%
+    bottom_roi_height = int(height * detect_height)  # 增加关注区域到图像底部60%
     bottom_roi = mask[height-bottom_roi_height:, :]
     
     if observe:
@@ -544,11 +545,11 @@ def detect_dual_track_lines(image, observe=False, delay=1000, save_log=True,
                     
                     # 计算拟合误差
                     predicted_xs = poly_func(center_ys)
-                    error = np.mean(np.abs(predicted_xs - center_xs))
+                    err = np.mean(np.abs(predicted_xs - center_xs))
                     
                     # 如果误差更小，更新最佳拟合
-                    if error < best_error:
-                        best_error = error
+                    if err < best_error:
+                        best_error = err
                         best_poly_coeffs = poly_coeffs
                 except:
                     continue
