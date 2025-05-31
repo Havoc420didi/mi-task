@@ -51,29 +51,29 @@ def main():
         # run_task_1(Ctrl, msg)
 
         # arrow_direction = run_task_2(Ctrl, msg, xy_flag=False)
-        # arrow_direction = 'right' # TEST
+        arrow_direction = 'right' # TEST
 
         # info(f"识别到箭头方向: {arrow_direction}", "info")
         # run_task_2_5(Ctrl, msg, direction=arrow_direction)
 
-        # if arrow_direction == 'left':
-        #     run_task_4(Ctrl, msg)
-        # else:
-        #     run_task_3(Ctrl, msg)
+        if arrow_direction == 'left':
+            run_task_4(Ctrl, msg)
+        else:
+            run_task_3(Ctrl, msg)
 
-        # turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
-        # run_task_5(Ctrl, msg, direction=arrow_direction)
+        turn_degree_v2(Ctrl, msg, degree=90, absolute=True)
+        run_task_5(Ctrl, msg, direction=arrow_direction)
 
-        # if arrow_direction == 'left':
-        #     run_task_3_back(Ctrl, msg)
-        # else:
-        #     run_task_4_back(Ctrl, msg)
+        if arrow_direction == 'left':
+            run_task_3_back(Ctrl, msg)
+        else:
+            run_task_4_back(Ctrl, msg)
 
-        # run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
+        run_task_2_5_back(Ctrl, msg, direction=arrow_direction)
 
-        run_task_2_back(Ctrl, msg)
+        # run_task_2_back(Ctrl, msg)
 
-        run_task_1_back(Ctrl, msg)
+        # run_task_1_back(Ctrl, msg)
         
     except KeyboardInterrupt:
         print("\n程序被用户中断")

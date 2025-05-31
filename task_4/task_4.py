@@ -81,7 +81,7 @@ def run_task_4_back(ctrl, msg):
 def go_straight_until_sky_ratio_below(ctrl, msg,
                                       sky_ratio_threshold=0.2,
                                       step_distance=0.5,
-                                      max_distance=2,
+                                      max_distance=5,
                                       speed=0.3
                                       ):
     """

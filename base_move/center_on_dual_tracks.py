@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.log_helper import LogHelper, get_logger, section, info, debug, warning, error, success, timing
 from utils.detect_dual_track_lines import detect_dual_track_lines
 
-def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=False,
+def center_on_dual_tracks(ctrl, msg, max_time=3, max_deviation=8.0, observe=False,
                          mode=11, gait_id=26, step_height=[0.06, 0.06], 
                          estimated_track_distance=1.0,
                          detect_height=0.4,
@@ -18,7 +18,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=8.0, observe=Fal
     参数:
     ctrl: Robot_Ctrl 对象，包含里程计信息
     msg: robot_control_cmd_lcmt 对象，用于发送命令
-    max_time: 最大调整时间(秒)，默认为15秒
+    max_time: 最大调整时间(秒)，默认为3秒
     max_deviation: 允许的最大偏差(像素)，当偏差小于此值时认为已居中，默认为8像素
     observe: 是否输出中间状态信息和可视化结果，默认为False
     mode: 控制模式，默认为11

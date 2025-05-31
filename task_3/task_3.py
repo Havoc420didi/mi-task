@@ -494,16 +494,16 @@ def run_task_3(ctrl, msg):
     section('任务3：上下坡', "启动")
     info('开始执行任务3...', "启动")
 
-    turn_degree_v2(ctrl, msg, 90, absolute=True)
-    # go_lateral(ctrl, msg, distance=0.2, speed=0.1, observe=True)
+    # turn_degree_v2(ctrl, msg, 90, absolute=True)
+    # go_lateral(ctrl, msg, distance=0.2, speed=0.1, observe=True)  # TEST
 
-    section('任务3-1：up', "开始")
-    pass_up_down(ctrl, msg)
+    # section('任务3-1：up', "开始")
+    # pass_up_down(ctrl, msg)
 
     turn_degree_v2(ctrl, msg, 90, absolute=True)
     center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=False)
 
-    section('任务3-2：yellow stop', "开始")
+    # section('任务3-2：yellow stop', "开始")
     go_until_yellow_area(ctrl, msg, yellow_ratio_threshold=0.15, speed=0.3)
     
     # 原地站立3秒
