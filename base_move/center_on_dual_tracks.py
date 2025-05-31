@@ -200,6 +200,7 @@ def center_on_dual_tracks(ctrl, msg, max_time=15, max_deviation=10.0, observe=Fa
     
     return success
 
+
 def center_and_follow_dual_tracks(ctrl, msg, distance, speed=0.5, max_centering_time=15, observe=False,
                                 mode=11, gait_id=26, step_height=[0.06, 0.06],
                                 stone_path_mode=None):
